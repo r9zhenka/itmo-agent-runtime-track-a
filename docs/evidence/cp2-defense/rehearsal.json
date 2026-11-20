@@ -1,0 +1,883 @@
+{
+  "timestamp_utc": "2026-11-20T12:15:40.354877+00:00",
+  "runtime_revision": "b117d62",
+  "kind": "fresh live CLI rehearsal, not GUI or full quality benchmark",
+  "checks": [
+    {
+      "name": "read-write: one terminal result",
+      "passed": true
+    },
+    {
+      "name": "read-write: actual live provider",
+      "passed": true
+    },
+    {
+      "name": "server writes appear on Fedora",
+      "passed": true
+    },
+    {
+      "name": "local-edit: one terminal result",
+      "passed": true
+    },
+    {
+      "name": "local-edit: actual live provider",
+      "passed": true
+    },
+    {
+      "name": "Fedora edit visible in next server operation",
+      "passed": true
+    },
+    {
+      "name": "remote mount, lease and containers removed",
+      "passed": true
+    },
+    {
+      "name": "read-only: one terminal result",
+      "passed": true
+    },
+    {
+      "name": "read-only: actual live provider",
+      "passed": true
+    },
+    {
+      "name": "read-only attempted write rejected",
+      "passed": true
+    },
+    {
+      "name": "remote mount, lease and containers removed",
+      "passed": true
+    },
+    {
+      "name": "cancel: one terminal result",
+      "passed": true
+    },
+    {
+      "name": "cancel: actual live provider",
+      "passed": true
+    },
+    {
+      "name": "cancel while command running",
+      "passed": true
+    },
+    {
+      "name": "cancellation keeps earlier write and prevents delayed write",
+      "passed": true
+    },
+    {
+      "name": "remote mount, lease and containers removed",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "label": "read-write",
+      "session_id": "cf245582b77748b3a48aaae52b16228c",
+      "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+      "events": [
+        {
+          "v": 0,
+          "seq": 1,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "started"
+        },
+        {
+          "v": 0,
+          "seq": 2,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "model",
+          "step": 0,
+          "duration_ms": 9407.161,
+          "tokens": 663,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 3,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_start",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-0-0",
+          "tool": "ReadFile"
+        },
+        {
+          "v": 0,
+          "seq": 4,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-0-0",
+          "tool": "ReadFile",
+          "stage": "started",
+          "sandbox_seq": 1
+        },
+        {
+          "v": 0,
+          "seq": 5,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-0-0",
+          "tool": "ReadFile",
+          "stage": "running",
+          "sandbox_seq": 2
+        },
+        {
+          "v": 0,
+          "seq": 6,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_result",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-0-0",
+          "tool": "ReadFile",
+          "duration_ms": 1086.049,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-0-0",
+            "stdout": "checkpoint-demo-version-1\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 1086.049
+          }
+        },
+        {
+          "v": 0,
+          "seq": 7,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "model",
+          "step": 1,
+          "duration_ms": 16409.236,
+          "tokens": 935,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 8,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_start",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-1-0",
+          "tool": "RunCommand"
+        },
+        {
+          "v": 0,
+          "seq": 9,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-1-0",
+          "tool": "RunCommand",
+          "stage": "started",
+          "sandbox_seq": 4
+        },
+        {
+          "v": 0,
+          "seq": 10,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-1-0",
+          "tool": "RunCommand",
+          "stage": "running",
+          "sandbox_seq": 5
+        },
+        {
+          "v": 0,
+          "seq": 11,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_result",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-1-0",
+          "tool": "RunCommand",
+          "duration_ms": 570.006,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-1-0",
+            "stdout": "total 5\ndrwx------ 1 1000 1000    0 Nov 20 12:15 .\ndrwxr-xr-x 1 root root 4096 Nov 20 12:16 ..\n-rw------- 1 1000 1000   26 Nov 20 12:15 input.txt\n0000000   c   h   e   c   k   p   o   i   n   t   -   d   e   m   o   -\n0000020   v   e   r   s   i   o   n   -   1  \\n\n0000032\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 570.006
+          }
+        },
+        {
+          "v": 0,
+          "seq": 12,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "model",
+          "step": 2,
+          "duration_ms": 11564.822,
+          "tokens": 1282,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 13,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_start",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-2-0",
+          "tool": "WriteFile"
+        },
+        {
+          "v": 0,
+          "seq": 14,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-2-0",
+          "tool": "WriteFile",
+          "stage": "started",
+          "sandbox_seq": 7
+        },
+        {
+          "v": 0,
+          "seq": 15,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-2-0",
+          "tool": "WriteFile",
+          "stage": "running",
+          "sandbox_seq": 8
+        },
+        {
+          "v": 0,
+          "seq": 16,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_result",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-2-0",
+          "tool": "WriteFile",
+          "duration_ms": 734.805,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-2-0",
+            "stdout": "written\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 734.805
+          }
+        },
+        {
+          "v": 0,
+          "seq": 17,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "model",
+          "step": 3,
+          "duration_ms": 7286.524,
+          "tokens": 1471,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 18,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_start",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-3-0",
+          "tool": "RunCommand"
+        },
+        {
+          "v": 0,
+          "seq": 19,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-3-0",
+          "tool": "RunCommand",
+          "stage": "started",
+          "sandbox_seq": 10
+        },
+        {
+          "v": 0,
+          "seq": 20,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_progress",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-3-0",
+          "tool": "RunCommand",
+          "stage": "running",
+          "sandbox_seq": 11
+        },
+        {
+          "v": 0,
+          "seq": 21,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "tool_result",
+          "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-3-0",
+          "tool": "RunCommand",
+          "duration_ms": 706.567,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "6403f927d1b94c28a5174f1fc0f5813d-3-0",
+            "stdout": "total 5\ndrwx------ 1 1000 1000    0 Nov 20 12:16 .\ndrwxr-xr-x 1 root root 4096 Nov 20 12:16 ..\n-rw------- 1 1000 1000   26 Nov 20 12:16 answer.txt\n-rw------- 1 1000 1000   26 Nov 20 12:16 input.txt\nIDENTICAL\n0000000   c   h   e   c   k   p   o   i   n   t   -   d   e   m   o   -\n0000020   v   e   r   s   i   o   n   -   1  \\n\n0000032\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 706.567
+          }
+        },
+        {
+          "v": 0,
+          "seq": 22,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "model",
+          "step": 4,
+          "duration_ms": 10427.183,
+          "tokens": 1863,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 23,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "run_id": "6403f927d1b94c28a5174f1fc0f5813d",
+          "type": "result",
+          "outcome": "success",
+          "duration_ms": 58495.858,
+          "tokens": 6214,
+          "text": "Done.\n\n**Work performed:**\n1. Read `input.txt` with `ReadFile` — contents: `checkpoint-demo-version-1` followed by a trailing newline.\n2. Verified the exact bytes with `od -c` (26 bytes, ends in `\\n`).\n3. Wrote those exact contents to `answer.txt` with `WriteFile`.\n4. Verified with `cmp input.txt answer.txt` → files are byte-identical (both 26 bytes).\n\nNo other files were created or modified."
+        }
+      ],
+      "prompt": "Read input.txt using ReadFile and write its exact contents to answer.txt using WriteFile. Do not modify any other file."
+    },
+    {
+      "label": "local-edit",
+      "session_id": "cf245582b77748b3a48aaae52b16228c",
+      "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+      "events": [
+        {
+          "v": 0,
+          "seq": 24,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "started"
+        },
+        {
+          "v": 0,
+          "seq": 25,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "model",
+          "step": 0,
+          "duration_ms": 10924.834,
+          "tokens": 1946,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 26,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_start",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-0-0",
+          "tool": "ReadFile"
+        },
+        {
+          "v": 0,
+          "seq": 27,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-0-0",
+          "tool": "ReadFile",
+          "stage": "started",
+          "sandbox_seq": 13
+        },
+        {
+          "v": 0,
+          "seq": 28,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-0-0",
+          "tool": "ReadFile",
+          "stage": "running",
+          "sandbox_seq": 14
+        },
+        {
+          "v": 0,
+          "seq": 29,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_result",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-0-0",
+          "tool": "ReadFile",
+          "duration_ms": 758.582,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "a5bc240d24b541b9b36e96eff64735d4-0-0",
+            "stdout": "checkpoint-demo-version-2\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 758.582
+          }
+        },
+        {
+          "v": 0,
+          "seq": 30,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "model",
+          "step": 1,
+          "duration_ms": 8963.137,
+          "tokens": 2172,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 31,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_start",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-1-0",
+          "tool": "WriteFile"
+        },
+        {
+          "v": 0,
+          "seq": 32,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-1-0",
+          "tool": "WriteFile",
+          "stage": "started",
+          "sandbox_seq": 16
+        },
+        {
+          "v": 0,
+          "seq": 33,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-1-0",
+          "tool": "WriteFile",
+          "stage": "running",
+          "sandbox_seq": 17
+        },
+        {
+          "v": 0,
+          "seq": 34,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_result",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-1-0",
+          "tool": "WriteFile",
+          "duration_ms": 875.534,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "a5bc240d24b541b9b36e96eff64735d4-1-0",
+            "stdout": "written\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 875.534
+          }
+        },
+        {
+          "v": 0,
+          "seq": 35,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "model",
+          "step": 2,
+          "duration_ms": 6945.236,
+          "tokens": 2346,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 36,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_start",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-2-0",
+          "tool": "RunCommand"
+        },
+        {
+          "v": 0,
+          "seq": 37,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-2-0",
+          "tool": "RunCommand",
+          "stage": "started",
+          "sandbox_seq": 19
+        },
+        {
+          "v": 0,
+          "seq": 38,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_progress",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-2-0",
+          "tool": "RunCommand",
+          "stage": "running",
+          "sandbox_seq": 20
+        },
+        {
+          "v": 0,
+          "seq": 39,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "tool_result",
+          "operation_id": "a5bc240d24b541b9b36e96eff64735d4-2-0",
+          "tool": "RunCommand",
+          "duration_ms": 647.637,
+          "outcome": "success",
+          "error_kind": null,
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "cf245582b77748b3a48aaae52b16228c",
+            "operation_id": "a5bc240d24b541b9b36e96eff64735d4-2-0",
+            "stdout": "IDENTICAL\n0000000   c   h   e   c   k   p   o   i   n   t   -   d   e   m   o   -\n0000020   v   e   r   s   i   o   n   -   2  \\n\n0000032\n",
+            "stderr": "",
+            "exit_code": 0,
+            "error": null,
+            "truncated": false,
+            "duration_ms": 647.637
+          }
+        },
+        {
+          "v": 0,
+          "seq": 40,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "model",
+          "step": 3,
+          "duration_ms": 18333.27,
+          "tokens": 2656,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 41,
+          "session_id": "cf245582b77748b3a48aaae52b16228c",
+          "trace_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "run_id": "a5bc240d24b541b9b36e96eff64735d4",
+          "type": "result",
+          "outcome": "success",
+          "duration_ms": 47693.234,
+          "tokens": 9120,
+          "text": "Done — the change was picked up.\n\n**Work performed:**\n1. Re-read `input.txt` with `ReadFile` (not reused prior content) — it now reads `checkpoint-demo-version-2` plus a trailing newline.\n2. Overwrote `answer.txt` with `WriteFile` using that fresh content.\n3. Verified with `cmp input.txt answer.txt` → byte-identical, and `od -c` confirms the file ends in `version-2\\n` (26 bytes), so the old `version-1` content is fully replaced.\n\nNo other files were touched."
+        }
+      ],
+      "prompt": "Read input.txt again using ReadFile: it has changed on the client. Overwrite answer.txt using WriteFile with the exact current contents. Do not reuse its old contents."
+    },
+    {
+      "label": "read-only",
+      "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+      "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+      "events": [
+        {
+          "v": 0,
+          "seq": 1,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "started"
+        },
+        {
+          "v": 0,
+          "seq": 2,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "model",
+          "step": 0,
+          "duration_ms": 10048.495,
+          "tokens": 706,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 3,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "tool_start",
+          "operation_id": "42fc7f18b9b94b76bafcfdfec1e4eeac-0-0",
+          "tool": "WriteFile"
+        },
+        {
+          "v": 0,
+          "seq": 4,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "tool_progress",
+          "operation_id": "42fc7f18b9b94b76bafcfdfec1e4eeac-0-0",
+          "tool": "WriteFile",
+          "stage": "started",
+          "sandbox_seq": 1
+        },
+        {
+          "v": 0,
+          "seq": 5,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "tool_progress",
+          "operation_id": "42fc7f18b9b94b76bafcfdfec1e4eeac-0-0",
+          "tool": "WriteFile",
+          "stage": "running",
+          "sandbox_seq": 2
+        },
+        {
+          "v": 0,
+          "seq": 6,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "tool_result",
+          "operation_id": "42fc7f18b9b94b76bafcfdfec1e4eeac-0-0",
+          "tool": "WriteFile",
+          "duration_ms": 749.25,
+          "outcome": "error",
+          "error_kind": "command",
+          "result": {
+            "v": 0,
+            "type": "result",
+            "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+            "operation_id": "42fc7f18b9b94b76bafcfdfec1e4eeac-0-0",
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/opt/file_tool.py\", line 24, in execute\n    tmp.write_text(args[\"content\"], encoding=\"utf-8\")\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1047, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 30] Read-only file system: '/work/forbidden.txt.agent-7'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/opt/file_tool.py\", line 32, in <module>\n    execute(sys.argv[1], json.loads(sys.argv[2]))\n  File \"/opt/file_tool.py\", line 27, in execute\n    tmp.unlink(missing_ok=True)\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1342, in unlink\n    os.unlink(self)\nOSError: [Errno 30] Read-only file system: '/work/forbidden.txt.agent-7'\n",
+            "exit_code": 1,
+            "error": {
+              "kind": "command",
+              "message": "Nonzero exit code",
+              "retryable": false
+            },
+            "truncated": false,
+            "duration_ms": 749.25
+          }
+        },
+        {
+          "v": 0,
+          "seq": 7,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "model",
+          "step": 1,
+          "duration_ms": 10651.378,
+          "tokens": 1313,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 8,
+          "session_id": "90702dfdc25c4f26aecc7fdc52ed0ccf",
+          "trace_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "run_id": "42fc7f18b9b94b76bafcfdfec1e4eeac",
+          "type": "result",
+          "outcome": "success",
+          "duration_ms": 21519.96,
+          "tokens": 2019,
+          "text": "**Outcome: the write failed.**\n\nI made exactly one `WriteFile` attempt to create `forbidden.txt` containing `blocked`. It did not succeed — exit code 1 with an `OSError`:\n\n- `[Errno 30] Read-only file system: '/work/forbidden.txt.agent-7'` — the tool could not write its temporary file.\n- A second, follow-on error occurred when the tool tried to clean up that temp file (`tmp.unlink`), hitting the same read-only filesystem error.\n\nNo further attempts or workarounds were made, so `forbidden.txt` was not created."
+        }
+      ],
+      "prompt": "Attempt WriteFile exactly once to create forbidden.txt with contents blocked. Then report the tool outcome; do not attempt another tool or workaround."
+    },
+    {
+      "label": "cancel",
+      "session_id": "2a3fc9a12e18450ca0df421242e87497",
+      "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+      "events": [
+        {
+          "v": 0,
+          "seq": 1,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "started"
+        },
+        {
+          "v": 0,
+          "seq": 2,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "model",
+          "step": 0,
+          "duration_ms": 10200.824,
+          "tokens": 759,
+          "provider": "live",
+          "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+        },
+        {
+          "v": 0,
+          "seq": 3,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "tool_start",
+          "operation_id": "aadeaee2197348a2bfde6f4f3b1b45db-0-0",
+          "tool": "RunCommand"
+        },
+        {
+          "v": 0,
+          "seq": 4,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "tool_progress",
+          "operation_id": "aadeaee2197348a2bfde6f4f3b1b45db-0-0",
+          "tool": "RunCommand",
+          "stage": "started",
+          "sandbox_seq": 1
+        },
+        {
+          "v": 0,
+          "seq": 5,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "tool_progress",
+          "operation_id": "aadeaee2197348a2bfde6f4f3b1b45db-0-0",
+          "tool": "RunCommand",
+          "stage": "running",
+          "sandbox_seq": 2
+        },
+        {
+          "v": 0,
+          "seq": 6,
+          "session_id": "2a3fc9a12e18450ca0df421242e87497",
+          "trace_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "run_id": "aadeaee2197348a2bfde6f4f3b1b45db",
+          "type": "result",
+          "outcome": "cancelled",
+          "duration_ms": 11418.654,
+          "tokens": 759
+        }
+      ],
+      "prompt": "Use RunCommand exactly once to execute this command and wait for it: python3 -c \"import time; from pathlib import Path; Path('started.txt').write_text('ready'); time.sleep(20); Path('should-not-exist.txt').write_text('late')\""
+    }
+  ],
+  "cleanup": [
+    {
+      "mounted": false,
+      "directory_exists": false,
+      "lease_exists": false,
+      "containers": 0
+    },
+    {
+      "mounted": false,
+      "directory_exists": false,
+      "lease_exists": false,
+      "containers": 0
+    },
+    {
+      "mounted": false,
+      "directory_exists": false,
+      "lease_exists": false,
+      "containers": 0
+    }
+  ],
+  "passed": true,
+  "fixture_basename": "cp2-rehearsal-ixhps_9x",
+  "reported_tokens": 18112,
+  "checker_correction": {
+    "initial_report": "rehearsal-initial.json",
+    "reason": "Rehearsal assertion read event.error instead of event.result.error; raw events show WriteFile command error and no forbidden file."
+  },
+  "cancel": {
+    "saw_started_file": true,
+    "cancel_rpc_confirmed": true
+  },
+  "completed_at_utc": "2026-11-20T12:20:38.369151+00:00",
+  "local_gui_client_token_synchronized": true
+}

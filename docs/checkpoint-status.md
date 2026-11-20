@@ -12,8 +12,9 @@ copy, with all 119 frozen source hashes matching. See the
 Fedora also passed 225 offline tests in 50.758 s
 ([report](evidence/cp2-fixes/fedora-validation.json)). Nine separate actual-provider
 smoke captures passed, reporting 70,840 tokens. Historical failures remain in the
-[fixes report](cp2-fixes.md); the old GitHub run does not validate these newer,
-not-yet-pushed changes.
+[fixes report](cp2-fixes.md); GitHub Actions also passed both `offline` and `docker` jobs for the published
+`f42b851` revision: [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773),
+[saved metadata](evidence/cp2-defense/github-ci.json).
 
 | Area | Implementation | Evidence / remaining verification |
 |---|---|---|
@@ -43,7 +44,8 @@ establish real isolation or model quality.
   These refer to the historical `ea39ddc`/`64ea82a` evidence, including 169 tests.
 - Published revision `64ea82a` also passed both GitHub Actions jobs in
   [run 44693131644](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44693131644).
-  This is not a CI result for the later local corrections through `b117d62`.
+  The later corrections through `b117d62` were published in `f42b851` and passed
+  both jobs in [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773).
 - Reports and ADRs describe the measured first pair and remaining limitations;
   they do not claim a comparative winner or full-project completion.
 

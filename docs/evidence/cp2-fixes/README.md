@@ -42,8 +42,9 @@ helper/controller SIGKILL and cleanup. See [ubuntu/summary.json](ubuntu/summary.
 and its [artifacts](ubuntu/artifacts/). SHA256 of all 119 source files matched
 the local manifest before completion. Benchmark JSONL publication changes only
 the `workspace` field to its basename; statuses, timings and observations are
-preserved. Fixed-fixture live capture files above remain byte-identical. An old
-successful GitHub Actions run for `64ea82a` is not proof for these unpushed fixes.
+preserved. Fixed-fixture live capture files above remain byte-identical. After publishing the fixes, GitHub Actions passed both jobs for `f42b851`:
+[run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773),
+[saved metadata](../cp2-defense/github-ci.json). The older `64ea82a` run remains separate.
 Recordings and benchmark events contain fixed teaching fixtures and model-generated
 submissions, not API keys or unrelated user files. Never import submitted code on
 the host to inspect these artifacts.

@@ -15,8 +15,9 @@
 [Fedora225](evidence/cp2-fixes/fedora-validation.json) прошёл за 50.758 с.
 Отдельные live smoke captures — 9/9, 70 840 токенов. Промежуточные fixture и
 portability failures сохранены в [истории исправлений](cp2-fixes.md).
-GitHub CI [успешен только для `64ea82a`](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44693131644);
-изменения до `b117d62` ещё не отправлены, нового GitHub run нет.
+После пуша обе задачи GitHub CI (`offline` и `docker`) прошли для **`f42b851`**,
+который включает исправления `b117d62`: [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773),
+[сохранённые метаданные](evidence/cp2-defense/github-ci.json).
 
 ## Общие вопросы
 
@@ -135,7 +136,10 @@ sandbox error, timeout/cancel и исчерпание шагов заверша�
 исходом. Успех run ещё не означает правильность BAF-ответа: её определяет чекер.
 [Ошибки и повторы](protocols.md#idempotency-and-retry-policy).
 
-**A10. Замена харнеса/модели.** `HARNESS_URL` задаёт совместимую реализацию харнеса;
+**A10. Замена харнеса/модели.** Gateway читает `HARNESS_URL` для совместимого харнеса.
+Текущий Compose не передаёт эту переменную из `.env`: нужен Compose override с
+`services.gateway.environment.HARNESS_URL` и доступным адресом либо замена сервиса
+`harness`. Одной строки в `.env` недостаточно.
 LLM_MODE/LLM_MODEL/LLM_PROVIDER_URL/LLM_EXTRA_JSON задают прокси. Пока реализован один
 харнес. При сравнении фиксируются задачи, число попыток, prompts/tool schemas,
 сандбокс, ресурсы, mounts, лимиты, параллелизм и модель/effort. Полная сравнительная

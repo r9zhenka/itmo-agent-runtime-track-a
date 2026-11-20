@@ -9,6 +9,12 @@ This is the standalone repository for Project A. Assignment: [Project A](https:/
 
 ## Scope and current evidence
 
+For the checkpoint discussion, start with the Russian [presentation and demo guide](docs/cp2-defense.md)
+and [50-question self-check workbook with hidden answers](docs/cp2-self-check.md).
+Current acceptance: **225 tests on Fedora and Ubuntu, 14/14 integration steps,
+39/39 synthetic cases and 9/9 recorded smoke cases**; see the
+[final summary](docs/evidence/cp2-fixes/ubuntu/summary.json).
+
 Checkpoint 1 implements the server/client path, a custom tool-calling harness,
 Docker execution, v0 contracts, initial ADRs, and the B1–B5 runner. The default
 model is **synthetic replay**, explicitly labelled in events and reports. Replay
@@ -33,8 +39,9 @@ Subsequent review fixes add token-owned sessions, bounded closed-session retenti
 cleanup-confirmed cancellation, operation progress, helper-crash cleanup, stricter
 export conflicts and safe provider errors. The [fixes and validation map](docs/cp2-fixes.md)
 separates those changes from historical evidence and tracks the new acceptance.
-The previously green GitHub run applies to commit `64ea82a`; these later changes
-have not yet been pushed or validated by a new GitHub run.
+After publishing these changes, both GitHub Actions jobs (`offline` and `docker`)
+passed for `f42b851`: [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773).
+The [saved CI metadata](docs/evidence/cp2-defense/github-ci.json) identifies the exact revision.
 
 The first live pair completed **39 tasks × 3 repeats**: **114/117 (97.4%)**
 after audited observation-checker corrections (original verdicts: 109/117).

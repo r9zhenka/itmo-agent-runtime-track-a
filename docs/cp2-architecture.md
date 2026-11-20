@@ -252,4 +252,6 @@ FUSE и bind. Только для точного prompt/command B2.1 сорти�
 Fedora225 прошёл за 50.758 с ([отчёт](evidence/cp2-fixes/fedora-validation.json)).
 Предыдущие fixture-permission и enumeration-order failures сохранены в
 [истории исправлений](cp2-fixes.md); они не объявлены успешными после исправления.
-Новый GitHub Actions run ещё не выполнялся: изменения не отправлены.
+После пуша **`f42b851`** прошёл GitHub Actions (`offline` и `docker`):
+[run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773),
+[метаданные](evidence/cp2-defense/github-ci.json).

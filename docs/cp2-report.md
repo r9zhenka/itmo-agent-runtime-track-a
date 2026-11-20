@@ -1,5 +1,10 @@
 # Checkpoint 2 report
 
+This report preserves the original campaign and measurement revisions. For the
+later fixes, 225-test acceptance and published GitHub CI result, use the
+[current status](checkpoint-status.md). For the checkpoint presentation, use the
+[demo guide](cp2-defense.md) and [self-check workbook](cp2-self-check.md).
+
 This checkpoint adds the two-machine filesystem path, resource/failure hardening,
 the complete 39-task benchmark, offline acceptance orchestration and measurements.
 The first live pair is the custom harness with
@@ -63,9 +68,10 @@ uses these fixes. CPU stress uses a reduced 0.25-CPU test quota; the production
 one-CPU configuration is checked separately. File-size stress similarly tightens
 the limit to 1 MiB, while the production per-file bound is 128 MiB.
 
-The GitHub workflow runs the same acceptance command after preparing cached
-images, pinned rclone, SSH and FUSE. Its remote execution requires a push; local
-or VM results must not be described as a successful GitHub Actions run.
+The GitHub workflow runs the acceptance command after preparing cached images,
+pinned rclone, SSH and FUSE. After publishing the later fixes, both jobs passed
+for `f42b851`: [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773).
+This is separate evidence from the historical local/VM results in this report.
 
 ## Measured performance
 

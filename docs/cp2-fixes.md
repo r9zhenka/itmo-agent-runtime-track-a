@@ -113,10 +113,11 @@ live, synthetic и recorded provenance при агрегации отверга�
   восстановлением всех 46 исходных context hashes. [V2 audit](evidence/cp2-fixes/recorded-context-v2-audit.json)
   и [Docker диагностика порядка](evidence/cp2-fixes/recorded-enumeration-diagnostic.json)
   фиксируют узкие portability-исправления.
-- GitHub [run 44693131644](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44693131644)
-  прошёл для старой ревизии `64ea82a`. Изменения до `b117d62` ещё не отправлены:
-  **нового GitHub CI результата для них нет**. Локальная/Ubuntu-приёмка и GitHub
-  Actions остаются разными источниками доказательств.
+- После пуша **GitHub CI прошёл для `f42b851`**, включающего эти исправления:
+  [run 44730472773](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/44730472773),
+  обе задачи `offline` и `docker` успешны. [Метаданные](evidence/cp2-defense/github-ci.json)
+  сохраняют ревизию и результаты jobs. Исторический run для `64ea82a` остаётся
+  отдельным запуском; локальная/Ubuntu-приёмка и GitHub — разные доказательства.
 
 Исторические 169 tests и 117 live-попыток остаются в
 [evidence/cp2](evidence/cp2/README.md). Два промежуточных неуспешных запуска
