@@ -1,0 +1,57 @@
+flowchart LR
+    subgraph CLIENT["Машина клиента: Fedora, пользовательский процесс"]
+        GUI["Tk desktop / CLI<br/>client.desktop, client.api"]
+        RC["RemoteClient<br/>client.remote"]
+        FILES["Выбранная локальная папка<br/>исходные файлы пользователя"]
+        DAV["WorkspaceServer<br/>HTTP WebDAV на loopback<br/>RO/RW, квота, protected paths"]
+        SSH["OpenSSH-клиент<br/>проверка host key"]
+        GUI -->|"create / message / cancel / cursor"| RC
+        RC -->|"создание экспортера, случайный export token"| DAV
+        DAV <-->|"ограниченные файловые операции"| FILES
+        RC -->|"SSH key auth; control pipe"| SSH
+    end
+    subgraph SERVER["Машина сервера: Ubuntu VM"]
+        SSHD["sshd<br/>loopback TCP forwards"]
+        HELPER["remote_mount: SSH helper<br/>владеет gateway-сессией"]
+        GUARD["mount_guard: отдельный host-процесс<br/>владеет rclone/FUSE и lease"]
+        MOUNT["WORKSPACE_ROOT/remote-ID<br/>настоящий FUSE mount"]
+        LEASE[".remote-control: metadata lease<br/>без содержимого файлов"]
+        DOCKER["Docker Engine<br/>host-root control plane"]
+        subgraph COMPOSE["Compose: служебные контейнеры"]
+            GW["gateway<br/>Bearer token → principal<br/>проверка владельца session_id"]
+            H["harness<br/>история, цикл, события, лимиты"]
+            LP["llm-proxy<br/>live / live-record / recorded / synthetic replay<br/>ключ только здесь"]
+            SM["sandbox-manager<br/>сессии, операции, Docker lifecycle"]
+            WD["sandbox-watchdog<br/>независимая очистка по deadline/lease"]
+            TR["/traces: named volume<br/>JSONL метаданные"]
+        end
+        subgraph EXEC["Отдельный disposable sandbox на каждую операцию"]
+            TOOL["RunCommand / ReadFile / WriteFile<br/>non-root; network none<br/>CPU/RAM/PIDs/time/disk limits"]
+            WORK["/work: bind монтирования<br/>RO или RW"]
+        end
+        SSHD -->|"запуск helper; stdin/stdout JSON control"| HELPER
+        HELPER -->|"private pipe: start / revoke / close; EOF"| GUARD
+        GUARD -->|"запуск и остановка rclone/FUSE"| MOUNT
+        GUARD -->|"обновление expiry примерно раз в секунду"| LEASE
+        HELPER -->|"HTTP JSON create / release + client token"| GW
+        GW -->|"internal HTTP JSON v0; INTERNAL_TOKEN"| H
+        H -->|"messages + tool schemas"| LP
+        LP -->|"assistant tool_calls / content; usage"| H
+        H -->|"HTTP JSON v0: provision / start / events(after) / collect / cancel / release"| SM
+        SM -->|"started / running / один result: stdout/stderr, error, duration"| H
+        H -->|"append: IDs, tool, timing, outcome, tokens"| TR
+        H -->|"события запуска"| GW
+        SM -->|"Docker API по Unix socket"| DOCKER
+        WD -->|"list / force-remove по immutable labels"| DOCKER
+        WD -->|"проверка срока lease"| LEASE
+        SM -->|"проверка lease перед операцией и во время ожидания"| LEASE
+        DOCKER -->|"create / start / inspect / logs / remove"| TOOL
+        MOUNT <-->|"bind mount существующего FUSE mount"| WORK
+        TOOL <-->|"syscalls чтения/записи"| WORK
+    end
+    PROVIDER["Внешний провайдер модели<br/>HTTPS OpenAI-compatible API"]
+    SSH <-->|"SSH: gateway local-forward + WebDAV reverse-forward"| SSHD
+    SSHD <-->|"HTTP WebDAV в зашифрованном SSH-канале"| DAV
+    GUARD <-->|"HTTP WebDAV через server loopback reverse-forward"| SSHD
+    RC <-->|"HTTP JSON / SSE через gateway forward"| GW
+    LP <-->|"HTTPS /chat/completions; TLS validation; API key"| PROVIDER
