@@ -130,17 +130,17 @@ sequenceDiagram
     participant G as Gateway / Harness
     participant S as Sandbox manager
     participant W as Independent watchdog
-    C->>E: bind loopback; reserve selected folder; export token
-    C->>R: SSH key auth; establish two forwards; private control JSON
+    C->>E: bind loopback, reserve selected folder, export token
+    C->>R: SSH key auth, establish two forwards, private control JSON
     R->>M: Start guard with WebDAV endpoint, mode, UID/GID
     M->>E: Probe endpoint and start rclone/FUSE
-    M->>M: Create lease with short expiry; renew while control pipe exists
+    M->>M: Create lease with short expiry, renew while control pipe exists
     M-->>R: mounted remote-ID
     R->>G: create(workspace=remote-ID, mode)
-    G->>S: provision; validate lease; reserve workspace
+    G->>S: provision, validate lease, reserve workspace
     S-->>G: session ready
     G-->>C: session_id via helper/control stream
-    C->>G: message; receive SSE events
+    C->>G: message, receive SSE events
     G->>S: tool operation with immutable deadline
     S-->>G: accepted(operation_id, after)
     G->>S: events(session_id, after): long poll
@@ -149,18 +149,18 @@ sequenceDiagram
     S-->>G: exactly one terminal result
     alt normal release / explicit cancel
         C->>G: cancel/release
-        G->>S: force-remove active container; confirm cleanup
+        G->>S: force-remove active container, confirm cleanup
         S-->>G: bounded terminal result / cleanup status
         R->>M: revoke lease, then close
-        M->>M: stop rclone; unmount; remove lease and empty mountpoint
+        M->>M: stop rclone, unmount, remove lease and empty mountpoint
     else SSH or helper process dies
-        M->>M: Control pipe EOF; revoke lease and clean mount
-        S->>S: Lease check fails; stop affected operation
+        M->>M: Control pipe EOF, revoke lease and clean mount
+        S->>S: Lease check fails, stop affected operation
         W->>W: Independently remove container when deadline/lease expires
-        C->>C: Show connection/operation error; reconnect requires explicit action
+        C->>C: Show connection/operation error, reconnect requires explicit action
     else manager or harness is killed
-        W->>W: Read Docker labels; remove expired container
-        C->>C: Error/timeout; no durable conversation recovery
+        W->>W: Read Docker labels, remove expired container
+        C->>C: Error/timeout, no durable conversation recovery
     end
     C->>E: close exporter and release per-folder reservation
 ```
