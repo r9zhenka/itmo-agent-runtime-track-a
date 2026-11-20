@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="Изоляция, отмена и аварийная очистка"><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#647a92"/></marker></defs><rect width="1200" height="690" rx="20" fill="#fff"/><g font-family="Arial, sans-serif">
+<text x="30" y="40" font-size="26" font-weight="700" fill="#152b44">Изоляция, отмена и аварийная очистка</text>
+<text x="30" y="70" font-size="17" font-weight="400" fill="#52687d">Контейнер принадлежит операции. Монтирование и история диалога относятся к сессии.</text>
+<rect x="18" y="105" width="1164" height="480" rx="16" fill="#f0edff" fill-opacity=".38" stroke="#b5a4e2" stroke-dasharray="6 5"/>
+<text x="36" y="135" font-size="15" font-weight="700" fill="#614a9b">СЕРВЕР · УПРАВЛЕНИЕ КОНТЕЙНЕРАМИ И МОНТИРОВАНИЕМ</text>
+<rect x="42" y="167" width="270" height="112" rx="13" fill="#f0edff" stroke="#b5a4e2" stroke-width="1.5"/>
+<text x="58" y="190" font-size="12" font-weight="700" fill="#614a9b">ОСНОВНОЙ КОНТРОЛЛЕР</text>
+<text x="58" y="216" font-size="22" font-weight="700" fill="#152b44">Sandbox manager</text>
+<text x="58" y="243" font-size="17" font-weight="400" fill="#41566a">Таймаут, cancel, cleanup</text>
+<text x="58" y="266" font-size="17" font-weight="400" fill="#41566a">Имеет Docker socket</text>
+<rect x="466" y="167" width="270" height="112" rx="13" fill="#f0f4f8" stroke="#acbbcc" stroke-width="1.5"/>
+<text x="482" y="190" font-size="12" font-weight="700" fill="#415570">УПРАВЛЕНИЕ РЕСУРСАМИ</text>
+<text x="482" y="216" font-size="22" font-weight="700" fill="#152b44">Docker Engine</text>
+<text x="482" y="243" font-size="17" font-weight="400" fill="#41566a">Создать / удалить контейнер</text>
+<text x="482" y="266" font-size="17" font-weight="400" fill="#41566a">Привилегии на хосте</text>
+<rect x="890" y="167" width="270" height="112" rx="13" fill="#f0edff" stroke="#b5a4e2" stroke-width="1.5"/>
+<text x="906" y="190" font-size="12" font-weight="700" fill="#614a9b">НЕЗАВИСИМЫЙ ПРОЦЕСС</text>
+<text x="906" y="216" font-size="22" font-weight="700" fill="#152b44">Watchdog</text>
+<text x="906" y="243" font-size="17" font-weight="400" fill="#41566a">Deadline и mount lease</text>
+<text x="906" y="266" font-size="17" font-weight="400" fill="#41566a">Имеет Docker socket</text>
+<path d="M312 223 H466" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="344" y="207" font-size="15" font-weight="600" fill="#52687d">Docker API</text>
+<path d="M890 223 H736" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="771" y="207" font-size="15" font-weight="600" fill="#52687d">Docker API</text>
+<rect x="466" y="322" width="270" height="112" rx="13" fill="#e7f6ef" stroke="#87c5ab" stroke-width="1.5"/>
+<text x="482" y="345" font-size="12" font-weight="700" fill="#266b50">КОНТЕЙНЕР ОПЕРАЦИИ</text>
+<text x="482" y="371" font-size="22" font-weight="700" fill="#152b44">Sandbox</text>
+<text x="482" y="398" font-size="17" font-weight="400" fill="#41566a">CPU / RAM / PIDs / время</text>
+<text x="482" y="421" font-size="17" font-weight="400" fill="#41566a">Без сети и ключей сервера</text>
+<path d="M601 279 V322" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<rect x="42" y="322" width="270" height="94" rx="13" fill="#eaf3ff" stroke="#87afe8" stroke-width="1.5"/>
+<text x="58" y="345" font-size="12" font-weight="700" fill="#205896">УДАЛЁННОЕ ПОДКЛЮЧЕНИЕ</text>
+<text x="58" y="371" font-size="22" font-weight="700" fill="#152b44">SSH helper</text>
+<text x="58" y="398" font-size="17" font-weight="400" fill="#41566a">Владеет gateway-сессией</text>
+<rect x="42" y="463" width="270" height="112" rx="13" fill="#f0edff" stroke="#b5a4e2" stroke-width="1.5"/>
+<text x="58" y="486" font-size="12" font-weight="700" fill="#614a9b">ОЧИСТКА МОНТИРОВАНИЯ</text>
+<text x="58" y="512" font-size="22" font-weight="700" fill="#152b44">Mount guard</text>
+<text x="58" y="539" font-size="17" font-weight="400" fill="#41566a">EOF → отозвать lease</text>
+<text x="58" y="562" font-size="17" font-weight="400" fill="#41566a">Остановить rclone и unmount</text>
+<path d="M177 416 V463" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="192" y="446" font-size="15" font-weight="600" fill="#52687d">control pipe</text>
+<rect x="466" y="463" width="270" height="112" rx="13" fill="#e7f6ef" stroke="#87c5ab" stroke-width="1.5"/>
+<text x="482" y="486" font-size="12" font-weight="700" fill="#266b50">СЛУЖЕБНЫЕ РЕСУРСЫ</text>
+<text x="482" y="512" font-size="22" font-weight="700" fill="#152b44">FUSE mount + lease</text>
+<text x="482" y="539" font-size="17" font-weight="400" fill="#41566a">Снимаются при release</text>
+<text x="482" y="562" font-size="17" font-weight="400" fill="#41566a">Файлы клиента остаются</text>
+<path d="M312 519 H466" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="354" y="502" font-size="15" font-weight="600" fill="#52687d">cleanup</text>
+<rect x="890" y="322" width="270" height="112" rx="13" fill="#f0f4f8" stroke="#acbbcc" stroke-width="1.5"/>
+<text x="906" y="345" font-size="12" font-weight="700" fill="#415570">ПИШЕТ HARNESS</text>
+<text x="906" y="371" font-size="22" font-weight="700" fill="#152b44">JSONL-трейсы</text>
+<text x="906" y="398" font-size="17" font-weight="400" fill="#41566a">ID, исходы, время, токены</text>
+<text x="906" y="421" font-size="17" font-weight="400" fill="#41566a">Не журнал восстановления</text>
+<text x="894" y="481" font-size="18" font-weight="400" fill="#41566a">Cancel — не откат файлов.</text>
+<text x="894" y="506" font-size="18" font-weight="400" fill="#41566a">Сделанная запись остаётся.</text>
+<text x="894" y="531" font-size="18" font-weight="400" fill="#41566a">Операции с неясным исходом</text>
+<text x="894" y="556" font-size="18" font-weight="400" fill="#41566a">автоматически не повторяем.</text>
+<text x="32" y="622" font-size="18" font-weight="400" fill="#41566a">При падении manager watchdog проверяет deadline/lease независимо. Он тоже доверяет Docker-хосту.</text>
+<text x="32" y="647" font-size="18" font-weight="400" fill="#41566a">После перезапуска нет восстановления диалога. Полный отказ хоста — за пределами гарантий cleanup.</text>
+</g></svg>

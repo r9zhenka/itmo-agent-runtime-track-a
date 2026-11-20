@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-label="Путь одного сообщения"><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse"><path d="M0 0L9 4.5L0 9" fill="#647a92"/></marker></defs><rect width="1200" height="690" rx="20" fill="#fff"/><g font-family="Arial, sans-serif">
+<text x="30" y="40" font-size="26" font-weight="700" fill="#152b44">Путь одного сообщения</text>
+<text x="30" y="70" font-size="17" font-weight="400" fill="#52687d">Модель выбирает действие. Harness проверяет его и управляет исполнением.</text>
+<rect x="18" y="103" width="214" height="470" rx="16" fill="#eaf3ff" fill-opacity=".38" stroke="#87afe8" stroke-dasharray="6 5"/>
+<text x="36" y="133" font-size="15" font-weight="700" fill="#205896">КЛИЕНТ</text>
+<rect x="248" y="103" width="704" height="470" rx="16" fill="#f0edff" fill-opacity=".38" stroke="#b5a4e2" stroke-dasharray="6 5"/>
+<text x="266" y="133" font-size="15" font-weight="700" fill="#614a9b">СЕРВЕР · UBUNTU VM</text>
+<rect x="968" y="103" width="214" height="470" rx="16" fill="#fff3df" fill-opacity=".38" stroke="#dfbb77" stroke-dasharray="6 5"/>
+<text x="986" y="133" font-size="15" font-weight="700" fill="#855c1c">ПРОВАЙДЕР</text>
+<rect x="32" y="180" width="186" height="112" rx="13" fill="#eaf3ff" stroke="#87afe8" stroke-width="1.5"/>
+<text x="48" y="203" font-size="12" font-weight="700" fill="#205896">1 · ПОЛЬЗОВАТЕЛЬ</text>
+<text x="48" y="229" font-size="22" font-weight="700" fill="#152b44">GUI / CLI</text>
+<text x="48" y="256" font-size="17" font-weight="400" fill="#41566a">Сообщение</text>
+<text x="48" y="279" font-size="17" font-weight="400" fill="#41566a">и поток событий</text>
+<rect x="262" y="180" width="186" height="112" rx="13" fill="#eaf3ff" stroke="#87afe8" stroke-width="1.5"/>
+<text x="278" y="203" font-size="12" font-weight="700" fill="#205896">2 · ДОСТУП</text>
+<text x="278" y="229" font-size="22" font-weight="700" fill="#152b44">Gateway</text>
+<text x="278" y="256" font-size="17" font-weight="400" fill="#41566a">Авторизация</text>
+<text x="278" y="279" font-size="17" font-weight="400" fill="#41566a">и session owner</text>
+<rect x="492" y="180" width="186" height="112" rx="13" fill="#f0edff" stroke="#b5a4e2" stroke-width="1.5"/>
+<text x="508" y="203" font-size="12" font-weight="700" fill="#614a9b">3 · АГЕНТНЫЙ ЦИКЛ</text>
+<text x="508" y="229" font-size="22" font-weight="700" fill="#152b44">Harness</text>
+<text x="508" y="256" font-size="17" font-weight="400" fill="#41566a">История модели</text>
+<text x="508" y="279" font-size="17" font-weight="400" fill="#41566a">Лимиты и остановка</text>
+<rect x="722" y="180" width="186" height="112" rx="13" fill="#fff3df" stroke="#dfbb77" stroke-width="1.5"/>
+<text x="738" y="203" font-size="12" font-weight="700" fill="#855c1c">4 · АДАПТЕР</text>
+<text x="738" y="229" font-size="22" font-weight="700" fill="#152b44">LLM-прокси</text>
+<text x="738" y="256" font-size="17" font-weight="400" fill="#41566a">messages + tools</text>
+<text x="738" y="279" font-size="17" font-weight="400" fill="#41566a">Ответ и usage</text>
+<rect x="982" y="180" width="186" height="112" rx="13" fill="#fff3df" stroke="#dfbb77" stroke-width="1.5"/>
+<text x="998" y="203" font-size="12" font-weight="700" fill="#855c1c">5 · МОДЕЛЬ</text>
+<text x="998" y="229" font-size="22" font-weight="700" fill="#152b44">LLM</text>
+<text x="998" y="256" font-size="17" font-weight="400" fill="#41566a">Текст или</text>
+<text x="998" y="279" font-size="17" font-weight="400" fill="#41566a">tool calls</text>
+<path d="M218 236 H262" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="223" y="220" font-size="15" font-weight="600" fill="#52687d">SSH</text>
+<path d="M448 236 H492" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M678 236 H722" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M908 236 H982" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="917" y="220" font-size="15" font-weight="600" fill="#52687d">HTTPS</text>
+<rect x="492" y="394" width="210" height="112" rx="13" fill="#f0edff" stroke="#b5a4e2" stroke-width="1.5"/>
+<text x="508" y="417" font-size="12" font-weight="700" fill="#614a9b">6 · TOOL CALL</text>
+<text x="508" y="443" font-size="20" font-weight="700" fill="#152b44">Sandbox manager</text>
+<text x="508" y="470" font-size="17" font-weight="400" fill="#41566a">Проверка аргументов</text>
+<text x="508" y="493" font-size="17" font-weight="400" fill="#41566a">Контроль операции</text>
+<rect x="732" y="394" width="205" height="112" rx="13" fill="#e7f6ef" stroke="#87c5ab" stroke-width="1.5"/>
+<text x="748" y="417" font-size="12" font-weight="700" fill="#266b50">7 · ИНСТРУМЕНТ</text>
+<text x="748" y="443" font-size="22" font-weight="700" fill="#152b44">Sandbox</text>
+<text x="748" y="470" font-size="17" font-weight="400" fill="#41566a">Команда или файл</text>
+<text x="748" y="493" font-size="17" font-weight="400" fill="#41566a">stdout / stderr / exit</text>
+<path d="M585 292 V394" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="600" y="350" font-size="15" font-weight="600" fill="#52687d">start + events</text>
+<path d="M702 450 H732" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M597 506 V552 H470 V250 H492" fill="none" stroke="#647a92" stroke-width="2.2" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<text x="493" y="543" font-size="15" font-weight="600" fill="#52687d">Результат через manager → контекст</text>
+<text x="34" y="610" font-size="18" font-weight="400" fill="#41566a">Повторяем цикл, пока модель вызывает инструменты. Ответ без tool calls завершает запуск.</text>
+<text x="34" y="635" font-size="18" font-weight="400" fill="#41566a">Отмена, таймаут, критическая ошибка или лимит шагов останавливают цикл.</text>
+<text x="34" y="660" font-size="18" font-weight="400" fill="#41566a">Клиент получает прогресс и один финальный result. Success ещё не означает правильный ответ БАФ.</text>
+</g></svg>
