@@ -6,10 +6,10 @@ import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
-from tkinter.scrolledtext import ScrolledText
 
 from runtime.common import Fault
 from .api import Client, validate_workspace
+from .presentation import ChatView, COLORS, text_area
 
 
 
@@ -19,7 +19,9 @@ class HistoryWindow:
         self.client = client
         self.window = tk.Toplevel(parent)
         self.window.title("Conversation history")
-        self.window.geometry("1000x600")
+        self.window.geometry("1060x680")
+        self.window.minsize(780, 520)
+        self.window.configure(background=COLORS["background"])
         self.window.columnconfigure(1, weight=1)
         self.window.rowconfigure(1, weight=1)
         self.closed = False
@@ -30,12 +32,17 @@ class HistoryWindow:
         self.list_generation = self.message_generation = 0
         self.loading_list = self.loading_messages = False
         self.status = tk.StringVar(value="")
-        ttk.Label(self.window, text="Saved conversations (view only)").grid(
-            row=0, column=0, columnspan=2, sticky="w", padx=8, pady=8)
-        self.listbox = tk.Listbox(self.window, width=38, exportselection=False)
+        ttk.Label(self.window, text="Conversation history", style="Title.TLabel").grid(
+            row=0, column=0, columnspan=2, sticky="w", padx=20, pady=20)
+        self.listbox = tk.Listbox(self.window, width=32, exportselection=False,
+                                  background=COLORS["panel"], foreground=COLORS["text"],
+                                  selectbackground=COLORS["selection"], selectforeground=COLORS["text"],
+                                  font="TkDefaultFont", relief="flat", borderwidth=0,
+                                  highlightthickness=1, highlightbackground=COLORS["border"],
+                                  highlightcolor=COLORS["accent"], activestyle="none")
         self.listbox.grid(row=1, column=0, sticky="nsew", padx=8)
         self.listbox.bind("<<ListboxSelect>>", self.select)
-        self.transcript = ScrolledText(self.window, wrap="word", state="disabled")
+        self.transcript = text_area(self.window, wrap="word", state="disabled", width=30)
         self.transcript.grid(row=1, column=1, sticky="nsew", padx=(0, 8))
         controls = ttk.Frame(self.window)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew", padx=8, pady=8)
@@ -149,28 +156,13 @@ class HistoryWindow:
 
 def launch(server, token, workspace_root, remote=None):
     root = tk.Tk()
-    root.title("Project A — remote folder" if remote else "Project A — local server folder")
-    root.geometry("900x650")
-    root.minsize(700, 500)
-    root.columnconfigure(0, weight=1)
-    # Only the activity area grows/shrinks; reserve space for the message controls.
-    root.rowconfigure(2, weight=1)
     default_folder = "demo" if not remote and workspace_root and (Path(workspace_root) / "demo").is_dir() else ""
     values = {"server": tk.StringVar(value=remote["ssh_host"] if remote else server), "token": tk.StringVar(value=token),
               "folder": tk.StringVar(value=default_folder), "mode": tk.StringVar(value="rw")}
     state = {"client": None, "session": None, "run": None, "cursor": 0, "watching": False, "connecting": False}
     messages = queue.Queue()
-    top = ttk.Frame(root, padding=12)
-    top.grid(row=0, column=0, sticky="ew")
-    for row, label in enumerate(("server", "token", "folder")):
-        ttk.Label(top, text=label.capitalize()).grid(row=row, column=0, sticky="w", pady=3)
-        ttk.Entry(top, textvariable=values[label], width=80,
-                  show="*" if label == "token" else "",
-                  state="readonly" if remote and label == "server" else "normal").grid(row=row, column=1, sticky="ew", padx=6)
-    top.columnconfigure(1, weight=1)
-    hint = ("Choose a folder on this computer. Server: " + remote["ssh_host"] if remote
-            else "Select a folder under WORKSPACE_ROOT on the server machine.")
-    ttk.Label(top, text=hint).grid(row=3, column=0, columnspan=2, sticky="w")
+    view = ChatView(root, values, remote)
+    prompt = view.prompt
 
     def choose():
         if remote:
@@ -192,22 +184,7 @@ def launch(server, token, workspace_root, remote=None):
             except Fault as exc:
                 messages.put(("log", str(exc)))
 
-    ttk.Button(top, text="Choose folder", command=choose).grid(row=2, column=2)
-    buttons = ttk.Frame(root, padding=(12, 0))
-    buttons.grid(row=1, column=0, sticky="ew")
-    ttk.Combobox(buttons, textvariable=values["mode"], values=["rw", "ro"], state="readonly", width=5).pack(side="left")
-    activity = ttk.LabelFrame(root, text="Activity (read-only)", padding=6)
-    activity.grid(row=2, column=0, sticky="nsew", padx=12, pady=10)
-    output = ScrolledText(activity, height=6, wrap="word", state="disabled")
-    output.pack(fill="both", expand=True)
-    composer = ttk.LabelFrame(root, text="Message", padding=8)
-    composer.grid(row=3, column=0, sticky="ew", padx=12, pady=(0, 12))
-    composer.columnconfigure(0, weight=1)
-    prompt = tk.Text(composer, height=4, wrap="word")
-    prompt.grid(row=0, column=0, sticky="ew")
-    send_controls = ttk.Frame(composer)
-    send_controls.grid(row=1, column=0, sticky="ew", pady=(6, 0))
-    ttk.Label(send_controls, text="Type your request here. Ctrl+Enter to send.").pack(side="left")
+    view.choose.configure(command=choose)
 
     def worker(fn, daemon=True):
         def work():
@@ -277,7 +254,7 @@ def launch(server, token, workspace_root, remote=None):
             return
         state["watching"] = True
         client, session, cursor = state["client"], state["session"], state["cursor"]
-        messages.put(("log", "You: " + text))
+        messages.put(("user", text))
         prompt.delete("1.0", "end")
 
         def work():
@@ -321,10 +298,10 @@ def launch(server, token, workspace_root, remote=None):
             client = Client(values["server"].get(), values["token"].get())
         HistoryWindow(root, client)
 
-    for name, callback in (("Connect", connect), ("Reconnect events", reconnect), ("Cancel", cancel),
-                           ("History", history)):
-        ttk.Button(buttons, text=name, command=callback).pack(side="left", padx=6)
-    ttk.Button(send_controls, text="Send", command=send).pack(side="right")
+    for button, callback in ((view.connect, connect), (view.reconnect, reconnect),
+                             (view.cancel, cancel), (view.history, history), (view.send, send)):
+        button.configure(command=callback)
+    view.update_controls(state)
 
     def submit_shortcut(_event):
         send()
@@ -332,17 +309,16 @@ def launch(server, token, workspace_root, remote=None):
 
     prompt.bind("<Control-Return>", submit_shortcut)
 
-    def display(text):
-        output.configure(state="normal")
-        output.insert("end", text + "\n")
-        output.see("end")
-        output.configure(state="disabled")
+    display = view.notice
 
     def poll():
         while not messages.empty():
             kind, data = messages.get_nowait()
             if kind == "connected":
                 state.update(client=data[0], session=data[1], cursor=0, run=None, disconnect_reported=False)
+                view.session.set("Session " + data[1][:12])
+                view.model.set("Model shown after first run")
+                view.activity.set("Workspace connected. Write your request below.")
                 display("Connected: " + data[1])
                 prompt.focus_set()
             elif kind == "connect_done":
@@ -353,9 +329,11 @@ def launch(server, token, workspace_root, remote=None):
                 state["run"] = data
             elif kind == "event":
                 state["cursor"] = data["seq"]
-                display(json.dumps(data, ensure_ascii=False))
+                view.event(data)
                 if data["type"] == "result" and data["run_id"] == state["run"]:
                     state["run"] = None
+            elif kind == "user":
+                view.message("user", data)
             elif kind == "log":
                 display(data)
         client = state["client"]
@@ -364,6 +342,7 @@ def launch(server, token, workspace_root, remote=None):
                 and (client.process is None or client.process.poll() is not None)):
             state["disconnect_reported"] = True
             display("Remote folder disconnected. Click Connect to create a new mount/session.")
+        view.update_controls(state)
         root.after(80, poll)
 
     def close():
