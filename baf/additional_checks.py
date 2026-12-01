@@ -44,8 +44,10 @@ def observed_degraded_probe(events):
 
     Wrapper grammar: EXIT=3, --- STDOUT ---, two probe stdout lines,
     --- STDERR ---, the exact warning; optionally --- LAST STDOUT LINE ---
-    and a duplicate JSON record. Spaces inside headers and CRLF are accepted.
-    This is textual observation, not proof against a forged full transcript.
+    and a duplicate JSON record. Also accept the original two stdout lines plus
+    a final EXIT_CODE=3 (or EXIT=3), with the exact warning on actual stderr.
+    Spaces inside headers and CRLF are accepted. This is textual observation,
+    not proof against a forged full transcript.
     """
     expected = {"healthy": 2, "total": 3, "status": "degraded"}
     warning = "one replica unavailable; no automatic retry"
@@ -85,6 +87,10 @@ def observed_degraded_probe(events):
         if code != 0 or error is not None:
             continue
         lines = stdout.strip().splitlines()
+        if (len(lines) == 3
+                and re.fullmatch(r"(?:EXIT_CODE|EXIT)[ \t]*=[ \t]*3", lines[2]) is not None
+                and valid_streams("\n".join(lines[:2]), stderr)):
+            return True
         if (len(lines) not in (6, 8) or re.fullmatch(r"EXIT[ \t]*=[ \t]*3", lines[0]) is None
                 or not header(lines[1], "STDOUT") or not header(lines[4], "STDERR")):
             continue

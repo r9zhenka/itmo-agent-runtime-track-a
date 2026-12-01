@@ -1,0 +1,14 @@
+{
+  "scope": "Current main working tree offline validation, separate from frozen live campaign",
+  "live_model_evaluated": false,
+  "docker_integration_executed": false,
+  "sources_sha256": {
+    "baf/additional_checks.py": "bfb244b6506ccd8d5c522e3ecc083ef0d0106bb6d23faf09ef6bed2f42421ff1",
+    "scripts/regrade_cp3_observations.py": "133655e23ba75db195dd38269785520b383e0ec1be4587116db985435f1ae2c7",
+    "tests/test_cp3_regrade.py": "de610555aac2dcb116cc3861103e0ec5ea367cf61a3374806ad1aca4b4937ee7",
+    "tests/test_observation_tail_status.py": "0d1b3c2a6f8c43fc660ffead05d2e443f8e40ed76dbb737ae5a7a983e69a4f7e",
+    "client/desktop.py": "8376e48fc039f1b7b8906c2a1a67b137ebd7c6d0ffd55a9fee26752b5692e8e9",
+    "client/presentation.py": "89fe3521acf68cc35264429e16bb42b453af303c6bf2a5b764be118e847dca06",
+    "tests/test_desktop_presentation.py": "1024af7b109145ccb589007df734dd14b7ad0e0ca304a814a1a450ad339c808c"
+  }
+}

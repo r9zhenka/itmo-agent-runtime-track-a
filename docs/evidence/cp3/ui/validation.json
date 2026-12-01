@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-01T20:53:54.206345+00:00",
+  "passed": true,
+  "gui_source_sha256": {
+    "client/desktop.py": "8376e48fc039f1b7b8906c2a1a67b137ebd7c6d0ffd55a9fee26752b5692e8e9",
+    "client/presentation.py": "89fe3521acf68cc35264429e16bb42b453af303c6bf2a5b764be118e847dca06"
+  },
+  "still_matches_checked_source": true,
+  "unit_tests": 14,
+  "command": "python3 -B -m unittest tests.test_client tests.test_history_client tests.test_desktop_presentation -v",
+  "actual_tk_fake_client_scenario": "passed",
+  "callback_errors": 0,
+  "live_llm_requests": 0,
+  "production_mutations": false,
+  "checks": [
+    "connect and token capture",
+    "send and event rendering",
+    "cancel",
+    "reconnect cursor and duplicate suppression",
+    "history before local connect",
+    "history pagination and stale response rejection",
+    "read-only renderers",
+    "close cleanup",
+    "remote connection guards"
+  ],
+  "not_checked": [
+    "physical Ctrl+Enter keypress",
+    "visual DPI/layout evaluation",
+    "live backend end-to-end for redesigned UI"
+  ]
+}
