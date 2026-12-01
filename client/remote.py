@@ -104,6 +104,12 @@ class RemoteClient(Client):
         if self.process is None or self.process.poll() is not None:
             raise Fault("transport", self.last_error or self.stderr_tail or "Client folder disconnected; reconnect it", 503)
 
+    def event_batch(self, session_id, after=0):
+        # A dead SSH helper cannot recover by retrying its abandoned local port.
+        # Keep ordinary SSE retry behavior while the owning tunnel is still alive.
+        self.ensure_connected()
+        yield from super().event_batch(session_id, after)
+
     def send(self, *args, **kwargs):
         self.ensure_connected()
         return super().send(*args, **kwargs)
