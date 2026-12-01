@@ -12,6 +12,141 @@ from runtime.common import Fault
 from .api import Client, validate_workspace
 
 
+
+class HistoryWindow:
+    """Read-only, paginated history; all Tk work stays on the UI thread."""
+    def __init__(self, parent, client):
+        self.client = client
+        self.window = tk.Toplevel(parent)
+        self.window.title("Conversation history")
+        self.window.geometry("1000x600")
+        self.window.columnconfigure(1, weight=1)
+        self.window.rowconfigure(1, weight=1)
+        self.closed = False
+        self.replies = queue.Queue()
+        self.conversations = []
+        self.selected = None
+        self.before = self.after = None
+        self.list_generation = self.message_generation = 0
+        self.loading_list = self.loading_messages = False
+        self.status = tk.StringVar(value="")
+        ttk.Label(self.window, text="Saved conversations (view only)").grid(
+            row=0, column=0, columnspan=2, sticky="w", padx=8, pady=8)
+        self.listbox = tk.Listbox(self.window, width=38, exportselection=False)
+        self.listbox.grid(row=1, column=0, sticky="nsew", padx=8)
+        self.listbox.bind("<<ListboxSelect>>", self.select)
+        self.transcript = ScrolledText(self.window, wrap="word", state="disabled")
+        self.transcript.grid(row=1, column=1, sticky="nsew", padx=(0, 8))
+        controls = ttk.Frame(self.window)
+        controls.grid(row=2, column=0, columnspan=2, sticky="ew", padx=8, pady=8)
+        ttk.Button(controls, text="Refresh", command=self.refresh).pack(side="left")
+        self.more_list = ttk.Button(controls, text="More conversations", command=self.load_list)
+        self.more_list.pack(side="left", padx=6)
+        self.more_messages = ttk.Button(controls, text="More messages", command=self.load_messages)
+        self.more_messages.pack(side="left")
+        ttk.Label(self.window, textvariable=self.status, wraplength=950).grid(
+            row=3, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 8))
+        self.window.protocol("WM_DELETE_WINDOW", self.close)
+        self.refresh()
+        self.window.after(80, self.poll)
+
+    def close(self):
+        self.closed = True
+        self.window.destroy()
+
+    def write(self, text, clear=False):
+        self.transcript.configure(state="normal")
+        if clear:
+            self.transcript.delete("1.0", "end")
+        self.transcript.insert("end", text)
+        self.transcript.configure(state="disabled")
+
+    def request(self, kind, generation, operation):
+        def work():
+            try:
+                result, error = operation(), None
+            except Exception as exc:
+                result, error = None, str(exc)
+            self.replies.put((kind, generation, result, error))
+        threading.Thread(target=work, daemon=True).start()
+
+    def refresh(self):
+        self.list_generation += 1
+        self.message_generation += 1
+        self.conversations.clear()
+        self.listbox.delete(0, "end")
+        self.selected = self.before = self.after = None
+        self.loading_list = self.loading_messages = False
+        self.more_messages.configure(state="disabled")
+        self.write("Select a conversation to view saved messages.\n", clear=True)
+        self.load_list()
+
+    def load_list(self):
+        if self.loading_list or (self.conversations and self.before is None):
+            return
+        self.loading_list = True
+        self.more_list.configure(state="disabled")
+        self.status.set("Loading conversations…")
+        before = self.before
+        self.request("list", self.list_generation,
+                     lambda: self.client.history_list(before=before))
+
+    def select(self, _event=None):
+        selection = self.listbox.curselection()
+        if not selection:
+            return
+        item = self.conversations[selection[0]]
+        if item["session_id"] == self.selected:
+            return
+        self.selected = item["session_id"]
+        self.message_generation += 1
+        self.loading_messages = False
+        self.after = 0
+        self.write(f"Session: {self.selected}\nWorkspace: {item['workspace']}\n"
+                   f"Mode: {item['mode']} · Status: {item['status']}\n\n", clear=True)
+        self.load_messages()
+
+    def load_messages(self):
+        if not self.selected or self.loading_messages or self.after is None:
+            return
+        self.loading_messages = True
+        self.more_messages.configure(state="disabled")
+        self.status.set("Loading messages…")
+        sid, after = self.selected, self.after
+        generation = (self.list_generation, self.message_generation)
+        self.request("messages", generation,
+                     lambda: self.client.history_get(sid, after=after))
+
+    def poll(self):
+        if self.closed or not self.window.winfo_exists():
+            return
+        while not self.replies.empty():
+            kind, generation, result, error = self.replies.get_nowait()
+            if kind == "list":
+                if generation != self.list_generation:
+                    continue
+                self.loading_list = False
+                if not error:
+                    self.before = result["next_before"]
+                    for item in result["conversations"]:
+                        self.conversations.append(item)
+                        self.listbox.insert("end", f"{item['session_id'][:12]} · {item['status']} · {item['workspace']}")
+                self.more_list.configure(state="normal" if error or self.before is not None else "disabled")
+            else:
+                if generation != (self.list_generation, self.message_generation):
+                    continue
+                self.loading_messages = False
+                if not error:
+                    self.after = result["next_after"]
+                    for item in result["messages"]:
+                        self.write(f"{item['role']} · {item['status']} · {item['created_at']}\n{item['text']}\n\n")
+                    if not result["messages"] and self.after is None:
+                        self.write("No saved messages on this page.\n")
+                self.more_messages.configure(state="normal" if error or self.after is not None else "disabled")
+            self.status.set(error or "History is view only. To send a message, use the active connection in the main window.")
+        self.window.after(80, self.poll)
+
+
 def launch(server, token, workspace_root, remote=None):
     root = tk.Tk()
     root.title("Project A — remote folder" if remote else "Project A — local server folder")
@@ -171,7 +306,23 @@ def launch(server, token, workspace_root, remote=None):
             client, session = state["client"], state["session"]
             worker(lambda: messages.put(("log", json.dumps(client.cancel(session)))))
 
-    for name, callback in (("Connect", connect), ("Reconnect events", reconnect), ("Cancel", cancel)):
+    def history():
+        if remote:
+            client = state["client"]
+            if client is None:
+                messages.put(("log", "Click Connect before viewing history through the SSH tunnel."))
+                return
+            try:
+                client.ensure_connected()
+            except Fault:
+                messages.put(("log", "Remote folder disconnected. Click Connect before viewing history."))
+                return
+        else:
+            client = Client(values["server"].get(), values["token"].get())
+        HistoryWindow(root, client)
+
+    for name, callback in (("Connect", connect), ("Reconnect events", reconnect), ("Cancel", cancel),
+                           ("History", history)):
         ttk.Button(buttons, text=name, command=callback).pack(side="left", padx=6)
     ttk.Button(send_controls, text="Send", command=send).pack(side="right")
 

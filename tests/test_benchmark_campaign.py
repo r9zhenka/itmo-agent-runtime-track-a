@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import tempfile
 import threading
 import unittest
@@ -16,6 +17,7 @@ class CampaignTests(unittest.TestCase):
 
         class Client:
             def __init__(self, *args):
+                self.args = args
                 clients.append(self)
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "results.jsonl"
@@ -36,6 +38,13 @@ class CampaignTests(unittest.TestCase):
         return {"task": case["id"], "repeat": repeat, "pass": success, "reason": "ok" if success else
                 json.dumps({"kind": error_kind, "message": "test error"}), "error_kind": error_kind,
                 "tokens": tokens, "model": {"provider": provider, "model": "fixture-model"}}
+
+    def test_isolated_environment_gateway_port_is_used_without_an_env_file(self):
+        with patch.dict(os.environ, {"GATEWAY_PORT": "28123"}, clear=True):
+            status, rows, clients, _ = self.invoke(lambda client, case, root, repeat: self.result(case, repeat))
+        self.assertEqual(status, 0)
+        self.assertEqual(clients[0].args[0], "http://127.0.0.1:28123")
+        self.assertEqual(len(rows), 1)
 
     def test_finished_campaign_does_not_require_budget_for_a_nonexistent_next_run(self):
         status, rows, _, _ = self.invoke(lambda client, case, root, repeat: self.result(case, repeat, tokens=10),

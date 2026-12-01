@@ -83,8 +83,10 @@ services:
     environment:
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run make init}
       MAX_STEPS: ${MAX_STEPS:-16}
+      HARNESS_POLICY: ${HARNESS_POLICY:-baseline}
       RUN_TIMEOUT: ${RUN_TIMEOUT:-600}
-    volumes: [traces:/traces]
+      HISTORY_DB: /data/history.sqlite3
+    volumes: [traces:/traces, history:/data]
     depends_on:
       sandbox-manager:
         condition: service_healthy
@@ -112,3 +114,4 @@ networks:
 
 volumes:
   traces: {}
+  history: {}

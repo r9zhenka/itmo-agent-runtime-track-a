@@ -9,6 +9,159 @@
         "v": {
           "const": 0
         },
+        "conversations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "session_id": {
+                "type": "string"
+              },
+              "workspace": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "ro",
+                  "rw"
+                ]
+              },
+              "created_at": {
+                "type": "number"
+              },
+              "updated_at": {
+                "type": "number"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "session_id",
+              "workspace",
+              "mode",
+              "created_at",
+              "updated_at",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "next_before": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "conversations",
+        "next_before"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 0
+        },
+        "conversation": {
+          "type": "object",
+          "properties": {
+            "session_id": {
+              "type": "string"
+            },
+            "workspace": {
+              "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "ro",
+                "rw"
+              ]
+            },
+            "created_at": {
+              "type": "number"
+            },
+            "updated_at": {
+              "type": "number"
+            },
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "session_id",
+            "workspace",
+            "mode",
+            "created_at",
+            "updated_at",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "seq": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "created_at": {
+                "type": "number"
+              },
+              "run_id": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "seq",
+              "role",
+              "text",
+              "created_at",
+              "run_id",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "next_after": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "conversation",
+        "messages",
+        "next_after"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": 0
+        },
         "session_id": {
           "type": "string"
         }

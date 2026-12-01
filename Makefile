@@ -15,9 +15,9 @@ test-ci:
 check-all:
 	$(PYTHON) -m scripts.check_all $(CHECK_ARGS)
 test-ui:
-	$(PYTHON) -m unittest tests.test_client -v
+	$(PYTHON) -m unittest tests.test_client tests.test_history_client -v
 test-infra:
-	$(PYTHON) -m unittest tests.test_protocol tests.test_runtime tests.test_engine -v
+	$(PYTHON) -m unittest tests.test_protocol tests.test_runtime tests.test_engine tests.test_history -v
 test-docker:
 	$(PYTHON) -m scripts.docker_check
 test-b6-docker:

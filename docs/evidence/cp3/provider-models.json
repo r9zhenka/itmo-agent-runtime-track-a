@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-12-01T19:32:19.517730+00:00",
+  "endpoint": "https://litellm-backend.deeppavlov.ai/v1/models",
+  "available_models": [
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  ],
+  "method": "Authenticated GET through previously configured SSH Unix proxy; credentials stayed on Ubuntu",
+  "live_completion_requests": 0
+}

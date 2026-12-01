@@ -118,3 +118,23 @@ retain a final check-to-mutation window, so this is not a distributed edit lock.
 See [the detailed architecture](cp2-architecture.md) and
 [historical event walkthrough](cp2-trace-walkthrough.md). Historical campaign
 events predate sandbox `tool_progress`; they are not retroactively rewritten.
+
+
+## Conversation archive (CP3 extension)
+
+Authenticated client RPCs use the existing `/v0` endpoint: `history_list`
+(optional `limit=30`, `before` integer cursor) and `history_get` (`session_id`,
+optional `after=0`, `limit=100`). Limits must be 1–100. List pagination uses
+creation-order IDs; message pagination uses per-conversation sequence numbers.
+Use `next_before` / `next_after` until null. Response pages are byte-bounded.
+Only the authenticated identity's archive is visible, including after service
+restart or live-session eviction. Foreign and unknown conversation IDs both
+return 403. Public requests cannot supply `owner`.
+
+The gateway adds `owner` to internal create/history calls, protected by the
+internal token; see `contracts/gateway-harness.v0.schema.json`. Execution calls
+still require a live gateway/session and cannot resume an archived conversation.
+SQLite stores user/final-assistant text and status, not model system instructions,
+tool arguments/outputs or credentials from service configuration. User-provided
+text is persisted as submitted. See [history](history.md) for API examples,
+privacy, restart semantics and backup.

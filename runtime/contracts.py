@@ -43,6 +43,18 @@ CLIENT = {
 }
 
 
+CLIENT["history_list"] = obj({"v": {"const": 0, "type": "integer"}, "op": {"const": "history_list"},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100},
+    "before": {"type": "integer", "minimum": 1}}, required=["v", "op"])
+CLIENT["history_get"] = obj({"v": {"const": 0, "type": "integer"}, "op": {"const": "history_get"},
+    "session_id": ID, "after": {"type": "integer", "minimum": 0},
+    "limit": {"type": "integer", "minimum": 1, "maximum": 100}}, required=["v", "op", "session_id"])
+
+# Owner is supplied only by the authenticated gateway, never by its caller.
+HARNESS = {**CLIENT, **{op: {**CLIENT[op], "properties": {**CLIENT[op]["properties"], "owner": string(128)}}
+                        for op in ("create", "history_list", "history_get")}}
+
+
 def validate(value, schema, path="request"):
     import re
     types = {"object": dict, "array": list, "string": str, "integer": int, "number": (int, float)}

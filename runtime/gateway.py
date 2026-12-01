@@ -35,13 +35,15 @@ class Gateway:
     def dispatch_authenticated(self, body, principal):
         op = validate_request(body, CLIENT)
         args = {k: v for k, v in body.items() if k not in ("v", "op")}
+        if op in ("history_list", "history_get"):
+            return self.harness(op, owner=principal, **args)
         if op == "create":
             # Request-id replay is scoped to identity, not to the shared gateway.
             args["request_id"] = hashlib.sha256(json.dumps(
                 [principal, args["request_id"]], ensure_ascii=True).encode()).hexdigest()
             # The harness already deduplicates identity-scoped request IDs. A
             # slow upstream create must not lock authorization for other sessions.
-            result = self.harness(op, **args)
+            result = self.harness(op, owner=principal, **args)
             sid = result["session_id"]
             with self.lock:
                 if sid in self.owners and self.owners[sid]["owner"] != principal:
@@ -52,7 +54,13 @@ class Gateway:
                     del self.owners[old]
                 return result
         self.authorize(args["session_id"], principal)
-        result = self.harness(op, **args)
+        try:
+            result = self.harness(op, **args)
+        except Fault as exc:
+            if op == "release" and exc.kind == "history" and (exc.details or {}).get("resources_released") is True:
+                with self.lock:
+                    self.owners[args["session_id"]]["closed"] = True
+            raise
         if op == "release":
             with self.lock:
                 self.owners[args["session_id"]]["closed"] = True

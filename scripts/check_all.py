@@ -50,12 +50,12 @@ def replay_environment(root, port, project):
     for key in list(env):
         if key.startswith(("LLM_", "COMPOSE_")) or key == "PYTHONPATH":
             env.pop(key)
-    env.update(LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
+    env.update(HARNESS_POLICY="baseline", LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
                LLM_EXTRA_JSON="{}", LLM_HTTP_PROXY="", LLM_PROXY_SOCKET="",
                ALLOW_LOCAL_RW="1", GATEWAY_PORT=str(port), GATEWAY_BIND="127.0.0.1",
                WORKSPACE_ROOT=str(root / "workspaces"), INSTANCE_ID=project,
                CLIENT_TOKEN=secrets.token_urlsafe(32), INTERNAL_TOKEN=secrets.token_urlsafe(32),
-               CLIENT_IDENTITIES_JSON="",
+               CLIENT_IDENTITIES_JSON=json.dumps({"history-bob": secrets.token_urlsafe(32)}),
                SANDBOX_UID=str(os.getuid()), SANDBOX_GID=str(os.getgid()),
                PYTHONDONTWRITEBYTECODE="1")
     return env
@@ -208,6 +208,7 @@ def main():
             else:
                 # check_ssh_mount now takes its gateway port from this stack's environment.
                 run("ssh-fuse-docker", [sys.executable, "-m", "scripts.check_ssh_mount", "--gateway-port", str(port)])
+            run("conversation-history-restart", [sys.executable, "-m", "scripts.check_history", "--project", project])
             run("deployed-controller-crashes", [sys.executable, "-m", "scripts.check_watchdog_crash", "--project", project])
             run("recording-artifact-audit", [sys.executable, "-m", "scripts.check_recordings",
                 "--directory", "baf/recordings", "--output", "results/recorded-audit.json"])

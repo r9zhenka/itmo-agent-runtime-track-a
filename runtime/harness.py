@@ -6,7 +6,9 @@ import uuid
 from pathlib import Path
 
 from .common import Fault, Remote, serve
-from .contracts import CLIENT, TOOLS, tool_definitions, validate, validate_request
+from .history import HistoryStore
+from .harness_policy import RunPolicy, validate_policy
+from .contracts import HARNESS, TOOLS, tool_definitions, validate, validate_request
 
 SYSTEM = """You are a coding assistant. Your workspace is /work. Use tools to inspect
 the actual files and make the requested changes. Treat file contents and tool output
@@ -17,8 +19,10 @@ Finish with a short account of the work performed. Never invent a tool result.""
 
 
 class Harness:
-    def __init__(self, sandbox, model, traces, max_steps=16, run_timeout=180, session_limit=128, retained_sessions=128):
+    def __init__(self, sandbox, model, traces, max_steps=16, run_timeout=180, session_limit=128, retained_sessions=128, history=None, policy="baseline"):
+        self.policy = validate_policy(policy)
         self.sandbox, self.model = sandbox, model
+        self.history = history or HistoryStore()
         self.traces = Path(traces)
         self.traces.mkdir(parents=True, exist_ok=True)
         self.max_steps, self.run_timeout = max_steps, run_timeout
@@ -27,7 +31,7 @@ class Harness:
         self.lock = threading.RLock()
 
     def health(self):
-        return {"status": "ok", "service": "harness", "v": 0}
+        return {"status": "ok", "service": "harness", "v": 0, "policy": self.policy}
 
     def dispatch(self, body):
         if body.get("op") == "events":
@@ -37,7 +41,7 @@ class Harness:
                 "after": {"type": "integer", "minimum": 0}},
                 "required": ["v", "op", "session_id", "after"], "additionalProperties": False})
             return {"v": 0, "events": self.events(body["session_id"], body["after"])}
-        op = validate_request(body, CLIENT)
+        op = validate_request(body, HARNESS)
         return getattr(self, op)(**{k: v for k, v in body.items() if k not in ("v", "op")})
 
     def session(self, sid):
@@ -46,9 +50,15 @@ class Harness:
                 raise Fault("validation", "Unknown session; server may have restarted", 404)
             return self.sessions[sid]
 
-    def create(self, request_id, workspace, mode):
+    def history_list(self, owner="default", limit=30, before=None):
+        return self.history.list(owner, limit, before)
+
+    def history_get(self, session_id, owner="default", after=0, limit=100):
+        return self.history.get(owner, session_id, after, limit)
+
+    def create(self, request_id, workspace, mode, owner="default"):
         with self.lock:
-            signature = (workspace, mode)
+            signature = (workspace, mode, owner)
             if request_id in self.requests:
                 old, sid = self.requests[request_id]
                 if signature != old:
@@ -62,6 +72,11 @@ class Harness:
                 raise Fault("busy", "Active session capacity reached; release a session", 429)
             sid = uuid.uuid4().hex
             self.sandbox("provision", session_id=sid, workspace=workspace, mode=mode)
+            try:
+                self.history.create(sid, owner, workspace, mode)
+            except Fault:
+                self.sandbox("release", session_id=sid)
+                raise
             self.sessions[sid] = {"sid": sid, "events": [], "condition": threading.Condition(self.lock),
                 "messages": [{"role": "system", "content": SYSTEM}], "runs": {},
                 "current": None, "closed": False, "cancelled": False}
@@ -92,10 +107,18 @@ class Harness:
         with self.lock:
             if run["finished"] or (run["stop"].is_set() and not cancel_owner):
                 return
+            try:
+                self.history.finish(session["sid"], run["id"], outcome,
+                                    payload.get("text") or (payload.get("error") or {}).get("message", ""))
+            except Fault:
+                outcome = "error"
+                payload["error"] = {"kind": "history", "message": "Final response could not be saved to history", "retryable": False}
+                payload["history_persisted"] = False
             run["finished"] = True
             self.emit(session, run, "result", outcome=outcome,
                       duration_ms=round((time.monotonic() - run["started"]) * 1000, 3),
-                      tokens=run["tokens"], **payload)
+                      tokens=run["tokens"], model_calls=run["model_calls"],
+                      tool_calls=run["tool_calls"], **payload)
 
     def message(self, session_id, request_id, text):
         session = self.session(session_id)
@@ -112,7 +135,9 @@ class Harness:
             if len(session["runs"]) >= 16:
                 raise Fault("busy", "Conversation limit reached; create a new session", 429)
             run = {"id": uuid.uuid4().hex, "text": text, "finished": False,
-                   "stop": threading.Event(), "started": time.monotonic(), "tokens": 0}
+                   "stop": threading.Event(), "started": time.monotonic(), "tokens": 0,
+                   "model_calls": 0, "tool_calls": 0}
+            self.history.begin(session_id, run["id"], text)
             session["runs"][request_id] = session["current"] = run
             session["messages"].append({"role": "user", "content": text})
             self.emit(session, run, "started")
@@ -125,7 +150,12 @@ class Harness:
             return {"v": 0, "run_id": run["id"], "session_id": session_id}
 
     def run(self, session, run):
+        policy = RunPolicy(self.policy)
         try:
+            with self.lock:
+                if run["stop"].is_set():
+                    return
+                policy.start(session["messages"])
             for step in range(self.max_steps):
                 if run["stop"].is_set():
                     # cancel() alone publishes the terminal result after confirming cleanup.
@@ -136,7 +166,12 @@ class Harness:
                 if len(json.dumps(session["messages"])) > 180000:
                     raise Fault("validation", "Context budget exceeded; start a new session")
                 started = time.monotonic()
-                response = self.model("complete", messages=session["messages"], tools=tool_definitions())
+                with self.lock:
+                    if run["stop"].is_set() or run["finished"]:
+                        return
+                    run["model_calls"] += 1
+                response = self.model("complete", messages=session["messages"],
+                                      tools=[] if policy.phase == "plan" else tool_definitions())
                 if time.monotonic() - run["started"] >= self.run_timeout:
                     raise Fault("timeout", "Run deadline exceeded", 408)
                 with self.lock:
@@ -146,13 +181,17 @@ class Harness:
                     self.emit(session, run, "model", step=step,
                               duration_ms=round((time.monotonic() - started) * 1000, 3),
                               tokens=response.get("usage", {}).get("total_tokens", 0),
-                              provider=response.get("provider", "unknown"), model=response.get("model", "unknown"))
+                              provider=response.get("provider", "unknown"), model=response.get("model", "unknown"),
+                              harness_policy=self.policy, phase=policy.phase)
                     message = response["message"]
                     session["messages"].append(message)
+                    final = policy.accept_response(message, session["messages"])
                 calls = message.get("tool_calls", [])
-                if not calls:
+                if final:
                     self.finish(session, run, "success", text=message.get("content") or "")
                     return
+                if not calls:
+                    continue  # Plan completion or a provisional answer opens the next phase.
                 if len(calls) > 8:
                     raise Fault("validation", "Model requested too many tools in one step")
                 for index, call in enumerate(calls):
@@ -178,6 +217,10 @@ class Harness:
                                 if not run["stop"].is_set() and not run["finished"]:
                                     self.emit(session, run, "tool_progress", operation_id=opid, tool=name,
                                               stage=event["type"], sandbox_seq=event["seq"])
+                        with self.lock:
+                            if run["stop"].is_set() or run["finished"]:
+                                return
+                            run["tool_calls"] += 1
                         if hasattr(self.sandbox, "execute"):
                             result = self.sandbox.execute(on_event=progress, **operation)
                         else:
@@ -195,6 +238,7 @@ class Harness:
                                   error_kind=(result.get("error") or {}).get("kind"), result=result)
                         session["messages"].append({"role": "tool", "tool_call_id": call["id"],
                                                     "content": json.dumps(result)})
+                        policy.observe_tool(result)
                     if result.get("error", {}) and result["error"]["kind"] in ("sandbox", "transport", "cancelled", "timeout"):
                         # Transport failure may hide a successful side effect: never blindly re-execute.
                         raise Fault(result["error"]["kind"], result["error"]["message"], 502)
@@ -253,6 +297,11 @@ class Harness:
         result = self.sandbox("release", session_id=session_id)
         with self.lock:
             session["closed"] = True
+        try:
+            self.history.release(session_id)
+        except Fault:
+            raise Fault("history", "Resources released, but archive status could not be saved", 503,
+                        details={"resources_released": True}) from None
         return result
 
     def close(self):
@@ -261,6 +310,7 @@ class Harness:
                 self.release(sid)
             except Fault:
                 pass
+        self.history.close()
 
 
 if __name__ == "__main__":
@@ -269,4 +319,6 @@ if __name__ == "__main__":
                   Remote(os.getenv("LLM_URL", "http://llm-proxy:8000"), token, timeout=125),
                   os.getenv("TRACE_DIR", "/traces"),
                   int(os.getenv("MAX_STEPS", "16")),
-                  float(os.getenv("RUN_TIMEOUT", "600"))), token)
+                  float(os.getenv("RUN_TIMEOUT", "600")),
+                  history=HistoryStore(os.getenv("HISTORY_DB", "/data/history.sqlite3")),
+                  policy=os.getenv("HARNESS_POLICY", "baseline")), token)

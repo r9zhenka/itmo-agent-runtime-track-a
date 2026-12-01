@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.14.10",
+    "system": "Linux",
+    "kernel": "7.3.3-100.fc43.x86_64",
+    "architecture": "x86_64",
+    "timestamp_utc": "2026-12-01T19:13:58.366763+00:00"
+  },
+  "checks": [
+    {
+      "phase": "before_restart",
+      "messages_preserved": true,
+      "pagination": true,
+      "owner_isolation": true,
+      "owner_injection_rejected": true
+    },
+    {
+      "phase": "after_restart",
+      "messages_preserved": true,
+      "pagination": true,
+      "owner_isolation": true,
+      "owner_injection_rejected": true
+    },
+    {
+      "phase": "archived_execution",
+      "old_sessions_rejected": true
+    }
+  ],
+  "backend": "real isolated Compose + SQLite history volume",
+  "live_model_calls": 0,
+  "history_volume": "project-a-check-c60b7eb88c08_history",
+  "synthetic_model_requests": 2
+}

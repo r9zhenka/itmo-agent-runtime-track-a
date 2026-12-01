@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from runtime.contracts import CLIENT, SANDBOX, TOOLS, obj
+from runtime.contracts import CLIENT, HARNESS, SANDBOX, TOOLS, obj
 
 
 def schemas():
@@ -37,7 +37,17 @@ def schemas():
             "type": {"enum": ["started", "running", "result"]}},
         "allOf": [{"if": {"properties": {"type": {"const": "result"}}},
                    "then": {"required": ["result"], "properties": {"result": result}}}]}
-    replies = [obj(base),
+    conversation = obj({"session_id": sid, "workspace": {"type": "string"},
+        "mode": {"enum": ["ro", "rw"]}, "created_at": {"type": "number"},
+        "updated_at": {"type": "number"}, "status": {"type": "string"}})
+    history_message = obj({"seq": {"type": "integer", "minimum": 1},
+        "role": {"enum": ["user", "assistant"]}, "text": {"type": "string"},
+        "created_at": {"type": "number"}, "run_id": sid, "status": {"type": "string"}})
+    replies = [obj({"v": {"const": 0}, "conversations": {"type": "array", "items": conversation},
+                    "next_before": {"type": ["integer", "null"]}}),
+               obj({"v": {"const": 0}, "conversation": conversation,
+                    "messages": {"type": "array", "items": history_message},
+                    "next_after": {"type": ["integer", "null"]}}), obj(base),
                obj({**base, "operation_id": sid, "accepted": {"const": True},
                     "after": {"type": "integer", "minimum": 0}}),
                obj({"v": {"const": 0}, "events": {"type": "array", "items": sandbox_event}}), obj({**base, "run_id": sid}),
@@ -50,6 +60,7 @@ def schemas():
                     "details": {"type": "object"}}, required=["kind", "message", "retryable"])})]
     return {
         "client-server.v0.schema.json": {**envelope, "title": "Client requests v0", "oneOf": list(CLIENT.values())},
+        "gateway-harness.v0.schema.json": {**envelope, "title": "Internal gateway requests v0", "oneOf": list(HARNESS.values())},
         "harness-sandbox.v0.schema.json": {**envelope, "title": "Sandbox requests v0", "oneOf": sandbox_requests},
         "reply.v0.schema.json": {**envelope, "title": "RPC replies and errors v0", "oneOf": replies},
         "sandbox-result.v0.schema.json": result,

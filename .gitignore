@@ -8,3 +8,8 @@ workspaces/*
 results/*
 !results/.gitkeep
 !results/validation.json
+
+# Conversation archive and SQLite sidecars (never publish private chats).
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

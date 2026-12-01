@@ -58,6 +58,16 @@ class Client:
         return self.rpc("message", session_id=session_id, text=text,
                         request_id=request_id or uuid.uuid4().hex)["run_id"]
 
+    def history_list(self, limit=30, before=None):
+        self.check_server()
+        arguments = {"limit": limit}
+        if before is not None:
+            arguments["before"] = before
+        return self.rpc("history_list", **arguments)
+
+    def history_get(self, session_id, after=0, limit=100):
+        return self.rpc("history_get", session_id=session_id, after=after, limit=limit)
+
     def event_batch(self, session_id, after=0):
         query = urllib.parse.urlencode({"session_id": session_id, "after": after})
         req = urllib.request.Request(self.server + "/v0/events?" + query,

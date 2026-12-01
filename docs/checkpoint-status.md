@@ -113,6 +113,19 @@ has a separate cleanup owner. There is no automatic idle-session expiry or durab
 conversation recovery. Event reconnect never reexecutes an ambiguous operation;
 evicted closed sessions and restarted services lose their in-memory replay window.
 
+## Checkpoint 3 preparation
+
+Owner-scoped SQLite conversation history, authenticated archive API and a GUI
+History viewer are implemented; see [history](history.md) and [ADR 0010](adr/0010-conversation-history.md).
+The real local Docker check passed history persistence across controller restarts,
+identity isolation, Docker isolation/grading and 39/39 synthetic BAF; [evidence](evidence/cp3-preparation/README.md).
+This is not new live quality evidence or the full SSH/FUSE acceptance.
+
+Frozen-manifest validation, resumable benchmark scheduling, event archives and
+basis/composite analysis are implemented. The [completion plan](cp3-plan.md),
+[defense guide](cp3-defense.md) and [self-check](cp3-self-check.md) distinguish these
+preparations from the outstanding measured comparison. No winning pair is declared.
+
 ## Checkpoint 3 work
 
 - Run the required model/harness comparison matrix and basis-property analysis.

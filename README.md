@@ -7,6 +7,24 @@ The application and offline tests use only Python's standard library.
 
 This is the standalone repository for Project A. Assignment: [Project A](https://github.com/deeppavlov/agentic-course-itmo/blob/main/projects/A-agent-runtime.md).
 
+## Conversation history and checkpoint 3
+
+The desktop **History** button lists and opens saved conversations belonging to
+its authenticated identity. The harness stores user/final-assistant messages and
+statuses in SQLite on the persistent `history` Docker volume. This archive survives
+service restarts; it does not resume commands or restore active sessions. See
+[history, identities and backup](docs/history.md). `make down` / Compose `down -v`
+deletes the history volume as well as traces.
+
+Preparation materials: [10–15 minute defense guide](docs/cp3-defense.md),
+[35-question self-check](docs/cp3-self-check.md), and
+[local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
+
+The [checkpoint-3 completion plan](docs/cp3-plan.md) tracks the remaining three-pair
+live experiment, matrix/basis analysis and defense. Historical checkpoint-2
+measurements below describe their original revisions, before conversation storage.
+New code and offline analytics do not establish a completed live comparison.
+
 ## Scope and current evidence
 
 For the checkpoint discussion, start with the Russian [presentation and demo guide](docs/cp2-defense.md)
@@ -72,6 +90,7 @@ flowchart LR
     X[Independent watchdog] -->|Deadline / lease cleanup| D
     W[Client folder via SSH + rclone FUSE] ---|bind mount /work| D
     H --> T[Metadata JSONL traces]
+    H --> DB[SQLite conversation archive: owner-scoped]
 ```
 
 The manager and independent watchdog receive the Docker socket and share a

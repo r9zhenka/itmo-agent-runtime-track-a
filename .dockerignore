@@ -8,3 +8,7 @@
 
 !baf/recordings/
 !baf/recordings/*.json
+
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
