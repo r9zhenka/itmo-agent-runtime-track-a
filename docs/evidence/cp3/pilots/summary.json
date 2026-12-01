@@ -1,0 +1,15 @@
+{
+  "scored": false,
+  "purpose": "Independent preflight only; not part of the 351 scored attempts",
+  "pilot_attempts": 6,
+  "passed": 6,
+  "reported_tokens": 85660,
+  "initial_manual_probe_tokens": 6757,
+  "total_preflight_reported_tokens": 92417,
+  "policies": [
+    "baseline",
+    "plan-execute",
+    "verify-final"
+  ],
+  "live_provider_only": true
+}

@@ -16,7 +16,8 @@ service restarts; it does not resume commands or restore active sessions. See
 [history, identities and backup](docs/history.md). `make down` / Compose `down -v`
 deletes the history volume as well as traces.
 
-Preparation materials: [10–15 minute defense guide](docs/cp3-defense.md),
+Preparation materials: [current architecture with SQLite](docs/cp3-architecture.md),
+[10–15 minute defense guide](docs/cp3-defense.md),
 [35-question self-check](docs/cp3-self-check.md), and
 [local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
 
@@ -24,12 +25,17 @@ The [checkpoint-3 completion plan](docs/cp3-plan.md) tracks the remaining three-
 live experiment, matrix/basis analysis and defense. Historical checkpoint-2
 measurements below describe their original revisions, before conversation storage.
 New code and offline analytics do not establish a completed live comparison.
+Preparation passed **301 Fedora tests**; the separately frozen Ubuntu acceptance
+passed **291 tests and 15/15 integration steps**, including history restart,
+39/39 synthetic and 9/9 recorded tasks. See [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
+The campaign controller was added after that integration snapshot and has separate
+unit coverage; the tested runtime/policy files are unchanged.
 
 ## Scope and current evidence
 
 For the checkpoint discussion, start with the Russian [presentation and demo guide](docs/cp2-defense.md)
 and [50-question self-check workbook with hidden answers](docs/cp2-self-check.md).
-Current acceptance: **225 tests on Fedora and Ubuntu, 14/14 integration steps,
+Checkpoint-2 acceptance: **225 tests on Fedora and Ubuntu, 14/14 integration steps,
 39/39 synthetic cases and 9/9 recorded smoke cases**; see the
 [final summary](docs/evidence/cp2-fixes/ubuntu/summary.json).
 

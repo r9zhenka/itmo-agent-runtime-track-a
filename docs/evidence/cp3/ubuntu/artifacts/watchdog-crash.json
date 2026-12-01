@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.12.3",
+    "system": "Linux",
+    "kernel": "6.8.0-139-generic",
+    "architecture": "x86_64",
+    "timestamp_utc": "2026-12-01T19:41:21.043036+00:00"
+  },
+  "checks": [
+    {
+      "scenario": "manager container SIGKILL",
+      "passed": true,
+      "controller": "9e65f87281251c398cc0d1a7f38eef1a3a474eb8548dcc1d15d79d76ec29d68a",
+      "watchdog": "e2949e739da31b92d52ec7ba3007495f0a0d3ec1dd2a37302019430b3326cb85",
+      "session_id": "watchdog-ff1b669f88c14c25bfa5131379322e07",
+      "execution_container": "9b0f33ef6aa47882991233d643e7ea730b0098d06a82ded76f263a6ba8b5a94f",
+      "immutable_deadline": 1796154089.7156918,
+      "controller_killed": true,
+      "removed": true,
+      "watchdog_deadline_log": true,
+      "observed_after_deadline_seconds": 0.593,
+      "watchdog_survived": true,
+      "leaked": false
+    },
+    {
+      "scenario": "harness container SIGKILL",
+      "passed": true,
+      "controller": "11c7fbd5babe30e7c17bfbb090d67b8704a379fc0fe44634a48e1575c98bdbd1",
+      "watchdog": "e2949e739da31b92d52ec7ba3007495f0a0d3ec1dd2a37302019430b3326cb85",
+      "run_id": "7fbcbf4bdf6d40d8bdaf3b42e309d381",
+      "session_id": "3ca03845e3944bcca90f2af2985c9e19",
+      "execution_container": "a53b29c0b16974390c5a8020ed9c476a10504e725479f3f3d6b3cdc3c0ef3b93",
+      "immutable_deadline": 1796154128.8008063,
+      "controller_killed": true,
+      "removed": true,
+      "watchdog_deadline_log": true,
+      "observed_after_deadline_seconds": 0.529,
+      "watchdog_survived": true,
+      "leaked": false
+    }
+  ],
+  "backend": "real isolated Compose controllers + independent production watchdog",
+  "model_calls": 0
+}

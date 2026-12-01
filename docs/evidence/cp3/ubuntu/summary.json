@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "environment": {
+    "python": "3.12.3",
+    "system": "Linux",
+    "kernel": "6.8.0-139-generic",
+    "architecture": "x86_64",
+    "timestamp_utc": "2026-12-01T19:31:45.023006+00:00"
+  },
+  "model": "synthetic-replay",
+  "network": "Loopback/SSH and Docker bridges only; all images and tools must be prepared beforehand",
+  "steps": [
+    {
+      "name": "start-isolated-replay-stack",
+      "passed": true,
+      "duration_seconds": 30.191
+    },
+    {
+      "name": "offline-unit-cli-http",
+      "passed": true,
+      "duration_seconds": 144.266
+    },
+    {
+      "name": "docker-isolation",
+      "passed": true,
+      "duration_seconds": 12.246
+    },
+    {
+      "name": "isolated-code-grader",
+      "passed": true,
+      "duration_seconds": 59.933
+    },
+    {
+      "name": "adversarial-hardening",
+      "passed": true,
+      "duration_seconds": 13.06
+    },
+    {
+      "name": "full-synthetic-baf",
+      "passed": true,
+      "duration_seconds": 267.238
+    },
+    {
+      "name": "real-webdav",
+      "passed": true,
+      "duration_seconds": 3.224
+    },
+    {
+      "name": "mount-helper-sigkill",
+      "passed": true,
+      "duration_seconds": 1.717
+    },
+    {
+      "name": "ssh-fuse-docker",
+      "passed": true,
+      "duration_seconds": 17.852
+    },
+    {
+      "name": "conversation-history-restart",
+      "passed": true,
+      "duration_seconds": 22.792
+    },
+    {
+      "name": "deployed-controller-crashes",
+      "passed": true,
+      "duration_seconds": 55.759
+    },
+    {
+      "name": "recording-artifact-audit",
+      "passed": true,
+      "duration_seconds": 0.199
+    },
+    {
+      "name": "recording-context-audit",
+      "passed": true,
+      "duration_seconds": 0.422
+    },
+    {
+      "name": "start-recorded-proxy",
+      "passed": true,
+      "duration_seconds": 8.542
+    },
+    {
+      "name": "recorded-model-smoke",
+      "passed": true,
+      "duration_seconds": 97.179
+    }
+  ],
+  "cleanup_passed": true
+}

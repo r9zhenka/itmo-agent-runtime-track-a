@@ -119,7 +119,10 @@ Owner-scoped SQLite conversation history, authenticated archive API and a GUI
 History viewer are implemented; see [history](history.md) and [ADR 0010](adr/0010-conversation-history.md).
 The real local Docker check passed history persistence across controller restarts,
 identity isolation, Docker isolation/grading and 39/39 synthetic BAF; [evidence](evidence/cp3-preparation/README.md).
-This is not new live quality evidence or the full SSH/FUSE acceptance.
+The subsequent [Ubuntu acceptance](evidence/cp3/ubuntu/summary.json) passed all
+15 steps, including SSH/FUSE, real controller crashes and recorded smoke, on its
+129-file snapshot (291 unit tests). The final local controller preparation passed
+301 tests. These are separately versioned checks, not new live quality evidence.
 
 Frozen-manifest validation, resumable benchmark scheduling, event archives and
 basis/composite analysis are implemented. The [completion plan](cp3-plan.md),

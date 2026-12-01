@@ -1,19 +1,37 @@
 # ЧП3: рассказ и демонстрация на 10–15 минут
 
 Это сценарий подготовки, а не подтверждение завершённой защиты. На момент
-обновления этих материалов SSH-доступ к Ubuntu восстановлен, но новая полная
-приёмка, пилоты и сравнительная live-кампания ещё не выполнены. Ключ модели
-остаётся на VM. Доступна одна модель `deepseek-ai/DeepSeek-V4.1-Flash-1017`;
-сравниваем три алгоритма управления на ней. Победитель среди пар и новая матрица
-результатов пока не установлены. После запуска кампании заменить
+обновления этих материалов SSH-доступ к Ubuntu восстановлен, новая полная
+инфраструктурная приёмка выполнена: **15/15 PASS, cleanup PASS**. Сравнительная
+live-кампания ещё не завершена; пилоты учитываются отдельно. Ключ модели остаётся
+на VM. Доступна одна модель `deepseek-ai/DeepSeek-V4.1-Flash-1017`; сравниваем три
+алгоритма управления на ней. Победитель среди пар и новая матрица результатов
+пока не установлены. После завершения кампании заменить
 статус фактическими ссылками на её отчёты; исторические результаты ЧП2 оставить
 отдельно с их исходными версиями кода.
 
 Рядом: [самопроверка](cp3-self-check.md), [план кампании](cp3-plan.md),
-[история переписки](history.md), [схемы системы](cp2-architecture.md),
+[история переписки](history.md), [актуальная архитектура ЧП3](cp3-architecture.md),
 [трейсы ЧП2](cp2-trace-walkthrough.md), [реестр ADR](adr/README.md).
-Схемы ЧП2 объясняют основной runtime; добавленный SQLite-архив описан отдельно
-в history.md и [ADR 0010](adr/0010-conversation-history.md).
+Схема ЧП3 включает SQLite-архив и policies; [схемы ЧП2](cp2-architecture.md)
+дают подробности исходного runtime. История также описана в history.md и
+[ADR 0010](adr/0010-conversation-history.md).
+
+## Что уже подтверждено
+
+[Приёмка Ubuntu](evidence/cp3/ubuntu/summary.json): 15/15 шагов и cleanup PASS,
+включая реальные Docker/SSH/FUSE проверки, независимый grader, аварийную очистку,
+SQLite restart/owner API, synthetic39/39 и recorded9/9. Это infrastructure evidence,
+не live-матрица качества. На Ubuntu выполнен 291 offline-тест в проверенном
+[снимке 129 файлов](evidence/cp3/ubuntu/source-manifest.json), SHA256 снимка
+`d4fe2d76f532d8b64ed8b1040d8e7508ea352420bf3060313d8547aa2f99285a`.
+
+[Отдельная итоговая проверка Fedora](evidence/cp3-preparation/fedora-validation.json)
+содержит 301 offline-тест: после Ubuntu добавлены controller кампании и десять
+unit-тестов к нему, runtime/policies не менялись. Нельзя выдавать 301 за число
+тестов Ubuntu или утверждать полную приёмку всех scripts одной неизменной ревизии.
+[Происхождение evidence](evidence/cp3/README.md) связывает эти проверки.
+Нового GitHub CI PASS это само по себе не доказывает.
 
 ## Первая минута
 
@@ -72,8 +90,11 @@
 
 Код: [harness](../runtime/harness.py), [gateway](../runtime/gateway.py),
 [manager](../runtime/sandbox_manager.py), [history store](../runtime/history.py).
-Значение `outcome=success` означает нормальное завершение агентного цикла.
-Соответствие заданию проверяет отдельный чекер.
+Ответ без tools завершает цикл только если его разрешает выбранная policy:
+baseline принимает сразу, plan-execute сначала требует план, verify-final
+задерживает первый кандидат до проверки инструментом. Значение `outcome=success`
+означает нормальное завершение этого цикла; соответствие заданию проверяет
+отдельный чекер.
 
 ## Монтирование, права и сбои
 
@@ -282,11 +303,12 @@ PYHISTORY
 python3 -m unittest tests.test_history tests.test_history_client tests.test_cp3_experiment -v
 ```
 
-Настоящий тест restart/изоляции владельцев в Compose выполняет
-[scripts/check_history.py](../scripts/check_history.py) в disposable replay stack
-через `make check-all CHECK_ARGS=--existing-sshd` на подготовленной Ubuntu.
-Не запускать его против основной live-системы. Успех объявлять только по свежему
-отчёту; наличие скрипта или unit-теста не доказывает выполненную приёмку.
+Настоящий тест restart/изоляции владельцев в Compose выполнен в шаге
+`conversation-history-restart` [приёмки Ubuntu](evidence/cp3/ubuntu/summary.json).
+Его реализует [scripts/check_history.py](../scripts/check_history.py) в disposable
+replay stack через `make check-all CHECK_ARGS=--existing-sshd` на подготовленной
+Ubuntu. Не запускать его против основной live-системы. Новый повтор оценивать
+по его собственному отчёту; сохранённый PASS относится к указанному снимку.
 
 ## Критерии готовности
 
@@ -303,3 +325,6 @@ python3 -m unittest tests.test_history tests.test_history_client tests.test_cp3_
 - [ ] Пройден ручной GUI-показ и запасной маршрут; рассказ укладывается в 10–15 минут.
 - [ ] Студент отвечает на [самопроверку](cp3-self-check.md) своими словами;
       перед публикацией исключены `.env`, реальные токены и приватная переписка.
+
+
+Актуальные границы SQLite и policies показаны в [схеме ЧП3](cp3-architecture.md).

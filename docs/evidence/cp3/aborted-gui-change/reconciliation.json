@@ -1,0 +1,13 @@
+{
+  "status": "aborted_source_integrity",
+  "reason": "Concurrent GUI edits in shared workspace: client/desktop.py and new client/presentation.py",
+  "original_campaign": "cp3-20261201",
+  "new_campaign": "cp3-20261201-frozen",
+  "code_commit": "2d13990",
+  "code_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+  "aborted_budget_charged": 248580,
+  "initial_charge_for_new_campaign": 255337,
+  "pilot_tokens_counted_separately_by_copied_files": 85660,
+  "new_scored_attempts": 351,
+  "policy": "Preserve every original observation; restart the entire comparison, not selected failed cases; no edits to candidates or raw verdicts"
+}
