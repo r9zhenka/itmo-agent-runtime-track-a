@@ -27,19 +27,84 @@ unit-тесты; runtime и три policy не менялись. Итогова�
 
 ## Сравнительный эксперимент
 
-Live-пилоты хранятся отдельно в results/cp3/campaign-20261201/pilot и не являются
-scored попытками. Текущие scoredданные, manifests, матрица и выбранная пара
-публикуются здесь только после реального завершения и проверки. До этого
-эксперимент и вывод о лучшей паре остаются незавершёнными.
+**Статус: budget-stopped / awaiting decision, не running.** Контроллер завершился
+с exit 2 по guard. Наблюдались **288/351** попыток: baseline 117 (105 исходных PASS),
+plan-execute 117 (114 PASS), verify-final 54 (42 PASS/12 FAIL). В третьей серии
+осталось **63 never-started** слота; три её FAIL вызваны внешним collector interruption.
+Полного ЧП3, финального победителя и score revision пока нет: все девять B5.4
+не собраны. Не начатые попытки не объявляются ни PASS, ни FAIL.
+
+[Budget-stop audit](collector-interruption/budget-stop-audit.json) фиксирует
+консервативный charge **96415844/100000000**, remaining headroom **3584156** меньше
+следующего резерва **4000000**. Известный reported usage — **4402412 scored tokens**,
+**4743409** с ранее учтёнными CP3 pilots/manual/aborted runs. Charge не является
+фактическим расходом провайдера. Увеличение cap до 200 млн не одобрено: сохраняем
+100 млн и не запускаем новые платные попытки до отдельного решения.
+
+Live-пилоты хранятся отдельно и не являются scored попытками.
+[Архив кампании](campaign/README.md) содержит все 288 результатов и sidecars,
+manifests и [частичную матрицу](campaign/matrix.partial.md)
+([JSON](campaign/matrix.partial.json)). Статус — partial,
+`cp3_coverage_complete=false`; [независимая проверка](campaign/independent-audit-partial.json)
+не нашла расхождений. [Общий поднабор из 54 попыток](campaign/partial-stop-review.md)
+разбирается отдельно от несовпадающего состава полных и частичной серий.
+
+### Collector SIGTERM: восстановление и текущий output
+
+Измеряемый source по-прежнему frozen commit `2d13990`, fingerprint
+`e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1`.
+После прерывания collector исходный каталог frozen worktree
+`results/cp3/campaign-20261201-frozen` сохранён неизменным. Его ledger содержал
+117 baseline, 117 plan-execute и 23 verify-final наблюдения; это не полные 351.
+
+[Recovery audit](collector-interruption/recovery-applied.json) документирует
+производную копию в **основном дереве** `results/cp3/campaign-20261201-resumed`:
+исходные raw/events сохранены как byte-exact prefix, добавлены три реально
+начатые и отменённые сессии как FAIL без ретраев. Их полные SSE дочитаны по
+существующим IDs. Известный usage 137111 частичен; три не полученных до отмены
+ответа API сохраняют резерв 12 млн. Для трёх попыток нет client timings, их
+не выдумывали. B3.3 repeat 1/2 — новые bookkeeping labels по времени создания
+сессий; историческое соответствие номерам повторов/workspaces не доказано.
+
+[Независимый снимок](collector-interruption/resume-budget-audit.json) на
+`2026-12-01T23:05:15Z`: 260 наблюдений, включая verify-final 26 (22 PASS/4 FAIL),
+91 never-started слот; консервативный charge **63923055/100000000**, не actual bill.
+[Проверка ресурсов](collector-interruption/resource-check.json) не нашла оставшихся
+контейнеров/монтирований трёх сессий.
+
+[Продолжение](collector-interruption/resume-unit.json) запущено в `23:05:48Z`:
+`project-a-cp3-resumed-20261201.service`, лог `/tmp/project-a-cp3-resumed.log`,
+код запускается из прежнего frozen worktree, результаты пишутся в resumed output.
+На этой исторической границе сохранённые попытки не повторялись; затем продолжение
+дошло до описанной выше бюджетной остановки. Три collector failures остаются end-to-end
+FAIL и отдельным внешним confound; они не доказывают неспособность модели.
+Это промежуточный статус, без нового победителя, итогового score или regrade.
 
 ## Проверка текущего рабочего дерева
 
 [current-validation/fedora-validation.json](current-validation/fedora-validation.json):
-**326/326 offline-тестов PASS**, без пропусков, 2026-12-01. По сравнению с
-замороженным снимком добавлены шесть тестов пользовательского UI и 19 тестов
-узкого исправления B5.4/версионированной оценки. Это отдельная проверка текущего
-дерева; она не меняет исходный checker в действующей live-кампании.
-SHA проверенных файлов: [source-scope.json](current-validation/source-scope.json).
+**326/326 offline-тестов PASS**, без пропусков, 2026-12-01. Это сохранённый
+UI/checker-stage: к предыдущим 301 добавлены шесть тестов пользовательского UI
+и 19 тестов узкого исправления B5.4/версионированной оценки.
+[Source scope этого этапа](current-validation/source-scope.json) не заменяется
+последующей проверкой. Исходный checker действующей frozen-кампании не изменён.
+
+Последний MAIN-этап:
+[current-validation/client-fix-validation.json](current-validation/client-fix-validation.json),
+**330/330 offline PASS**, без пропусков, `2026-12-01T23:28:16Z`. Добавлены четыре
+регрессии `tests/test_remote_events.py` для исправления `client/remote.py`.
+[Scope девяти файлов](current-validation/client-fix-source-scope.json) фиксирует
+точные SHA256 этой проверки. Это offline evidence, без нового live experiment
+или Docker integration; исторические 291 Ubuntu и 301 Fedora остаются отдельно.
+
+MAIN `RemoteClient.event_batch()` вызывает `ensure_connected()` перед HTTP:
+подтверждённо завершившийся или отсутствующий SSH-helper приводит к non-retryable
+transport error, а живой helper сохраняет SSE retry/cursor. Условные сценарии
+проверены unit-тестами. Frozen benchmark CLI `2d13990` не менялся: в нём сохраняется
+прежнее повторение retryable HTTP-ошибок без этого guard, вплоть до watch timeout
+900 секунд. Текущая матрица измеряет старый CLI, а не исправленный MAIN-клиент.
+Наличие серверного финала/closed не устанавливает фактический OS exit helper или
+его код: этот факт для задержанного сбора не был сохранён.
 
 [ui/validation.json](ui/validation.json) и
 [сценарий Tk с fake client](ui/tk_fake_client_check.py) фиксируют проверку нового
@@ -51,3 +116,15 @@ SHA проверенных файлов: [source-scope.json](current-validation/
 [План score revision](tool-observation-trace-draft.md) требует равномерной
 проверки всех девяти B5.4 только после полного сбора 351 наблюдения, без
 повторных генераций и без изменения исходных raw/events/manifests.
+
+## Рабочее состояние VM после остановки
+
+Все 54 сессии verify-final закрыты, активных командных контейнеров и mount helpers
+не осталось: [проверка ресурсов](collector-interruption/budget-stop-resources.json).
+[Исходный baseline восстановлен](collector-interruption/baseline-restore.json)
+как рабочий default, без объявления победителя.
+
+[Proxy supervisor](operations/README.md) запущен как transient user-unit Fedora:
+[handover](operations/handover.json), [живая проверка](operations/live-validation.json).
+Проверены прежние source/images/limits, metadata API и Docker registry через
+прежние forwards; новых запросов генерации не выполнялось.

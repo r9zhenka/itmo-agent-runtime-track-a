@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "validated_at_utc": "2026-12-02T00:25:26.713805+00:00",
+  "helper": "provider_proxy_supervisor.py",
+  "helper_sha256": "ff5ff7ba1f4b82fca0452f1756c87b27afe46bd7a6b58ea625fef4bc969e7d6a",
+  "helper_unchanged_during_validation": true,
+  "validator_sha256": "4ee5db553fb367defe6427ddd1718a140112f5115e3871aafe3aa96aacc60bd6",
+  "python_version": "3.14.10",
+  "checks_run": 10,
+  "checks_passed": 10,
+  "failures": 0,
+  "errors": 0,
+  "passed_checks": [
+    "test_absent_does_not_create_socket",
+    "test_dry_run_never_connects_and_keeps_exact_forwards",
+    "test_existing_live_socket_refusal_never_starts_ssh",
+    "test_live_owned_socket_never_removed",
+    "test_refresh_after_readiness_and_only_owned_child_cleanup",
+    "test_regular_file_and_symlink_are_rejected",
+    "test_socket_owner_must_match",
+    "test_stale_owned_socket_removed_only_by_cleanup",
+    "test_symlink_directory_and_writable_parent_rejected",
+    "test_unexpected_probe_error_never_unlinks"
+  ],
+  "scope": {
+    "temporary_local_unix_sockets": true,
+    "mocked_ssh_and_compose_orchestration": true,
+    "real_ssh_invocations": 0,
+    "real_docker_invocations": 0,
+    "vm_changes": 0,
+    "provider_requests": 0,
+    "provider_credentials_read": false,
+    "live_systemd_validation": false,
+    "note": "Guard semantics and orchestration order only; does not prove production handover."
+  }
+}

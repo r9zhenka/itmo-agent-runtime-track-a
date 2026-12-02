@@ -1,0 +1,65 @@
+{
+  "campaign_id": "cp3-20261201-frozen",
+  "model": {
+    "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "parameters": {
+      "max_tokens": 2048
+    },
+    "eligibility": {
+      "checked_at": "2026-12-01",
+      "basis": "course-explicit",
+      "reference": "https://github.com/deeppavlov/agentic-course-itmo/blob/main/projects/README.md#0-1-модели"
+    }
+  },
+  "harness": {
+    "id": "custom-python",
+    "version": "cp3-policy-v1",
+    "entrypoint": "runtime/harness.py",
+    "config": {
+      "policy": "baseline",
+      "max_steps": 16,
+      "context_char_limit": 180000,
+      "max_tools_per_turn": 8
+    }
+  },
+  "environment": {
+    "images": {
+      "service": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "sandbox": "sha256:cd061345ed43ae813c8b5e71061608724c3937a1281de67c344e7d9a6683354e",
+      "grader": "sha256:e56f775ec30576784b8ceb54bfb91844edb1b5205196c7e4ad43ce3249405dc2"
+    },
+    "resource_limits": {
+      "cpu_nano": 1000000000,
+      "memory_bytes": 268435456,
+      "pids": 64,
+      "tmpfs_bytes": 67108864,
+      "workspace_bytes": 268435456,
+      "workspace_entries": 4096,
+      "root_read_only": true,
+      "sandbox_network": "none",
+      "uid": 1000,
+      "gid": 1000
+    },
+    "transport": "ssh-fuse",
+    "parallel": 3,
+    "run_timeout": 600,
+    "tool_timeout": 30,
+    "provider_timeout": 90,
+    "history": "SQLite archive enabled on all pairs; no command replay",
+    "server": {
+      "os": "Ubuntu 24.04",
+      "kernel": "6.8.0-139-generic",
+      "cpu_count": 2,
+      "memory_kib": 4009872,
+      "host_python": "3.12.3",
+      "container_python": "3.12.10"
+    },
+    "grading_host": {
+      "os": "Linux",
+      "kernel": "7.3.3-100.fc43.x86_64",
+      "python": "3.14.10"
+    },
+    "generation_defaults": "Provider defaults except explicit max_tokens; effort not established as AA Max"
+  },
+  "repeats": 3
+}

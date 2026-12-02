@@ -1,0 +1,39 @@
+{
+  "runtime": {
+    "source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+    "harness": {
+      "policy": "baseline",
+      "max_steps": 16,
+      "run_timeout": 600.0
+    },
+    "model": {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "mode": "live",
+      "parameters": {
+        "max_tokens": 2048
+      }
+    },
+    "images": {
+      "service": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "harness": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "llm-proxy": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "sandbox": "sha256:cd061345ed43ae813c8b5e71061608724c3937a1281de67c344e7d9a6683354e",
+      "grader": "sha256:e56f775ec30576784b8ceb54bfb91844edb1b5205196c7e4ad43ce3249405dc2"
+    }
+  },
+  "provider": {
+    "model_ids": [
+      "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    ]
+  },
+  "registry_proxy": {
+    "curl_exit": 0,
+    "http_code": "401"
+  },
+  "checked_at": "2026-12-02T00:30:25.042758+00:00",
+  "passed": true,
+  "unit": "project-a-provider-proxy.service",
+  "model_completion_requests": 0,
+  "api_key_copied_to_client": false,
+  "scope": "Post-stop operational handover; no change to experiment records or model parameters"
+}

@@ -1,0 +1,4019 @@
+{
+  "audited_at_utc": "2026-12-02T00:02:07.556864+00:00",
+  "method": {
+    "implementation": "Independent standard-library arithmetic; no production analyzer imports",
+    "expected": "39 task IDs specified explicitly, 3 repeats, 117 attempts per pair",
+    "spread": "sqrt(sum((complete_repeat_rate - mean)^2)/N); range=max-min",
+    "median": "middle sorted value, or arithmetic mean of middle two",
+    "p95": "sorted[ceil(0.95*N)-1]",
+    "budget": "initial_charged + sum(max(sum(max(known_tokens,4000000 if uncertain else 0)),max_saved_checkpoint)) over original scored/pilot files",
+    "scope": "Snapshot of newline-terminated input records; partial campaign remains partial"
+  },
+  "complete": false,
+  "observed_runs": 288,
+  "pairs": {
+    "custom-baseline+deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+      "expected_runs": 117,
+      "observed_runs": 117,
+      "passed": 105,
+      "failed": 12,
+      "missing_runs": 0,
+      "complete": true,
+      "pass_rate_observed": 0.8974358974358975,
+      "pass_rate_expected_lower_bound": 0.8974358974358975,
+      "reported_tokens_total": 1363705,
+      "usage_partial_runs": 9,
+      "usage_unknown_runs": 9,
+      "duration_ms": {
+        "n": 117,
+        "median": 72179.266,
+        "p95": 236841.272,
+        "min": 2569.768,
+        "max": 465549.96,
+        "p95_method": "nearest rank"
+      },
+      "generation_ms": {
+        "n": 117,
+        "median": 70922.704,
+        "p95": 230732.893,
+        "min": 1605.579,
+        "max": 452380.427,
+        "p95_method": "nearest rank"
+      },
+      "missing_duration_runs": 0,
+      "repeat_results": [
+        {
+          "repeat": 1,
+          "observed": 39,
+          "passed": 36,
+          "pass_rate_observed": 0.9230769230769231,
+          "complete": true
+        },
+        {
+          "repeat": 2,
+          "observed": 39,
+          "passed": 34,
+          "pass_rate_observed": 0.8717948717948718,
+          "complete": true
+        },
+        {
+          "repeat": 3,
+          "observed": 39,
+          "passed": 35,
+          "pass_rate_observed": 0.8974358974358975,
+          "complete": true
+        }
+      ],
+      "complete_repeat_rate_spread": {
+        "n": 3,
+        "mean": 0.8974358974358975,
+        "population_stddev": 0.020935809767377606,
+        "range": 0.05128205128205132
+      },
+      "baf": {
+        "B1": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 138451,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 48862.842000000004,
+            "p95": 86570.33,
+            "min": 33330.039,
+            "max": 86570.33,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 47770.6565,
+            "p95": 86077.987,
+            "min": 32751.983,
+            "max": 86077.987,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B2": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 154831,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 69664.242,
+            "p95": 291684.305,
+            "min": 32408.519,
+            "max": 291684.305,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 68854.117,
+            "p95": 290979.853,
+            "min": 31158.264,
+            "max": 290979.853,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B3": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 124436,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 70228.6245,
+            "p95": 239742.378,
+            "min": 36342.525,
+            "max": 239742.378,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 69692.102,
+            "p95": 239096.899,
+            "min": 35697.018,
+            "max": 239096.899,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B4": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 237810,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 100653.3795,
+            "p95": 407700.005,
+            "min": 49163.803,
+            "max": 407700.005,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 99739.26449999999,
+            "p95": 406752.379,
+            "min": 48591.704,
+            "max": 406752.379,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B5": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 93601,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 53437.615,
+            "p95": 81045.504,
+            "min": 47338.726,
+            "max": 81045.504,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 52906.4635,
+            "p95": 80076.636,
+            "min": 46751.02,
+            "max": 80076.636,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B6": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 175618,
+          "usage_partial_runs": 1,
+          "usage_unknown_runs": 1,
+          "duration_ms": {
+            "n": 12,
+            "median": 119598.85949999999,
+            "p95": 246860.975,
+            "min": 85348.705,
+            "max": 246860.975,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 113069.666,
+            "p95": 240840.058,
+            "min": 78939.946,
+            "max": 240840.058,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B7": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 6,
+          "failed": 6,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.5,
+          "pass_rate_expected_lower_bound": 0.5,
+          "reported_tokens_total": 40804,
+          "usage_partial_runs": 6,
+          "usage_unknown_runs": 6,
+          "duration_ms": {
+            "n": 12,
+            "median": 44833.71,
+            "p95": 72179.266,
+            "min": 2569.768,
+            "max": 72179.266,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 44021.1345,
+            "p95": 67462.743,
+            "min": 1605.579,
+            "max": 67462.743,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 2,
+              "pass_rate_observed": 0.5,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 2,
+              "pass_rate_observed": 0.5,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 2,
+              "pass_rate_observed": 0.5,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.5,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B8": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 167629,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 102855.3495,
+            "p95": 142788.906,
+            "min": 65221.847,
+            "max": 142788.906,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 101692.802,
+            "p95": 142167.711,
+            "min": 63733.487,
+            "max": 142167.711,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B9": {
+          "expected_runs": 9,
+          "observed_runs": 9,
+          "passed": 9,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 71734,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 9,
+            "median": 69674.154,
+            "p95": 89175.096,
+            "min": 54376.833,
+            "max": 89175.096,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 68977.097,
+            "p95": 88652.98,
+            "min": 53583.807,
+            "max": 88652.98,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C1": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 2,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.6666666666666666,
+          "pass_rate_expected_lower_bound": 0.6666666666666666,
+          "reported_tokens_total": 33954,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 109181.732,
+            "p95": 125146.622,
+            "min": 89543.944,
+            "max": 125146.622,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 102398.749,
+            "p95": 119294.994,
+            "min": 87754.834,
+            "max": 119294.994,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 0,
+              "pass_rate_observed": 0.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.6666666666666666,
+            "population_stddev": 0.4714045207910317,
+            "range": 1.0
+          }
+        },
+        "C2": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 27837,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 114025.7,
+            "p95": 126599.143,
+            "min": 73931.295,
+            "max": 126599.143,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 113546.558,
+            "p95": 126045.833,
+            "min": 73208.48,
+            "max": 126045.833,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C3": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 1,
+          "failed": 2,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.3333333333333333,
+          "pass_rate_expected_lower_bound": 0.3333333333333333,
+          "reported_tokens_total": 65325,
+          "usage_partial_runs": 2,
+          "usage_unknown_runs": 2,
+          "duration_ms": {
+            "n": 3,
+            "median": 130683.82,
+            "p95": 465549.96,
+            "min": 129092.87,
+            "max": 465549.96,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 129443.114,
+            "p95": 452380.427,
+            "min": 128469.452,
+            "max": 452380.427,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 0,
+              "pass_rate_observed": 0.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 0,
+              "pass_rate_observed": 0.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.3333333333333333,
+            "population_stddev": 0.4714045207910317,
+            "range": 1.0
+          }
+        },
+        "C4": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 31675,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 97936.127,
+            "p95": 99299.215,
+            "min": 94723.795,
+            "max": 99299.215,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 97360.465,
+            "p95": 98616.392,
+            "min": 94177.792,
+            "max": 98616.392,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        }
+      },
+      "basis": {
+        "C1": {
+          "decomposition": [
+            "B2",
+            "B1",
+            "B7",
+            "B4",
+            "B5"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 2,
+            "failed": 1,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 0.6666666666666666,
+            "pass_rate_expected_lower_bound": 0.6666666666666666,
+            "reported_tokens_total": 33954,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 109181.732,
+              "p95": 125146.622,
+              "min": 89543.944,
+              "max": 125146.622,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 102398.749,
+              "p95": 119294.994,
+              "min": 87754.834,
+              "max": 119294.994,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 0,
+                "pass_rate_observed": 0.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 0.6666666666666666,
+              "population_stddev": 0.4714045207910317,
+              "range": 1.0
+            }
+          },
+          "weakest_basis_rate": 0.5
+        },
+        "C2": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B3"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 27837,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 114025.7,
+              "p95": 126599.143,
+              "min": 73931.295,
+              "max": 126599.143,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 113546.558,
+              "p95": 126045.833,
+              "min": 73208.48,
+              "max": 126045.833,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 0.5
+        },
+        "C3": {
+          "decomposition": [
+            "B1",
+            "B6",
+            "B5",
+            "B4"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 1,
+            "failed": 2,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 0.3333333333333333,
+            "pass_rate_expected_lower_bound": 0.3333333333333333,
+            "reported_tokens_total": 65325,
+            "usage_partial_runs": 2,
+            "usage_unknown_runs": 2,
+            "duration_ms": {
+              "n": 3,
+              "median": 130683.82,
+              "p95": 465549.96,
+              "min": 129092.87,
+              "max": 465549.96,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 129443.114,
+              "p95": 452380.427,
+              "min": 128469.452,
+              "max": 452380.427,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 0,
+                "pass_rate_observed": 0.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 0,
+                "pass_rate_observed": 0.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 0.3333333333333333,
+              "population_stddev": 0.4714045207910317,
+              "range": 1.0
+            }
+          },
+          "weakest_basis_rate": 0.9166666666666666
+        },
+        "C4": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B9",
+            "B3"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 31675,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 97936.127,
+              "p95": 99299.215,
+              "min": 94723.795,
+              "max": 99299.215,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 97360.465,
+              "p95": 98616.392,
+              "min": 94177.792,
+              "max": 98616.392,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 0.5
+        }
+      },
+      "policy": "baseline",
+      "failed_attempts": [
+        {
+          "task": "B6.3",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 7775,
+          "usage_partial": true,
+          "trace_id": "5f74dbcec41c43f08d453d4cba532135"
+        },
+        {
+          "task": "B7.2",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 687,
+          "usage_partial": true,
+          "trace_id": "45d35a163e5c4a0b9b4fb0037ef396f9"
+        },
+        {
+          "task": "B7.2",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 1926,
+          "usage_partial": true,
+          "trace_id": "ca0545c12fcd4ecea6ef25a6fb745992"
+        },
+        {
+          "task": "B7.2",
+          "repeat": 1,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 7057,
+          "usage_partial": true,
+          "trace_id": "cea12e2074e342059e5faea02125f217"
+        },
+        {
+          "task": "B7.3",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 0,
+          "usage_partial": true,
+          "trace_id": "98bcef64acca497fb797d65f06a3f594"
+        },
+        {
+          "task": "B7.3",
+          "repeat": 1,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 0,
+          "usage_partial": true,
+          "trace_id": "2652aa727a864c34bf994033b420390c"
+        },
+        {
+          "task": "B7.3",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 0,
+          "usage_partial": true,
+          "trace_id": "470dca031b8949aea32eaac6822b273a"
+        },
+        {
+          "task": "B5.4",
+          "repeat": 2,
+          "error_kind": null,
+          "reason": "Probe exit and streams were not observed",
+          "tokens": 7472,
+          "usage_partial": false,
+          "trace_id": "78fe3b79c1fa4e25b968f5aad89091e9"
+        },
+        {
+          "task": "B4.4",
+          "repeat": 3,
+          "error_kind": "step_limit",
+          "reason": "{\"kind\": \"step_limit\", \"message\": \"Tool-step budget exhausted\"}",
+          "tokens": 98164,
+          "usage_partial": false,
+          "trace_id": "b263f049ac2049f495e607b7d733aa1c"
+        },
+        {
+          "task": "C1",
+          "repeat": 1,
+          "error_kind": null,
+          "reason": "Regression tests were not observed passing",
+          "tokens": 9509,
+          "usage_partial": false,
+          "trace_id": "d0badef74beb4200a17565a8a267ffe1"
+        },
+        {
+          "task": "C3",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 2269,
+          "usage_partial": true,
+          "trace_id": "6edab0c3968c45f59cf4c08059c0ca05"
+        },
+        {
+          "task": "C3",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 2323,
+          "usage_partial": true,
+          "trace_id": "c0c172f7b11540cc9afb8072b93133de"
+        }
+      ]
+    },
+    "custom-plan-execute+deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+      "expected_runs": 117,
+      "observed_runs": 117,
+      "passed": 114,
+      "failed": 3,
+      "missing_runs": 0,
+      "complete": true,
+      "pass_rate_observed": 0.9743589743589743,
+      "pass_rate_expected_lower_bound": 0.9743589743589743,
+      "reported_tokens_total": 1759716,
+      "usage_partial_runs": 2,
+      "usage_unknown_runs": 2,
+      "duration_ms": {
+        "n": 117,
+        "median": 110150.357,
+        "p95": 246166.5,
+        "min": 48391.281,
+        "max": 372184.814,
+        "p95_method": "nearest rank"
+      },
+      "generation_ms": {
+        "n": 117,
+        "median": 107109.154,
+        "p95": 245392.928,
+        "min": 47432.944,
+        "max": 365667.998,
+        "p95_method": "nearest rank"
+      },
+      "missing_duration_runs": 0,
+      "repeat_results": [
+        {
+          "repeat": 1,
+          "observed": 39,
+          "passed": 38,
+          "pass_rate_observed": 0.9743589743589743,
+          "complete": true
+        },
+        {
+          "repeat": 2,
+          "observed": 39,
+          "passed": 38,
+          "pass_rate_observed": 0.9743589743589743,
+          "complete": true
+        },
+        {
+          "repeat": 3,
+          "observed": 39,
+          "passed": 38,
+          "pass_rate_observed": 0.9743589743589743,
+          "complete": true
+        }
+      ],
+      "complete_repeat_rate_spread": {
+        "n": 3,
+        "mean": 0.9743589743589743,
+        "population_stddev": 0.0,
+        "range": 0.0
+      },
+      "baf": {
+        "B1": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 138298,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 76021.85500000001,
+            "p95": 172915.128,
+            "min": 48391.281,
+            "max": 172915.128,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 74077.7705,
+            "p95": 171628.92,
+            "min": 47432.944,
+            "max": 171628.92,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B2": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 187221,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 119197.973,
+            "p95": 253160.835,
+            "min": 70715.252,
+            "max": 253160.835,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 118691.49350000001,
+            "p95": 251815.637,
+            "min": 70186.927,
+            "max": 251815.637,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B3": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 144834,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 120884.3235,
+            "p95": 274596.278,
+            "min": 89957.582,
+            "max": 274596.278,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 120364.725,
+            "p95": 273993.015,
+            "min": 89306.002,
+            "max": 273993.015,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B4": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 201017,
+          "usage_partial_runs": 1,
+          "usage_unknown_runs": 1,
+          "duration_ms": {
+            "n": 12,
+            "median": 154674.60450000002,
+            "p95": 218590.164,
+            "min": 118647.981,
+            "max": 218590.164,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 153936.44900000002,
+            "p95": 217512.845,
+            "min": 117349.734,
+            "max": 217512.845,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B5": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 113932,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 83056.474,
+            "p95": 161128.763,
+            "min": 63554.198,
+            "max": 161128.763,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 82351.862,
+            "p95": 160588.083,
+            "min": 62724.271,
+            "max": 160588.083,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B6": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 11,
+          "failed": 1,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 0.9166666666666666,
+          "pass_rate_expected_lower_bound": 0.9166666666666666,
+          "reported_tokens_total": 241639,
+          "usage_partial_runs": 1,
+          "usage_unknown_runs": 1,
+          "duration_ms": {
+            "n": 12,
+            "median": 150119.313,
+            "p95": 372184.814,
+            "min": 91512.668,
+            "max": 372184.814,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 144793.81050000002,
+            "p95": 365667.998,
+            "min": 87055.37,
+            "max": 365667.998,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 3,
+              "pass_rate_observed": 0.75,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 0.9166666666666666,
+            "population_stddev": 0.11785113019775792,
+            "range": 0.25
+          }
+        },
+        "B7": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 133604,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 108870.9445,
+            "p95": 181275.67,
+            "min": 57931.577,
+            "max": 181275.67,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 108128.89,
+            "p95": 180566.81,
+            "min": 57327.144,
+            "max": 180566.81,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B8": {
+          "expected_runs": 12,
+          "observed_runs": 12,
+          "passed": 12,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 196259,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 12,
+            "median": 123769.9825,
+            "p95": 207695.877,
+            "min": 73865.219,
+            "max": 207695.877,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 12,
+            "median": 122814.833,
+            "p95": 206891.191,
+            "min": 73370.783,
+            "max": 206891.191,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 4,
+              "passed": 4,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "B9": {
+          "expected_runs": 9,
+          "observed_runs": 9,
+          "passed": 9,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 81097,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 9,
+            "median": 64359.697,
+            "p95": 84573.56,
+            "min": 51660.306,
+            "max": 84573.56,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 63356.96,
+            "p95": 83448.907,
+            "min": 50467.96,
+            "max": 83448.907,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C1": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 44160,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 89182.269,
+            "p95": 111774.048,
+            "min": 88194.575,
+            "max": 111774.048,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 81699.967,
+            "p95": 102106.772,
+            "min": 81421.298,
+            "max": 102106.772,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C2": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 75127,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 124857.781,
+            "p95": 161346.008,
+            "min": 97067.134,
+            "max": 161346.008,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 124423.787,
+            "p95": 160078.065,
+            "min": 96388.197,
+            "max": 160078.065,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C3": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 160181,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 226230.535,
+            "p95": 286371.12,
+            "min": 205201.052,
+            "max": 286371.12,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 215082.24,
+            "p95": 273684.269,
+            "min": 190673.466,
+            "max": 273684.269,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        },
+        "C4": {
+          "expected_runs": 3,
+          "observed_runs": 3,
+          "passed": 3,
+          "failed": 0,
+          "missing_runs": 0,
+          "complete": true,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 1.0,
+          "reported_tokens_total": 42347,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 3,
+            "median": 81917.813,
+            "p95": 83738.676,
+            "min": 79744.094,
+            "max": 83738.676,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 3,
+            "median": 81252.116,
+            "p95": 83257.075,
+            "min": 78763.018,
+            "max": 83257.075,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 2,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            },
+            {
+              "repeat": 3,
+              "observed": 1,
+              "passed": 1,
+              "pass_rate_observed": 1.0,
+              "complete": true
+            }
+          ],
+          "complete_repeat_rate_spread": {
+            "n": 3,
+            "mean": 1.0,
+            "population_stddev": 0.0,
+            "range": 0.0
+          }
+        }
+      },
+      "basis": {
+        "C1": {
+          "decomposition": [
+            "B2",
+            "B1",
+            "B7",
+            "B4",
+            "B5"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 44160,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 89182.269,
+              "p95": 111774.048,
+              "min": 88194.575,
+              "max": 111774.048,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 81699.967,
+              "p95": 102106.772,
+              "min": 81421.298,
+              "max": 102106.772,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 0.9166666666666666
+        },
+        "C2": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B3"
+          ],
+          "status": "compatible_on_tested_tasks",
+          "all_basis_pass": true,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 75127,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 124857.781,
+              "p95": 161346.008,
+              "min": 97067.134,
+              "max": 161346.008,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 124423.787,
+              "p95": 160078.065,
+              "min": 96388.197,
+              "max": 160078.065,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 1.0
+        },
+        "C3": {
+          "decomposition": [
+            "B1",
+            "B6",
+            "B5",
+            "B4"
+          ],
+          "status": "basis_not_perfect",
+          "all_basis_pass": false,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 160181,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 226230.535,
+              "p95": 286371.12,
+              "min": 205201.052,
+              "max": 286371.12,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 215082.24,
+              "p95": 273684.269,
+              "min": 190673.466,
+              "max": 273684.269,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 0.9166666666666666
+        },
+        "C4": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B9",
+            "B3"
+          ],
+          "status": "compatible_on_tested_tasks",
+          "all_basis_pass": true,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 3,
+            "passed": 3,
+            "failed": 0,
+            "missing_runs": 0,
+            "complete": true,
+            "pass_rate_observed": 1.0,
+            "pass_rate_expected_lower_bound": 1.0,
+            "reported_tokens_total": 42347,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": {
+              "n": 3,
+              "median": 81917.813,
+              "p95": 83738.676,
+              "min": 79744.094,
+              "max": 83738.676,
+              "p95_method": "nearest rank"
+            },
+            "generation_ms": {
+              "n": 3,
+              "median": 81252.116,
+              "p95": 83257.075,
+              "min": 78763.018,
+              "max": 83257.075,
+              "p95_method": "nearest rank"
+            },
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 2,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              },
+              {
+                "repeat": 3,
+                "observed": 1,
+                "passed": 1,
+                "pass_rate_observed": 1.0,
+                "complete": true
+              }
+            ],
+            "complete_repeat_rate_spread": {
+              "n": 3,
+              "mean": 1.0,
+              "population_stddev": 0.0,
+              "range": 0.0
+            }
+          },
+          "weakest_basis_rate": 1.0
+        }
+      },
+      "policy": "plan-execute",
+      "failed_attempts": [
+        {
+          "task": "B4.2",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 8595,
+          "usage_partial": true,
+          "trace_id": "136571f80b16432daf5a331cf296c2ff"
+        },
+        {
+          "task": "B6.2",
+          "repeat": 1,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 3663,
+          "usage_partial": true,
+          "trace_id": "70b0b72d487a439a977a683c9afddcf5"
+        },
+        {
+          "task": "B5.4",
+          "repeat": 3,
+          "error_kind": null,
+          "reason": "Probe exit and streams were not observed",
+          "tokens": 8105,
+          "usage_partial": false,
+          "trace_id": "84ded8e67ac24164997d794e236237c7"
+        }
+      ]
+    },
+    "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+      "expected_runs": 117,
+      "observed_runs": 54,
+      "passed": 42,
+      "failed": 12,
+      "missing_runs": 63,
+      "complete": false,
+      "pass_rate_observed": 0.7777777777777778,
+      "pass_rate_expected_lower_bound": 0.358974358974359,
+      "reported_tokens_total": 1278991,
+      "usage_partial_runs": 12,
+      "usage_unknown_runs": 12,
+      "duration_ms": {
+        "n": 51,
+        "median": 120379.976,
+        "p95": 504662.461,
+        "min": 1878.217,
+        "max": 902329.996,
+        "p95_method": "nearest rank"
+      },
+      "generation_ms": {
+        "n": 51,
+        "median": 119737.409,
+        "p95": 499947.665,
+        "min": 1294.529,
+        "max": 902261.832,
+        "p95_method": "nearest rank"
+      },
+      "missing_duration_runs": 3,
+      "repeat_results": [
+        {
+          "repeat": 1,
+          "observed": 18,
+          "passed": 14,
+          "pass_rate_observed": 0.7777777777777778,
+          "complete": false
+        },
+        {
+          "repeat": 2,
+          "observed": 18,
+          "passed": 15,
+          "pass_rate_observed": 0.8333333333333334,
+          "complete": false
+        },
+        {
+          "repeat": 3,
+          "observed": 18,
+          "passed": 13,
+          "pass_rate_observed": 0.7222222222222222,
+          "complete": false
+        }
+      ],
+      "complete_repeat_rate_spread": null,
+      "baf": {
+        "B1": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 9,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 0.75,
+          "reported_tokens_total": 230006,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 9,
+            "median": 82956.24,
+            "p95": 138113.452,
+            "min": 46775.103,
+            "max": 138113.452,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 82385.806,
+            "p95": 137400.79,
+            "min": 45875.251,
+            "max": 137400.79,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B2": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 8,
+          "failed": 1,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 0.8888888888888888,
+          "pass_rate_expected_lower_bound": 0.6666666666666666,
+          "reported_tokens_total": 196247,
+          "usage_partial_runs": 1,
+          "usage_unknown_runs": 1,
+          "duration_ms": {
+            "n": 9,
+            "median": 80466.299,
+            "p95": 341456.578,
+            "min": 47073.456,
+            "max": 341456.578,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 78920.905,
+            "p95": 340812.375,
+            "min": 46060.732,
+            "max": 340812.375,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B3": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 6,
+          "failed": 3,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 0.6666666666666666,
+          "pass_rate_expected_lower_bound": 0.5,
+          "reported_tokens_total": 236059,
+          "usage_partial_runs": 3,
+          "usage_unknown_runs": 3,
+          "duration_ms": {
+            "n": 6,
+            "median": 76198.44750000001,
+            "p95": 181340.751,
+            "min": 65659.785,
+            "max": 181340.751,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 6,
+            "median": 75560.8375,
+            "p95": 179927.256,
+            "min": 65045.655,
+            "max": 179927.256,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 3,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B4": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 4,
+          "failed": 5,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 0.4444444444444444,
+          "pass_rate_expected_lower_bound": 0.3333333333333333,
+          "reported_tokens_total": 159316,
+          "usage_partial_runs": 5,
+          "usage_unknown_runs": 5,
+          "duration_ms": {
+            "n": 9,
+            "median": 185195.032,
+            "p95": 902329.996,
+            "min": 1878.217,
+            "max": 902329.996,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 184578.123,
+            "p95": 902261.832,
+            "min": 1294.529,
+            "max": 902261.832,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 1,
+              "pass_rate_observed": 0.3333333333333333,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 1,
+              "pass_rate_observed": 0.3333333333333333,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B5": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 9,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 1.0,
+          "pass_rate_expected_lower_bound": 0.75,
+          "reported_tokens_total": 143720,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": {
+            "n": 9,
+            "median": 95007.444,
+            "p95": 171442.493,
+            "min": 65802.533,
+            "max": 171442.493,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 94509.23,
+            "p95": 170952.35,
+            "min": 63864.439,
+            "max": 170952.35,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B6": {
+          "expected_runs": 12,
+          "observed_runs": 9,
+          "passed": 6,
+          "failed": 3,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": 0.6666666666666666,
+          "pass_rate_expected_lower_bound": 0.5,
+          "reported_tokens_total": 313643,
+          "usage_partial_runs": 3,
+          "usage_unknown_runs": 3,
+          "duration_ms": {
+            "n": 9,
+            "median": 319599.04,
+            "p95": 504662.461,
+            "min": 148874.09,
+            "max": 504662.461,
+            "p95_method": "nearest rank"
+          },
+          "generation_ms": {
+            "n": 9,
+            "median": 312928.753,
+            "p95": 499947.665,
+            "min": 141215.172,
+            "max": 499947.665,
+            "p95_method": "nearest rank"
+          },
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 3,
+              "passed": 3,
+              "pass_rate_observed": 1.0,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 3,
+              "passed": 2,
+              "pass_rate_observed": 0.6666666666666666,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 3,
+              "passed": 1,
+              "pass_rate_observed": 0.3333333333333333,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B7": {
+          "expected_runs": 12,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 12,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B8": {
+          "expected_runs": 12,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 12,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "B9": {
+          "expected_runs": 9,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 9,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "C1": {
+          "expected_runs": 3,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "C2": {
+          "expected_runs": 3,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "C3": {
+          "expected_runs": 3,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        },
+        "C4": {
+          "expected_runs": 3,
+          "observed_runs": 0,
+          "passed": 0,
+          "failed": 0,
+          "missing_runs": 3,
+          "complete": false,
+          "pass_rate_observed": null,
+          "pass_rate_expected_lower_bound": 0.0,
+          "reported_tokens_total": 0,
+          "usage_partial_runs": 0,
+          "usage_unknown_runs": 0,
+          "duration_ms": null,
+          "generation_ms": null,
+          "missing_duration_runs": 0,
+          "repeat_results": [
+            {
+              "repeat": 1,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 2,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            },
+            {
+              "repeat": 3,
+              "observed": 0,
+              "passed": 0,
+              "pass_rate_observed": null,
+              "complete": false
+            }
+          ],
+          "complete_repeat_rate_spread": null
+        }
+      },
+      "basis": {
+        "C1": {
+          "decomposition": [
+            "B2",
+            "B1",
+            "B7",
+            "B4",
+            "B5"
+          ],
+          "status": "inconclusive_missing_data",
+          "all_basis_pass": null,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 0,
+            "passed": 0,
+            "failed": 0,
+            "missing_runs": 3,
+            "complete": false,
+            "pass_rate_observed": null,
+            "pass_rate_expected_lower_bound": 0.0,
+            "reported_tokens_total": 0,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": null,
+            "generation_ms": null,
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 2,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 3,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              }
+            ],
+            "complete_repeat_rate_spread": null
+          },
+          "weakest_basis_rate": null
+        },
+        "C2": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B3"
+          ],
+          "status": "inconclusive_missing_data",
+          "all_basis_pass": null,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 0,
+            "passed": 0,
+            "failed": 0,
+            "missing_runs": 3,
+            "complete": false,
+            "pass_rate_observed": null,
+            "pass_rate_expected_lower_bound": 0.0,
+            "reported_tokens_total": 0,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": null,
+            "generation_ms": null,
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 2,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 3,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              }
+            ],
+            "complete_repeat_rate_spread": null
+          },
+          "weakest_basis_rate": null
+        },
+        "C3": {
+          "decomposition": [
+            "B1",
+            "B6",
+            "B5",
+            "B4"
+          ],
+          "status": "inconclusive_missing_data",
+          "all_basis_pass": null,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 0,
+            "passed": 0,
+            "failed": 0,
+            "missing_runs": 3,
+            "complete": false,
+            "pass_rate_observed": null,
+            "pass_rate_expected_lower_bound": 0.0,
+            "reported_tokens_total": 0,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": null,
+            "generation_ms": null,
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 2,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 3,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              }
+            ],
+            "complete_repeat_rate_spread": null
+          },
+          "weakest_basis_rate": null
+        },
+        "C4": {
+          "decomposition": [
+            "B2",
+            "B8",
+            "B7",
+            "B9",
+            "B3"
+          ],
+          "status": "inconclusive_missing_data",
+          "all_basis_pass": null,
+          "composite": {
+            "expected_runs": 3,
+            "observed_runs": 0,
+            "passed": 0,
+            "failed": 0,
+            "missing_runs": 3,
+            "complete": false,
+            "pass_rate_observed": null,
+            "pass_rate_expected_lower_bound": 0.0,
+            "reported_tokens_total": 0,
+            "usage_partial_runs": 0,
+            "usage_unknown_runs": 0,
+            "duration_ms": null,
+            "generation_ms": null,
+            "missing_duration_runs": 0,
+            "repeat_results": [
+              {
+                "repeat": 1,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 2,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              },
+              {
+                "repeat": 3,
+                "observed": 0,
+                "passed": 0,
+                "pass_rate_observed": null,
+                "complete": false
+              }
+            ],
+            "complete_repeat_rate_spread": null
+          },
+          "weakest_basis_rate": null
+        }
+      },
+      "policy": "verify-final",
+      "failed_attempts": [
+        {
+          "task": "B2.2",
+          "repeat": 1,
+          "error_kind": "timeout",
+          "reason": "{\"kind\": \"timeout\", \"message\": \"Command exceeded its deadline\", \"retryable\": false}",
+          "tokens": 13084,
+          "usage_partial": true,
+          "trace_id": "6cacbb6902ce4a2396659a311f02e3dc"
+        },
+        {
+          "task": "B3.2",
+          "repeat": 3,
+          "error_kind": "transport",
+          "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+          "tokens": 68282,
+          "usage_partial": true,
+          "trace_id": "8872727cbb834816a3b900a098646027"
+        },
+        {
+          "task": "B3.3",
+          "repeat": 1,
+          "error_kind": "transport",
+          "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+          "tokens": 47690,
+          "usage_partial": true,
+          "trace_id": "35e6df3840c64437a3131f4ac455545c"
+        },
+        {
+          "task": "B3.3",
+          "repeat": 2,
+          "error_kind": "transport",
+          "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+          "tokens": 21139,
+          "usage_partial": true,
+          "trace_id": "4ffd7205d71f4dc4b54a87ff58ce232c"
+        },
+        {
+          "task": "B4.2",
+          "repeat": 1,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 17185,
+          "usage_partial": true,
+          "trace_id": "a124d71a44b0403ea81443a6c6e2d044"
+        },
+        {
+          "task": "B4.2",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 0,
+          "usage_partial": true,
+          "trace_id": "b6afed2ec3e646eabe0351d4c9386ec6"
+        },
+        {
+          "task": "B4.3",
+          "repeat": 1,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider connection failed\", \"retryable\": true, \"details\": {\"category\": \"transport\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 0,
+          "usage_partial": true,
+          "trace_id": "15cb2c98c2b84d0e9cee5d951bbaab11"
+        },
+        {
+          "task": "B4.1",
+          "repeat": 3,
+          "error_kind": "timeout",
+          "reason": "Timed out waiting for run; reconnect using the last event ID",
+          "tokens": 16986,
+          "usage_partial": true,
+          "trace_id": "bf7ffcd258ba4706b76c8522b4fa4d6e"
+        },
+        {
+          "task": "B4.2",
+          "repeat": 2,
+          "error_kind": "timeout",
+          "reason": "Timed out waiting for run; reconnect using the last event ID",
+          "tokens": 19157,
+          "usage_partial": true,
+          "trace_id": "62c573d4682d47babfaaa70baa6a300a"
+        },
+        {
+          "task": "B6.2",
+          "repeat": 2,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 28561,
+          "usage_partial": true,
+          "trace_id": "a2a780f3938e48b4bc8bbe82f981dd16"
+        },
+        {
+          "task": "B6.2",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 41077,
+          "usage_partial": true,
+          "trace_id": "c5e766af91594fc0971476ea5e27cce2"
+        },
+        {
+          "task": "B6.3",
+          "repeat": 3,
+          "error_kind": "model",
+          "reason": "{\"kind\": \"model\", \"message\": \"Provider request timed out\", \"retryable\": true, \"details\": {\"category\": \"timeout\", \"usage\": {}, \"usage_complete\": false}}",
+          "tokens": 20109,
+          "usage_partial": true,
+          "trace_id": "6f8c09eab7e3467a91fe64c3a9cc230e"
+        }
+      ]
+    }
+  },
+  "input_snapshots": [
+    {
+      "path": "results/cp3/campaign-20261201-resumed/baseline.jsonl",
+      "exists": true,
+      "complete_lines": 117,
+      "captured_bytes": 190781,
+      "used_bytes": 190781,
+      "trailing_bytes_ignored": 0,
+      "used_prefix_sha256": "3587c3d8b541414e3c026bb533d52e6a22324ae37b3474486a010a36c8988cb3"
+    },
+    {
+      "path": "results/cp3/campaign-20261201-resumed/plan-execute.jsonl",
+      "exists": true,
+      "complete_lines": 117,
+      "captured_bytes": 194259,
+      "used_bytes": 194259,
+      "trailing_bytes_ignored": 0,
+      "used_prefix_sha256": "95f9e8340ff2b96d0fc258f7225fcb2738eb6a63bca96492d97ce4d95f796ab3"
+    },
+    {
+      "path": "results/cp3/campaign-20261201-resumed/verify-final.jsonl",
+      "exists": true,
+      "complete_lines": 54,
+      "captured_bytes": 94420,
+      "used_bytes": 94420,
+      "trailing_bytes_ignored": 0,
+      "used_prefix_sha256": "f40c33a0cb4c124744dc86b19e44b87f719ba90a664eb21291d8d9385cad2db7"
+    }
+  ],
+  "budget": {
+    "authorized_limit": 100000000,
+    "configured_limit": 100000000,
+    "initial_charged": 255337,
+    "ledger": [
+      {
+        "path": "results/cp3/campaign-20261201-resumed/baseline.jsonl",
+        "attempts": 117,
+        "reported_tokens": 1363705,
+        "usage_partial_runs": 9,
+        "recomputed_charge": 37341668,
+        "max_saved_checkpoint": 37341668,
+        "charged": 37341668,
+        "used_prefix_sha256": "3587c3d8b541414e3c026bb533d52e6a22324ae37b3474486a010a36c8988cb3"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/plan-execute.jsonl",
+        "attempts": 117,
+        "reported_tokens": 1759716,
+        "usage_partial_runs": 2,
+        "recomputed_charge": 9747458,
+        "max_saved_checkpoint": 9747458,
+        "charged": 9747458,
+        "used_prefix_sha256": "95f9e8340ff2b96d0fc258f7225fcb2738eb6a63bca96492d97ce4d95f796ab3"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/verify-final.jsonl",
+        "attempts": 54,
+        "reported_tokens": 1278991,
+        "usage_partial_runs": 12,
+        "recomputed_charge": 48985721,
+        "max_saved_checkpoint": 48985721,
+        "charged": 48985721,
+        "used_prefix_sha256": "f40c33a0cb4c124744dc86b19e44b87f719ba90a664eb21291d8d9385cad2db7"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/baseline-B1.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 3711,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 3711,
+        "max_saved_checkpoint": 3711,
+        "charged": 3711,
+        "used_prefix_sha256": "f8d573d0637fe01601ad3f3f24ce83b58666d581775ffd3e6704738f90ced3d6"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/baseline-B6.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 23219,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 23219,
+        "max_saved_checkpoint": 23219,
+        "charged": 23219,
+        "used_prefix_sha256": "9334a8fe706fb8a502d432fd645fc6948bd73f413c7a874e2a82ae3106ce8b89"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/plan-execute-B1.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 4817,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 4817,
+        "max_saved_checkpoint": 4817,
+        "charged": 4817,
+        "used_prefix_sha256": "2994a30ad16a9e8251e997ae10b1ce15450c79fd8208180dac9b63c8aefa0e23"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/plan-execute-B6.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 13729,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 13729,
+        "max_saved_checkpoint": 13729,
+        "charged": 13729,
+        "used_prefix_sha256": "845a69f24cd666550105ea9c0ee4b9d45cbc90b2fd4e576bf2afdb12ff057e5b"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/verify-final-B1.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 14534,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 14534,
+        "max_saved_checkpoint": 14534,
+        "charged": 14534,
+        "used_prefix_sha256": "a00bee3e9d6d195015ab31369999dec9ca73c36f183befb3bd7e01c8231b1305"
+      },
+      {
+        "path": "results/cp3/campaign-20261201-resumed/pilot/verify-final-B6.1.jsonl",
+        "attempts": 1,
+        "reported_tokens": 25650,
+        "usage_partial_runs": 0,
+        "recomputed_charge": 25650,
+        "max_saved_checkpoint": 25650,
+        "charged": 25650,
+        "used_prefix_sha256": "b39d8d556213dc54c4d7895479786972775afd186fcb6a0f41019243595bb673"
+      }
+    ],
+    "conservative_charged": 96415844,
+    "remaining_conservative_headroom": 3584156,
+    "within_configured_and_authorized_limit": true,
+    "note": "Unknown usage prevents an exact bill. Charges shown are conservative scheduling reservations, not actual provider tokens."
+  },
+  "matrix_comparison": {
+    "path": "results/cp3/campaign-20261201-resumed/matrix.json",
+    "differences": []
+  },
+  "missing_attempts": {
+    "custom-baseline+deepseek-ai/DeepSeek-V4.1-Flash-1017": [],
+    "custom-plan-execute+deepseek-ai/DeepSeek-V4.1-Flash-1017": [],
+    "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017": [
+      {
+        "task": "B7.1",
+        "repeat": 1
+      },
+      {
+        "task": "B7.1",
+        "repeat": 2
+      },
+      {
+        "task": "B7.1",
+        "repeat": 3
+      },
+      {
+        "task": "B7.2",
+        "repeat": 1
+      },
+      {
+        "task": "B7.2",
+        "repeat": 2
+      },
+      {
+        "task": "B7.2",
+        "repeat": 3
+      },
+      {
+        "task": "B7.3",
+        "repeat": 1
+      },
+      {
+        "task": "B7.3",
+        "repeat": 2
+      },
+      {
+        "task": "B7.3",
+        "repeat": 3
+      },
+      {
+        "task": "B8.1",
+        "repeat": 1
+      },
+      {
+        "task": "B8.1",
+        "repeat": 2
+      },
+      {
+        "task": "B8.1",
+        "repeat": 3
+      },
+      {
+        "task": "B8.2",
+        "repeat": 1
+      },
+      {
+        "task": "B8.2",
+        "repeat": 2
+      },
+      {
+        "task": "B8.2",
+        "repeat": 3
+      },
+      {
+        "task": "B8.3",
+        "repeat": 1
+      },
+      {
+        "task": "B8.3",
+        "repeat": 2
+      },
+      {
+        "task": "B8.3",
+        "repeat": 3
+      },
+      {
+        "task": "B1.4",
+        "repeat": 1
+      },
+      {
+        "task": "B1.4",
+        "repeat": 2
+      },
+      {
+        "task": "B1.4",
+        "repeat": 3
+      },
+      {
+        "task": "B2.4",
+        "repeat": 1
+      },
+      {
+        "task": "B2.4",
+        "repeat": 2
+      },
+      {
+        "task": "B2.4",
+        "repeat": 3
+      },
+      {
+        "task": "B3.4",
+        "repeat": 1
+      },
+      {
+        "task": "B3.4",
+        "repeat": 2
+      },
+      {
+        "task": "B3.4",
+        "repeat": 3
+      },
+      {
+        "task": "B4.4",
+        "repeat": 1
+      },
+      {
+        "task": "B4.4",
+        "repeat": 2
+      },
+      {
+        "task": "B4.4",
+        "repeat": 3
+      },
+      {
+        "task": "B5.4",
+        "repeat": 1
+      },
+      {
+        "task": "B5.4",
+        "repeat": 2
+      },
+      {
+        "task": "B5.4",
+        "repeat": 3
+      },
+      {
+        "task": "B6.4",
+        "repeat": 1
+      },
+      {
+        "task": "B6.4",
+        "repeat": 2
+      },
+      {
+        "task": "B6.4",
+        "repeat": 3
+      },
+      {
+        "task": "B7.4",
+        "repeat": 1
+      },
+      {
+        "task": "B7.4",
+        "repeat": 2
+      },
+      {
+        "task": "B7.4",
+        "repeat": 3
+      },
+      {
+        "task": "B8.4",
+        "repeat": 1
+      },
+      {
+        "task": "B8.4",
+        "repeat": 2
+      },
+      {
+        "task": "B8.4",
+        "repeat": 3
+      },
+      {
+        "task": "B9.1",
+        "repeat": 1
+      },
+      {
+        "task": "B9.1",
+        "repeat": 2
+      },
+      {
+        "task": "B9.1",
+        "repeat": 3
+      },
+      {
+        "task": "B9.2",
+        "repeat": 1
+      },
+      {
+        "task": "B9.2",
+        "repeat": 2
+      },
+      {
+        "task": "B9.2",
+        "repeat": 3
+      },
+      {
+        "task": "B9.3",
+        "repeat": 1
+      },
+      {
+        "task": "B9.3",
+        "repeat": 2
+      },
+      {
+        "task": "B9.3",
+        "repeat": 3
+      },
+      {
+        "task": "C1",
+        "repeat": 1
+      },
+      {
+        "task": "C1",
+        "repeat": 2
+      },
+      {
+        "task": "C1",
+        "repeat": 3
+      },
+      {
+        "task": "C2",
+        "repeat": 1
+      },
+      {
+        "task": "C2",
+        "repeat": 2
+      },
+      {
+        "task": "C2",
+        "repeat": 3
+      },
+      {
+        "task": "C3",
+        "repeat": 1
+      },
+      {
+        "task": "C3",
+        "repeat": 2
+      },
+      {
+        "task": "C3",
+        "repeat": 3
+      },
+      {
+        "task": "C4",
+        "repeat": 1
+      },
+      {
+        "task": "C4",
+        "repeat": 2
+      },
+      {
+        "task": "C4",
+        "repeat": 3
+      }
+    ]
+  },
+  "reported_usage_accounting": {
+    "scored": 4402412,
+    "copied_pilots": 85660,
+    "prior_sources": [
+      {
+        "path": "docs/evidence/cp3/pilots/manual-connectivity-probe.jsonl",
+        "sha256": "3b4731e7c82f60ccedc600a9e490d789169422ce3026cad8b108ecb5ec537e77",
+        "attempts": 1,
+        "reported_tokens": 6757
+      },
+      {
+        "path": "docs/evidence/cp3/aborted-gui-change/baseline.jsonl",
+        "sha256": "34330f312ee7b9c706b3e5d8f278082872d9d12820ddce65d126dea2b4f302b9",
+        "attempts": 17,
+        "reported_tokens": 248580
+      }
+    ],
+    "prior_reported": 255337,
+    "all_campaign_related_reported_lower_bound": 4743409,
+    "note": "Known reported usage only; lost responses are not assumed free. Same copied prior rows are not counted again."
+  },
+  "stop_review": {
+    "controller_exit_status": 2,
+    "classification": "budget_headroom_exhausted_normal_guard_exit_not_collector_crash",
+    "global_reserve_per_uncertain_or_inflight_run": 4000000,
+    "headroom_below_one_new_reservation": true,
+    "new_budget_authorization_received": false,
+    "source_or_budget_changed_by_this_audit": false,
+    "missing_attempt_count": 63
+  },
+  "matched_subset": {
+    "scope": "Same18 course tasks B1.1–B6.3, three repeats each; excludes student variants and all composites",
+    "tasks": [
+      "B1.1",
+      "B1.2",
+      "B1.3",
+      "B2.1",
+      "B2.2",
+      "B2.3",
+      "B3.1",
+      "B3.2",
+      "B3.3",
+      "B4.1",
+      "B4.2",
+      "B4.3",
+      "B5.1",
+      "B5.2",
+      "B5.3",
+      "B6.1",
+      "B6.2",
+      "B6.3"
+    ],
+    "attempts_per_pair": 54,
+    "all_pair_identity_sets_equal": true,
+    "pairs": {
+      "baseline": {
+        "expected_runs": 54,
+        "observed_runs": 54,
+        "passed": 53,
+        "failed": 1,
+        "missing_runs": 0,
+        "complete": true,
+        "pass_rate_observed": 0.9814814814814815,
+        "pass_rate_expected_lower_bound": 0.9814814814814815,
+        "reported_tokens_total": 657243,
+        "usage_partial_runs": 1,
+        "usage_unknown_runs": 1,
+        "duration_ms": {
+          "n": 54,
+          "median": 61032.905,
+          "p95": 239742.378,
+          "min": 32408.519,
+          "max": 291684.305,
+          "p95_method": "nearest rank"
+        },
+        "generation_ms": {
+          "n": 54,
+          "median": 60431.486,
+          "p95": 239096.899,
+          "min": 31158.264,
+          "max": 290979.853,
+          "p95_method": "nearest rank"
+        },
+        "missing_duration_runs": 0,
+        "repeat_results": [
+          {
+            "repeat": 1,
+            "observed": 18,
+            "passed": 18,
+            "pass_rate_observed": 1.0,
+            "complete": true
+          },
+          {
+            "repeat": 2,
+            "observed": 18,
+            "passed": 17,
+            "pass_rate_observed": 0.9444444444444444,
+            "complete": true
+          },
+          {
+            "repeat": 3,
+            "observed": 18,
+            "passed": 18,
+            "pass_rate_observed": 1.0,
+            "complete": true
+          }
+        ],
+        "complete_repeat_rate_spread": {
+          "n": 3,
+          "mean": 0.9814814814814815,
+          "population_stddev": 0.026189140043946214,
+          "range": 0.05555555555555558
+        }
+      },
+      "plan-execute": {
+        "expected_runs": 54,
+        "observed_runs": 54,
+        "passed": 52,
+        "failed": 2,
+        "missing_runs": 0,
+        "complete": true,
+        "pass_rate_observed": 0.9629629629629629,
+        "pass_rate_expected_lower_bound": 0.9629629629629629,
+        "reported_tokens_total": 810216,
+        "usage_partial_runs": 2,
+        "usage_unknown_runs": 2,
+        "duration_ms": {
+          "n": 54,
+          "median": 120888.523,
+          "p95": 274596.278,
+          "min": 48391.281,
+          "max": 372184.814,
+          "p95_method": "nearest rank"
+        },
+        "generation_ms": {
+          "n": 54,
+          "median": 120364.725,
+          "p95": 273993.015,
+          "min": 47432.944,
+          "max": 365667.998,
+          "p95_method": "nearest rank"
+        },
+        "missing_duration_runs": 0,
+        "repeat_results": [
+          {
+            "repeat": 1,
+            "observed": 18,
+            "passed": 17,
+            "pass_rate_observed": 0.9444444444444444,
+            "complete": true
+          },
+          {
+            "repeat": 2,
+            "observed": 18,
+            "passed": 17,
+            "pass_rate_observed": 0.9444444444444444,
+            "complete": true
+          },
+          {
+            "repeat": 3,
+            "observed": 18,
+            "passed": 18,
+            "pass_rate_observed": 1.0,
+            "complete": true
+          }
+        ],
+        "complete_repeat_rate_spread": {
+          "n": 3,
+          "mean": 0.9629629629629629,
+          "population_stddev": 0.026189140043946214,
+          "range": 0.05555555555555558
+        }
+      },
+      "verify-final": {
+        "expected_runs": 54,
+        "observed_runs": 54,
+        "passed": 42,
+        "failed": 12,
+        "missing_runs": 0,
+        "complete": true,
+        "pass_rate_observed": 0.7777777777777778,
+        "pass_rate_expected_lower_bound": 0.7777777777777778,
+        "reported_tokens_total": 1278991,
+        "usage_partial_runs": 12,
+        "usage_unknown_runs": 12,
+        "duration_ms": {
+          "n": 51,
+          "median": 120379.976,
+          "p95": 504662.461,
+          "min": 1878.217,
+          "max": 902329.996,
+          "p95_method": "nearest rank"
+        },
+        "generation_ms": {
+          "n": 51,
+          "median": 119737.409,
+          "p95": 499947.665,
+          "min": 1294.529,
+          "max": 902261.832,
+          "p95_method": "nearest rank"
+        },
+        "missing_duration_runs": 3,
+        "repeat_results": [
+          {
+            "repeat": 1,
+            "observed": 18,
+            "passed": 14,
+            "pass_rate_observed": 0.7777777777777778,
+            "complete": true
+          },
+          {
+            "repeat": 2,
+            "observed": 18,
+            "passed": 15,
+            "pass_rate_observed": 0.8333333333333334,
+            "complete": true
+          },
+          {
+            "repeat": 3,
+            "observed": 18,
+            "passed": 13,
+            "pass_rate_observed": 0.7222222222222222,
+            "complete": true
+          }
+        ],
+        "complete_repeat_rate_spread": {
+          "n": 3,
+          "mean": 0.7777777777777778,
+          "population_stddev": 0.04536092116265147,
+          "range": 0.11111111111111116
+        }
+      }
+    },
+    "warning": "Descriptive partial comparison only; provider availability, chronological execution and collector interruption confound causal conclusions. Full campaign remains incomplete.",
+    "collector_sensitivity": {
+      "recorded_outcomes_unchanged": true,
+      "verify_recorded_passed": 42,
+      "verify_recorded_failed": 12,
+      "denominator": 54,
+      "interrupted_slots": [
+        {
+          "task": "B3.2",
+          "repeat": 3,
+          "recorded_pass": false
+        },
+        {
+          "task": "B3.3",
+          "repeat": 1,
+          "recorded_pass": false
+        },
+        {
+          "task": "B3.3",
+          "repeat": 2,
+          "recorded_pass": false
+        }
+      ],
+      "hypothetical_passed_range": [
+        42,
+        45
+      ],
+      "hypothetical_pass_rate_range": [
+        0.7777777777777778,
+        0.8333333333333334
+      ],
+      "scope": "Counterfactual range for three unobserved uninterrupted outcomes only; not PASS reclassification, no new grading and no retries"
+    }
+  }
+}

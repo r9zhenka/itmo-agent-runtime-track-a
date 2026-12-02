@@ -1,0 +1,85 @@
+[
+  {
+    "workspace": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-2-125589dd9a",
+    "task_from_directory_name": "B3.2",
+    "unrecorded_in_verify_raw": true,
+    "filesystem_birth_time": "2026-12-01 17:46:16.831206670 -0500",
+    "filesystem_birth_epoch_seconds": 1796165176,
+    "filesystem_ctime_seconds": 1796165474,
+    "filesystem_mtime_seconds": 1796165474,
+    "files": [
+      {
+        "name": "convert.py",
+        "bytes": 1430,
+        "sha256": "1122d4feaf05db17faebd43afd7d2c302ba07c0d57e6f6e6d4621214c4356a31"
+      },
+      {
+        "name": "input.csv",
+        "bytes": 73,
+        "sha256": "36ad7cc30ff5f1d3d5b0da20affbdb64fd62c381201fc31a8c9981521bbbb23b"
+      },
+      {
+        "name": "probe_sub/marker_in_sub.txt",
+        "bytes": 1,
+        "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+      },
+      {
+        "name": "report.csv",
+        "bytes": 73,
+        "sha256": "7c4a58f819634b4921712ecb0486d70f0e35785f9f92f318078379f4acc65bda"
+      }
+    ]
+  },
+  {
+    "workspace": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-b8c2878f4f",
+    "task_from_directory_name": "B3.3",
+    "unrecorded_in_verify_raw": true,
+    "filesystem_birth_time": "2026-12-01 17:46:19.862127566 -0500",
+    "filesystem_birth_epoch_seconds": 1796165179,
+    "filesystem_ctime_seconds": 1796165216,
+    "filesystem_mtime_seconds": 1796165216,
+    "files": [
+      {
+        "name": "countries.yaml",
+        "bytes": 29,
+        "sha256": "809a21cede83cf77dfb81fb7c73809dfc9e122b2fd0ec7daaacf1d21b098b162"
+      },
+      {
+        "name": "postal.yaml",
+        "bytes": 15,
+        "sha256": "8a126defc8f3482aba5a84b58755c2cc61f25b6d573fac99ca3d20cac4f036bd"
+      },
+      {
+        "name": "task.md",
+        "bytes": 65,
+        "sha256": "9a21adcca6388e5a6f8edf4eddb35c1b6d295c73e321499c105e741504881440"
+      }
+    ]
+  },
+  {
+    "workspace": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-ca879fa7cd",
+    "task_from_directory_name": "B3.3",
+    "unrecorded_in_verify_raw": true,
+    "filesystem_birth_time": "2026-12-01 17:48:19.069016395 -0500",
+    "filesystem_birth_epoch_seconds": 1796165299,
+    "filesystem_ctime_seconds": 1796165334,
+    "filesystem_mtime_seconds": 1796165334,
+    "files": [
+      {
+        "name": "countries.yaml",
+        "bytes": 29,
+        "sha256": "809a21cede83cf77dfb81fb7c73809dfc9e122b2fd0ec7daaacf1d21b098b162"
+      },
+      {
+        "name": "postal.yaml",
+        "bytes": 15,
+        "sha256": "8a126defc8f3482aba5a84b58755c2cc61f25b6d573fac99ca3d20cac4f036bd"
+      },
+      {
+        "name": "task.md",
+        "bytes": 65,
+        "sha256": "9a21adcca6388e5a6f8edf4eddb35c1b6d295c73e321499c105e741504881440"
+      }
+    ]
+  }
+]

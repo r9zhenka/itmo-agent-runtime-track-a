@@ -1,0 +1,233 @@
+{
+  "kind": "derived_continuation_without_retries",
+  "applied": true,
+  "original": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen",
+  "output": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/itmo-agent-runtime-track-a/results/cp3/campaign-20261201-resumed",
+  "frozen_root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990",
+  "original_file_sha256": {
+    "baseline.jsonl": "3587c3d8b541414e3c026bb533d52e6a22324ae37b3474486a010a36c8988cb3",
+    "baseline.events.jsonl": "e65f1b3b0cd44cb3e1bff5d0690cd3f249a34d8a1fe845e6b3c199b9380d0ed5",
+    "plan-execute.jsonl": "95f9e8340ff2b96d0fc258f7225fcb2738eb6a63bca96492d97ce4d95f796ab3",
+    "plan-execute.events.jsonl": "cd7b7022feca85281f6e1753ce6db056dafd3c39f806333e7868940c15583557",
+    "verify-final.jsonl": "a0ae60a8f53ea370dd0bb03ba92a0d5fc3b284df457105a6eca78489b1833ef8",
+    "verify-final.events.jsonl": "411f4f6d7b51ad4822f24d48b3e606d3fe1c3e58c78db61beaf1f50df2174989",
+    "budget.json": "31a34693e1657f8cfe09a1d2ed782647009caa18d5fc29a51c3e4837eaf490c3",
+    "campaign.lock": "d640ef0ccc68180b71407e6b4a241f257566ff18ada2bc0aedb30e3bfb9d9959",
+    "prior-campaign.json": "0d7281b109f9b96b0cb57537b5fd898a225e2e1d1f0182725e86f4bb82984bbf",
+    "manifests/baseline.json": "56ea9c48426baa410ff40b2eee1cff3047107e7ba5218bc1ec139a1e921aec1e",
+    "manifests/plan-execute.json": "67428cf7dc12ef82a972eada3127fa5a93865699ccf0add2de233e255ac9b962",
+    "manifests/verify-final.json": "33f9485df3555972649453368e9a905ea307fe3a46cfa07406df423f43890a3e",
+    "pilot/baseline-B1.1.events.jsonl": "7b47ee8fde39fcd81641c6868491ed3d4e96bb79f9c7e93c3e290ca560c2520c",
+    "pilot/baseline-B1.1.jsonl": "f8d573d0637fe01601ad3f3f24ce83b58666d581775ffd3e6704738f90ced3d6",
+    "pilot/baseline-B6.1.events.jsonl": "48db6c0009de8ea5a17b0b5076cada7495c1edb61706624e4e4d4c38467b7376",
+    "pilot/baseline-B6.1.jsonl": "9334a8fe706fb8a502d432fd645fc6948bd73f413c7a874e2a82ae3106ce8b89",
+    "pilot/plan-execute-B1.1.events.jsonl": "0fb92fb8dd87e12b83c709b619365626fc9dc4a252a5d31b7c0c97ae7068caca",
+    "pilot/plan-execute-B1.1.jsonl": "2994a30ad16a9e8251e997ae10b1ce15450c79fd8208180dac9b63c8aefa0e23",
+    "pilot/plan-execute-B6.1.events.jsonl": "4ee2e9e458945f16869ff8624876a914d7740d92bf8bc8f94a392ca7c0f29640",
+    "pilot/plan-execute-B6.1.jsonl": "845a69f24cd666550105ea9c0ee4b9d45cbc90b2fd4e576bf2afdb12ff057e5b",
+    "pilot/verify-final-B1.1.events.jsonl": "25dea58728d0fe3b632d2e47ce28f5eccda8250eeaca9a593e42a8e3def217f7",
+    "pilot/verify-final-B1.1.jsonl": "a00bee3e9d6d195015ab31369999dec9ca73c36f183befb3bd7e01c8231b1305",
+    "pilot/verify-final-B6.1.events.jsonl": "fee84fc486fe74b288c813d4d3a495fe091b57367958f8ade550836d5dd7f45d",
+    "pilot/verify-final-B6.1.jsonl": "b39d8d556213dc54c4d7895479786972775afd186fcb6a0f41019243595bb673"
+  },
+  "recovered": [
+    {
+      "task": "B3.2",
+      "repeat": 3,
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "pass": false,
+      "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+      "error_kind": "transport",
+      "workspace": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-2-125589dd9a",
+      "session_id": "68766ca220ea4e149bc0eb96bc89d30a",
+      "run_id": "8872727cbb834816a3b900a098646027",
+      "trace_id": "8872727cbb834816a3b900a098646027",
+      "harness_policy": "verify-final",
+      "model": {
+        "provider": "live",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "quality_evaluation": true,
+      "tokens": 68282,
+      "usage_partial": true,
+      "event_cursor": 68,
+      "model_calls": 15,
+      "tool_calls": 13,
+      "model_responses_observed": 14,
+      "model_phases": {
+        "execute": 5,
+        "verify": 9
+      },
+      "campaign_tokens": 574298,
+      "campaign_budget_charged": 8492932,
+      "recovery": {
+        "kind": "collector_sigterm",
+        "added_after_collection_loss": true,
+        "outcome_scope": "Controller interruption, not evidence of model incapability",
+        "server_session_created_at": 1796165177.306067,
+        "server_workspace": "remote-d747b884003f42dd95e678144b54fcf7",
+        "server_duration_ms": 303546.471,
+        "sse_source": "recovery/68766ca220ea4e149bc0eb96bc89d30a.full-events.json",
+        "sse_source_sha256": "6d3fcf7b3cf8773afdde1a52e157dc78f5690e11f77dc0bdc72ebb15f8bc557d",
+        "repeat_label_recovered": false,
+        "historical_repeat_session_binding_known": true,
+        "repeat_label_rule": "B3.2 sole remaining slot; B3.3 new bookkeeping labels by server(created_at,session_id), not asserted historical mapping",
+        "candidate_workspace_paths": [
+          "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-2-125589dd9a"
+        ],
+        "workspace_session_binding_known": true,
+        "missing_metrics": [
+          "duration_ms",
+          "generation_ms"
+        ],
+        "usage_note": "Known successful model responses only; last in-flight response unobserved, so reserve at least four million"
+      },
+      "campaign_id": "cp3-20261201-frozen",
+      "manifest_fingerprint": "6fd0cff52fe4f10f48b59fd52fe9b8a48100dcb2140b47f06b097b4ef884fa3b",
+      "harness": {
+        "id": "custom-python",
+        "version": "cp3-policy-v1",
+        "config_fingerprint": "40a1e79231589baea13fe5bd9cda864b7ea0ef6569ce45b8cdcf16fb9a87ba0f"
+      },
+      "source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+      "fixture_fingerprint": "6ff667a5613c765649261586d2272db9c577a35e2aea74709bf32bc74067de3d",
+      "checker_fingerprint": "d08614292572f22bd4f1fa1c8827d6fc761e40f3dc252f3decf4cbe25347ca5f",
+      "environment_fingerprint": "885d870420654a7008f5bbe212ec33533635558e576ed82f3434982d0fd3f937"
+    },
+    {
+      "task": "B3.3",
+      "repeat": 1,
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "pass": false,
+      "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+      "error_kind": "transport",
+      "workspace": null,
+      "session_id": "e1bf416b6a294a04b9c35822c3af3fc0",
+      "run_id": "35e6df3840c64437a3131f4ac455545c",
+      "trace_id": "35e6df3840c64437a3131f4ac455545c",
+      "harness_policy": "verify-final",
+      "model": {
+        "provider": "live",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "quality_evaluation": true,
+      "tokens": 47690,
+      "usage_partial": true,
+      "event_cursor": 72,
+      "model_calls": 14,
+      "tool_calls": 14,
+      "model_responses_observed": 13,
+      "model_phases": {
+        "execute": 9,
+        "verify": 4
+      },
+      "campaign_tokens": 621988,
+      "campaign_budget_charged": 12492932,
+      "recovery": {
+        "kind": "collector_sigterm",
+        "added_after_collection_loss": true,
+        "outcome_scope": "Controller interruption, not evidence of model incapability",
+        "server_session_created_at": 1796165180.4119165,
+        "server_workspace": "remote-91afd6dc9a014940b366bd61d62a7a31",
+        "server_duration_ms": 300214.715,
+        "sse_source": "recovery/e1bf416b6a294a04b9c35822c3af3fc0.full-events.json",
+        "sse_source_sha256": "ab1fafaa2fef86f123ed4565115d6b8aaf73a71124cf75902a825f4e537ef1b2",
+        "repeat_label_recovered": true,
+        "historical_repeat_session_binding_known": false,
+        "repeat_label_rule": "B3.2 sole remaining slot; B3.3 new bookkeeping labels by server(created_at,session_id), not asserted historical mapping",
+        "candidate_workspace_paths": [
+          "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-b8c2878f4f",
+          "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-ca879fa7cd"
+        ],
+        "workspace_session_binding_known": false,
+        "missing_metrics": [
+          "duration_ms",
+          "generation_ms"
+        ],
+        "usage_note": "Known successful model responses only; last in-flight response unobserved, so reserve at least four million"
+      },
+      "campaign_id": "cp3-20261201-frozen",
+      "manifest_fingerprint": "6fd0cff52fe4f10f48b59fd52fe9b8a48100dcb2140b47f06b097b4ef884fa3b",
+      "harness": {
+        "id": "custom-python",
+        "version": "cp3-policy-v1",
+        "config_fingerprint": "40a1e79231589baea13fe5bd9cda864b7ea0ef6569ce45b8cdcf16fb9a87ba0f"
+      },
+      "source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+      "fixture_fingerprint": "6ff667a5613c765649261586d2272db9c577a35e2aea74709bf32bc74067de3d",
+      "checker_fingerprint": "d08614292572f22bd4f1fa1c8827d6fc761e40f3dc252f3decf4cbe25347ca5f",
+      "environment_fingerprint": "885d870420654a7008f5bbe212ec33533635558e576ed82f3434982d0fd3f937"
+    },
+    {
+      "task": "B3.3",
+      "repeat": 2,
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "pass": false,
+      "reason": "Collector SIGTERM interrupted collection; actual server cancellation recovered, no attempt retried",
+      "error_kind": "transport",
+      "workspace": null,
+      "session_id": "b641f2ee566c483da6b084d17cc732f7",
+      "run_id": "4ffd7205d71f4dc4b54a87ff58ce232c",
+      "trace_id": "4ffd7205d71f4dc4b54a87ff58ce232c",
+      "harness_policy": "verify-final",
+      "model": {
+        "provider": "live",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "quality_evaluation": true,
+      "tokens": 21139,
+      "usage_partial": true,
+      "event_cursor": 55,
+      "model_calls": 10,
+      "tool_calls": 11,
+      "model_responses_observed": 9,
+      "model_phases": {
+        "execute": 8,
+        "verify": 1
+      },
+      "campaign_tokens": 643127,
+      "campaign_budget_charged": 16492932,
+      "recovery": {
+        "kind": "collector_sigterm",
+        "added_after_collection_loss": true,
+        "outcome_scope": "Controller interruption, not evidence of model incapability",
+        "server_session_created_at": 1796165299.524752,
+        "server_workspace": "remote-0ab0800d6df94ea4abd3ce179083e6f3",
+        "server_duration_ms": 181354.34,
+        "sse_source": "recovery/b641f2ee566c483da6b084d17cc732f7.full-events.json",
+        "sse_source_sha256": "44a2c6d5d8c62d4f7b93c70271806c7d97d175f8eb499ca2f5a855c2dc80b381",
+        "repeat_label_recovered": true,
+        "historical_repeat_session_binding_known": false,
+        "repeat_label_rule": "B3.2 sole remaining slot; B3.3 new bookkeeping labels by server(created_at,session_id), not asserted historical mapping",
+        "candidate_workspace_paths": [
+          "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-b8c2878f4f",
+          "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990/results/cp3/campaign-20261201-frozen/workspaces/baf-B3-3-ca879fa7cd"
+        ],
+        "workspace_session_binding_known": false,
+        "missing_metrics": [
+          "duration_ms",
+          "generation_ms"
+        ],
+        "usage_note": "Known successful model responses only; last in-flight response unobserved, so reserve at least four million"
+      },
+      "campaign_id": "cp3-20261201-frozen",
+      "manifest_fingerprint": "6fd0cff52fe4f10f48b59fd52fe9b8a48100dcb2140b47f06b097b4ef884fa3b",
+      "harness": {
+        "id": "custom-python",
+        "version": "cp3-policy-v1",
+        "config_fingerprint": "40a1e79231589baea13fe5bd9cda864b7ea0ef6569ce45b8cdcf16fb9a87ba0f"
+      },
+      "source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+      "fixture_fingerprint": "6ff667a5613c765649261586d2272db9c577a35e2aea74709bf32bc74067de3d",
+      "checker_fingerprint": "d08614292572f22bd4f1fa1c8827d6fc761e40f3dc252f3decf4cbe25347ca5f",
+      "environment_fingerprint": "885d870420654a7008f5bbe212ec33533635558e576ed82f3434982d0fd3f937"
+    }
+  ],
+  "known_recovered_tokens": 137111,
+  "additional_conservative_reservation": 12000000,
+  "verify_observed": 26,
+  "verify_remaining_unstarted": 91,
+  "original_raw_preserved": true,
+  "runtime_source_changed": false,
+  "warning": "B3.3 repeat labels are newly assigned bookkeeping labels; historical workspace/session mapping unknown. Missing client durations are omitted."
+}

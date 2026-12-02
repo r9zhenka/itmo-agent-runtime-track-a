@@ -1,0 +1,20 @@
+{
+  "archived_at": "2026-12-02T00:14:29.451260+00:00",
+  "status": "budget_stopped_partial",
+  "observed_runs": 288,
+  "expected_runs": 351,
+  "not_started": 63,
+  "original_verify_prefix_bytes_preserved": true,
+  "score_revision_applied": false,
+  "original_file_names": [
+    "baseline.jsonl",
+    "plan-execute.jsonl",
+    "verify-final.jsonl"
+  ],
+  "matrices": [
+    "matrix.partial.json",
+    "matrix.partial.md"
+  ],
+  "source_commit": "2d13990fa9928a7e084d1b8b15c8f4934db7d12a",
+  "note": "No comparative winner selected; 100M budget cap unchanged."
+}

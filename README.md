@@ -21,17 +21,45 @@ Preparation materials: [current architecture with SQLite](docs/cp3-architecture.
 [35-question self-check](docs/cp3-self-check.md), and
 [local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
 
-The [checkpoint-3 completion plan](docs/cp3-plan.md) tracks the remaining three-pair
-live experiment, matrix/basis analysis and defense. Historical checkpoint-2
-measurements below describe their original revisions, before conversation storage.
-New code and offline analytics do not establish a completed live comparison.
+The [current checkpoint-3 report](docs/cp3-report.md) tracks the actual comparison:
+one eligible `deepseek-ai/DeepSeek-V4.1-Flash-1017` model with three implemented
+harness policies (`baseline`, `plan-execute`, `verify-final`). Two original ledgers
+are complete: **baseline 105/117** and **plan-execute 114/117**. These are uncorrected
+scores pending the uniform observation-checker audit. **The collector is now
+budget-stopped**, not running: verify-final has 54 observations (42 original PASS),
+for **288/351 total**; 63 slots were never started. No paid run is scheduled while
+awaiting a decision, and the full checkpoint-3 comparison is not complete.
+
+Known reported usage is **4,402,412 scored tokens**, or **4,743,409** including
+prior CP3 pilots/manual and aborted runs. The guard accounts for **96,415,844**
+conservative tokens, including unknown-usage reservations; this is not actual
+provider consumption. Its **3,584,156** remaining headroom is below the next
+4-million reservation. The authorized cap remains **100 million**: a proposed
+increase to 200 million has not been approved. See the
+[budget-stop audit](docs/evidence/cp3/collector-interruption/budget-stop-audit.json)
+and [partial campaign archive](docs/evidence/cp3/campaign/README.md).
+
+[Collector interruption and recovery](docs/evidence/cp3/collector-interruption/recovery-applied.json)
+preserve the original frozen results and record three already-started cancelled
+attempts as FAIL without retries. Continuation uses the same frozen source and
+writes a derived ledger to `results/cp3/campaign-20261201-resumed`. The
+[completion plan](docs/cp3-plan.md) also tracks matrix/basis analysis and defense.
+Historical checkpoint-2 measurements below describe their original revisions,
+before conversation storage. Offline analytics do not establish live quality.
 Preparation passed **301 Fedora tests**; the separately frozen Ubuntu acceptance
 passed **291 tests and 15/15 integration steps**, including history restart,
 39/39 synthetic and 9/9 recorded tasks. See [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
 The campaign controller was added after that integration snapshot and has separate
 unit coverage; the tested runtime/policy files are unchanged.
 
-## Scope and current evidence
+The latest [MAIN client-fix validation](docs/evidence/cp3/current-validation/client-fix-validation.json)
+passed **330/330 offline tests**, including four regressions for stopping event
+retries when the SSH helper is confirmed dead. This later MAIN-only client fix
+is not part of the frozen `2d13990` CLI used by the live experiment; its quality
+or latency is not measured by that matrix. The earlier 301/291 checks remain
+separately versioned evidence, not a new GitHub CI result.
+
+## Historical checkpoint 1 and 2 evidence
 
 For the checkpoint discussion, start with the Russian [presentation and demo guide](docs/cp2-defense.md)
 and [50-question self-check workbook with hidden answers](docs/cp2-self-check.md).

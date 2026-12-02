@@ -1,0 +1,113 @@
+{
+  "status": "read-only evidence, no reconstructed scored rows",
+  "runs": [
+    {
+      "session_id": "68766ca220ea4e149bc0eb96bc89d30a",
+      "run_id": "8872727cbb834816a3b900a098646027",
+      "task": "B3.2",
+      "repeat": null,
+      "original_repeat_unknown": false,
+      "remote_workspace": "remote-d747b884003f42dd95e678144b54fcf7",
+      "created_at": 1796165177.306067,
+      "closed_at": 1796165481.1457262,
+      "history_status": "closed",
+      "terminal_seq": 68,
+      "server_terminal_timestamp": 1796165481.0597537,
+      "timestamp_source": "Original server JSONL, not SSE",
+      "terminal_outcome": "cancelled",
+      "server_duration_ms": 303546.471,
+      "model_calls": 15,
+      "model_responses_observed": 14,
+      "model_phases": {
+        "execute": 5,
+        "verify": 9
+      },
+      "known_tokens_lower_bound": 68282,
+      "additional_attempted_calls_without_response": 1,
+      "tool_calls_server": 13,
+      "tool_result_event_count": 13,
+      "tool_result_kinds": {
+        "success": 12,
+        "command": 1
+      },
+      "last_tool_seq": 67,
+      "last_tool_outcome": "success",
+      "full_events_file": "68766ca220ea4e149bc0eb96bc89d30a.full-events.json",
+      "original_server_trace_file": "68766ca220ea4e149bc0eb96bc89d30a.server-original.jsonl",
+      "repeat_note": "No scored label assigned here. B3.2 has only repeat3 absent from ledger; B3.3 original repeat is unknown."
+    },
+    {
+      "session_id": "e1bf416b6a294a04b9c35822c3af3fc0",
+      "run_id": "35e6df3840c64437a3131f4ac455545c",
+      "task": "B3.3",
+      "repeat": null,
+      "original_repeat_unknown": true,
+      "remote_workspace": "remote-91afd6dc9a014940b366bd61d62a7a31",
+      "created_at": 1796165180.4119165,
+      "closed_at": 1796165480.9616532,
+      "history_status": "closed",
+      "terminal_seq": 72,
+      "server_terminal_timestamp": 1796165480.8738093,
+      "timestamp_source": "Original server JSONL, not SSE",
+      "terminal_outcome": "cancelled",
+      "server_duration_ms": 300214.715,
+      "model_calls": 14,
+      "model_responses_observed": 13,
+      "model_phases": {
+        "execute": 9,
+        "verify": 4
+      },
+      "known_tokens_lower_bound": 47690,
+      "additional_attempted_calls_without_response": 1,
+      "tool_calls_server": 14,
+      "tool_result_event_count": 15,
+      "tool_result_kinds": {
+        "success": 9,
+        "command": 5,
+        "validation": 1
+      },
+      "last_tool_seq": 71,
+      "last_tool_outcome": "success",
+      "full_events_file": "e1bf416b6a294a04b9c35822c3af3fc0.full-events.json",
+      "original_server_trace_file": "e1bf416b6a294a04b9c35822c3af3fc0.server-original.jsonl",
+      "repeat_note": "No scored label assigned here. B3.2 has only repeat3 absent from ledger; B3.3 original repeat is unknown."
+    },
+    {
+      "session_id": "b641f2ee566c483da6b084d17cc732f7",
+      "run_id": "4ffd7205d71f4dc4b54a87ff58ce232c",
+      "task": "B3.3",
+      "repeat": null,
+      "original_repeat_unknown": true,
+      "remote_workspace": "remote-0ab0800d6df94ea4abd3ce179083e6f3",
+      "created_at": 1796165299.524752,
+      "closed_at": 1796165481.1281328,
+      "history_status": "closed",
+      "terminal_seq": 55,
+      "server_terminal_timestamp": 1796165481.0424974,
+      "timestamp_source": "Original server JSONL, not SSE",
+      "terminal_outcome": "cancelled",
+      "server_duration_ms": 181354.34,
+      "model_calls": 10,
+      "model_responses_observed": 9,
+      "model_phases": {
+        "execute": 8,
+        "verify": 1
+      },
+      "known_tokens_lower_bound": 21139,
+      "additional_attempted_calls_without_response": 1,
+      "tool_calls_server": 11,
+      "tool_result_event_count": 11,
+      "tool_result_kinds": {
+        "success": 9,
+        "command": 2
+      },
+      "last_tool_seq": 54,
+      "last_tool_outcome": "success",
+      "full_events_file": "b641f2ee566c483da6b084d17cc732f7.full-events.json",
+      "original_server_trace_file": "b641f2ee566c483da6b084d17cc732f7.server-original.jsonl",
+      "repeat_note": "No scored label assigned here. B3.2 has only repeat3 absent from ledger; B3.3 original repeat is unknown."
+    }
+  ],
+  "known_tokens_lower_bound": 137111,
+  "usage_unknown_calls": 3
+}

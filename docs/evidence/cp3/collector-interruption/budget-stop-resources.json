@@ -1,0 +1,10 @@
+{
+  "cohort_statuses": {
+    "closed": 54
+  },
+  "missing_cohort_sids": [],
+  "all_running_conversations": 0,
+  "active_command_containers": [],
+  "remote_mount_helpers": 0,
+  "checked_at": "2026-12-02T00:05:56.258200+00:00"
+}

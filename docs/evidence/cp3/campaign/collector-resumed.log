@@ -1,0 +1,29 @@
+B4.1 #2: PASS — ok
+B4.1 #1: PASS — ok
+B3.3 #3: PASS — ok
+B4.2 #1: FAIL — {"kind": "model", "message": "Provider connection failed", "retryable": true, "details": {"category": "transport", "usage": {}, "usage_complete": false}}
+B4.2 #3: FAIL — {"kind": "model", "message": "Provider connection failed", "retryable": true, "details": {"category": "transport", "usage": {}, "usage_complete": false}}
+B4.3 #1: FAIL — {"kind": "model", "message": "Provider connection failed", "retryable": true, "details": {"category": "transport", "usage": {}, "usage_complete": false}}
+B4.3 #2: PASS — ok
+B4.3 #3: PASS — ok
+B5.1 #1: PASS — ok
+B4.1 #3: FAIL — Timed out waiting for run; reconnect using the last event ID
+B4.2 #2: FAIL — Timed out waiting for run; reconnect using the last event ID
+B5.1 #2: PASS — ok
+B5.1 #3: PASS — ok
+B5.2 #2: PASS — ok
+B5.2 #1: PASS — ok
+B5.2 #3: PASS — ok
+B5.3 #1: PASS — ok
+B5.3 #2: PASS — ok
+B5.3 #3: PASS — ok
+B6.1 #2: PASS — ok
+B6.1 #1: PASS — ok
+B6.1 #3: PASS — ok
+B6.2 #1: PASS — ok
+B6.2 #2: FAIL — {"kind": "model", "message": "Provider request timed out", "retryable": true, "details": {"category": "timeout", "usage": {}, "usage_complete": false}}
+B6.2 #3: FAIL — {"kind": "model", "message": "Provider request timed out", "retryable": true, "details": {"category": "timeout", "usage": {}, "usage_complete": false}}
+B6.3 #1: PASS — ok
+B6.3 #2: PASS — ok
+B6.3 #3: FAIL — {"kind": "model", "message": "Provider request timed out", "retryable": true, "details": {"category": "timeout", "usage": {}, "usage_complete": false}}
+Campaign budget headroom exhausted; remaining runs were not started.

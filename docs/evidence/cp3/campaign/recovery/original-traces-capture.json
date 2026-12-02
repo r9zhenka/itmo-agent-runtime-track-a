@@ -1,0 +1,23 @@
+{
+  "b641f2ee566c483da6b084d17cc732f7": {
+    "filename": "b641f2ee566c483da6b084d17cc732f7.server-original.jsonl",
+    "sha256": "5c3341d3083abbe2493eb03325aaad09a61559893801c205598ce66df3e5eba9",
+    "bytes": 18739,
+    "source": "project-a-cp1-harness-1:/traces/b641f2ee566c483da6b084d17cc732f7.jsonl",
+    "format": "Exact original server JSONL bytes, metadata-only trace"
+  },
+  "e1bf416b6a294a04b9c35822c3af3fc0": {
+    "filename": "e1bf416b6a294a04b9c35822c3af3fc0.server-original.jsonl",
+    "sha256": "7fdbddc126f0981c46222a8ae8be03d2fc8b9316228bceef7c9fddb353cd2f6e",
+    "bytes": 24688,
+    "source": "project-a-cp1-harness-1:/traces/e1bf416b6a294a04b9c35822c3af3fc0.jsonl",
+    "format": "Exact original server JSONL bytes, metadata-only trace"
+  },
+  "68766ca220ea4e149bc0eb96bc89d30a": {
+    "filename": "68766ca220ea4e149bc0eb96bc89d30a.server-original.jsonl",
+    "sha256": "f8bbb69b63555141d7f3c0ee3b7f20a02a42bf2d936b55f02f9497c5268b850f",
+    "bytes": 23386,
+    "source": "project-a-cp1-harness-1:/traces/68766ca220ea4e149bc0eb96bc89d30a.jsonl",
+    "format": "Exact original server JSONL bytes, metadata-only trace"
+  }
+}

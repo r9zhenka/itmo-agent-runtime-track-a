@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "http_status": 404,
+  "error_kind": "transport",
+  "raw_response_saved": false,
+  "checked_at": "2026-12-01T23:26:42.277189+00:00",
+  "endpoint": "/key/spend/report",
+  "generation_requests": 0,
+  "note": "Read-only aggregate probe; does not release any reservation or establish backend token billing for lost responses."
+}

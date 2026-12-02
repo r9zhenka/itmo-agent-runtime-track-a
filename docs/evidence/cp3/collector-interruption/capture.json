@@ -1,0 +1,25 @@
+{
+  "captured_at_utc": "2026-12-01T22:57:18.712734+00:00",
+  "source": "Read-only selected SQLite metadata and per-session /traces on project-a-cp1-harness-1",
+  "scope": "Only three specified sessions; user texts reduced to task-id/length/hash; trace fields allowlisted; not a database dump or complete event payload archive",
+  "trace_files": {
+    "b641f2ee566c483da6b084d17cc732f7": {
+      "filename": "b641f2ee566c483da6b084d17cc732f7.trace-metadata.jsonl",
+      "original_server_trace_sha256": "5c3341d3083abbe2493eb03325aaad09a61559893801c205598ce66df3e5eba9",
+      "captured_metadata_sha256": "8e04931c8823fe8baf6340fe19efaf6b03621d7845b6feeebdca7d26df0fec78",
+      "events": 55
+    },
+    "e1bf416b6a294a04b9c35822c3af3fc0": {
+      "filename": "e1bf416b6a294a04b9c35822c3af3fc0.trace-metadata.jsonl",
+      "original_server_trace_sha256": "7fdbddc126f0981c46222a8ae8be03d2fc8b9316228bceef7c9fddb353cd2f6e",
+      "captured_metadata_sha256": "cf3b5f89c4503965409360c243080d3e0b2c8bbb6bb7fb4d72d8dd056dd5eb0c",
+      "events": 72
+    },
+    "68766ca220ea4e149bc0eb96bc89d30a": {
+      "filename": "68766ca220ea4e149bc0eb96bc89d30a.trace-metadata.jsonl",
+      "original_server_trace_sha256": "f8bbb69b63555141d7f3c0ee3b7f20a02a42bf2d936b55f02f9497c5268b850f",
+      "captured_metadata_sha256": "e0807ac1d213eaded2ae21f9f0de670955bc8fa5e1b0ddae1f7a8e2c850ba8bb",
+      "events": 68
+    }
+  }
+}

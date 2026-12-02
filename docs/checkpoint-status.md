@@ -1,6 +1,47 @@
 # Checkpoint status
 
-## Current implementation and evidence
+## Current checkpoint 3 implementation and evaluation
+
+The [current report](cp3-report.md) describes the budget-stopped partial comparison and the exact
+source/evidence boundaries. Implementation now includes owner-scoped SQLite
+history and its GUI/API viewer, plus three actual harness policies: `baseline`,
+`plan-execute`, `verify-final`. The experiment fixes one eligible
+`deepseek-ai/DeepSeek-V4.1-Flash-1017` model, verified on **2026-12-01**;
+see [eligibility](model-eligibility.md). This is three harness/model pairs,
+not a claim that three different models were evaluated.
+
+- Latest MAIN offline validation: **330/330 PASS**,
+  [client-fix report](evidence/cp3/current-validation/client-fix-validation.json)
+  and [nine-file scope](evidence/cp3/current-validation/client-fix-source-scope.json).
+  The previous **326** UI/checker-stage result is retained separately.
+- Controller preparation: **301 Fedora tests PASS**. Separate Ubuntu acceptance:
+  **291 tests, 15/15 steps and cleanup PASS**, including actual history restart,
+  SSH/FUSE, synthetic39/39 and recorded9/9. See [Ubuntu evidence](evidence/cp3/ubuntu/summary.json).
+  These checks concern different documented source scopes; none is a new GitHub CI result.
+- Two original CP3 ledgers are complete: **baseline 105/117**,
+  **plan-execute 114/117**. They are uncorrected observations pending uniform
+  checker audit. Verify-final stopped at **54 observations / 42 original PASS**:
+  **288/351 observed, 63 never started**. The collector exited with status 2 at its
+  automatic budget guard; it is not running. Full checkpoint-3 coverage, final
+  matrix/basis conclusions and a winning pair are not established.
+- Known reported usage: **4402412 scored tokens**, **4743409** including prior
+  CP3 pilots/manual/aborted runs. Conservative charge is **96415844/100000000**,
+  not actual provider consumption. Remaining **3584156** is below the next
+  **4000000** reservation. The authorized cap remains 100 million; an increase
+  to 200 million is awaiting explicit approval. No new paid run is active.
+  [Budget-stop audit](evidence/cp3/collector-interruption/budget-stop-audit.json).
+- [Collector recovery](evidence/cp3/collector-interruption/recovery-applied.json)
+  preserves the original ledger and adds three actual cancelled attempts as FAIL
+  without retrying them. The derived continuation writes to
+  `results/cp3/campaign-20261201-resumed` while executing frozen source `2d13990`.
+- The current MAIN `RemoteClient.event_batch()` checks for a dead SSH-helper
+  before HTTP reads. The measured frozen CLI retains its earlier retry behavior;
+  the partial matrix does not measure the corrected MAIN client.
+- There are **11 ADRs**, including [0010: SQLite history](adr/0010-conversation-history.md)
+  and [0011: harness comparison](adr/0011-harness-comparison.md). The experiment
+  design is accepted; evidence-based pair selection remains pending.
+
+## Historical checkpoint 2 implementation and acceptance
 
 Runtime revision `0366b1c`, test-only fix `b37dedd` and recorded-context
 portability fix `b117d62` contain changes after published revision `64ea82a`.
@@ -18,7 +59,7 @@ smoke captures passed, reporting 70,840 tokens. Historical failures remain in th
 
 | Area | Implementation | Evidence / remaining verification |
 |---|---|---|
-| Server and harness | Four source-built HTTP services, custom tool loop, disposable command containers and independent watchdog | Current Fedora/Ubuntu 225 tests passed; Ubuntu all 14 acceptance steps and cleanup passed ([evidence](evidence/cp2-fixes/ubuntu/summary.json)) |
+| Server and harness | Four source-built HTTP services, custom tool loop, disposable command containers and independent watchdog | At this revision Fedora/Ubuntu 225 tests passed; Ubuntu all 14 acceptance steps and cleanup passed ([evidence](evidence/cp2-fixes/ubuntu/summary.json)) |
 | Protocols and client | Named-token session ownership; sandbox start/events with progress and exactly one result; GUI/CLI | Owner/progress/cancel/disconnect regressions passed within 225; full real-stack acceptance, synthetic39 and recorded9 passed |
 | Two-machine mounting | Client WebDAV over SSH, pinned rclone/FUSE, independent host mount guard, parent/child export locks and optimistic version checks | Fedora → Ubuntu nine-check acceptance and new helper-SIGKILL three-check probe passed; included in final full suite |
 | Isolation and allocation | Non-root/networkless command containers, resource limits, remote export quota of 256 MiB / 4096 entries | Eight real resource/quota checks and separate actual Compose controller-crash checks passed; historical manual-reaper probes remain separately labelled |
@@ -26,7 +67,7 @@ smoke captures passed, reporting 70,840 tokens. Historical failures remain in th
 | BAF basis and composites | 39 tasks: 24 course B1–B8, eight original variants, three B9 tasks and C1–C4 | Deterministic fixtures/replay and independent checkers implemented; generated-code tasks have 53 hidden vectors in an isolated grader |
 | Live model | HTTPS provider adapter, optional explicit proxy or SSH Unix-socket HTTP CONNECT route | Complete first pair: 114/117 after audited checker corrections, original 109/117 retained; separate C3 follow-up 3/3 ([results](live-results.md)) |
 | Performance | Mounted-filesystem and Docker lifecycle/resource scripts with raw samples and median/p95 summaries | Ten repeats per metric completed; raw samples and median/p95 in [report](cp2-report.md#measured-performance) |
-| Architecture | Nine ADRs covering harness, isolation, transport, mounting, sessions, evaluation and provider connectivity | Pair selection remains provisional pending the required comparative evidence |
+| Architecture at CP2 | Nine ADRs then covered harness, isolation, transport, mounting, sessions, evaluation and provider connectivity | Pair selection remains provisional pending the required comparative evidence |
 
 The original CP1 milestone delivered the client/server skeleton, contracts, Docker
 execution and B1–B5 replay. At that stage this environment lacked Docker access;
@@ -110,7 +151,8 @@ permission or Git semantics. Optimistic mutation checks leave a final race again
 local editors; they are not a distributed lock. Guard SIGKILL or whole-host failure
 can leave FUSE resources needing explicit cleanup, even though helper SIGKILL now
 has a separate cleanup owner. There is no automatic idle-session expiry or durable
-conversation recovery. Event reconnect never reexecutes an ambiguous operation;
+recovery of active model context/execution. SQLite stores a separate persistent
+conversation archive for viewing. Event reconnect never reexecutes an ambiguous operation;
 evicted closed sessions and restarted services lose their in-memory replay window.
 
 ## Checkpoint 3 preparation
@@ -121,8 +163,10 @@ The real local Docker check passed history persistence across controller restart
 identity isolation, Docker isolation/grading and 39/39 synthetic BAF; [evidence](evidence/cp3-preparation/README.md).
 The subsequent [Ubuntu acceptance](evidence/cp3/ubuntu/summary.json) passed all
 15 steps, including SSH/FUSE, real controller crashes and recorded smoke, on its
-129-file snapshot (291 unit tests). The final local controller preparation passed
-301 tests. These are separately versioned checks, not new live quality evidence.
+129-file snapshot (291 unit tests). The local controller preparation passed
+301 tests, the later UI/checker stage 326, and the MAIN client-fix stage 330.
+These are separately versioned checks, not new live quality evidence; the
+[current report](cp3-report.md) links each preserved validation/source scope.
 
 Frozen-manifest validation, resumable benchmark scheduling, event archives and
 basis/composite analysis are implemented. The [completion plan](cp3-plan.md),
@@ -131,11 +175,20 @@ preparations from the outstanding measured comparison. No winning pair is declar
 
 ## Checkpoint 3 work
 
-- Run the required model/harness comparison matrix and basis-property analysis.
-- Repeat [model eligibility verification](model-eligibility.md) for each additional
-  model; the first pair was verified on 2026-11-19.
-- Replace the provisional pair-selection decision with comparative evidence and
-  prepare the defense.
+Follow the [actual budget-stop status](cp3-report.md), including collector recovery and
+source boundaries. Model eligibility was rechecked on 2026-12-01; the current
+experiment intentionally uses the same permitted model for all three policies.
+Additional models are not needed to complete this declared comparison.
+
+- Await an explicit decision on continuing the incomplete experiment; keep the
+  authorized 100-million cap unchanged. Only after authorization, finish the
+  remaining never-started slots without retrying recorded failures.
+- Audit all 351 observations and apply any checker correction uniformly, preserving
+  original raw/events/manifests and a separate revision audit.
+- Publish the complete matrix and basis/composite analysis with failures, unknown
+  usage and external collector confounds explicitly retained.
+- Replace the provisional pair-selection decision with comparative evidence in an
+  ADR, then complete the [defense rehearsal](cp3-defense.md).
 
 Do not present unexecuted CI jobs, configuration tests, synthetic replay or a
 single successful pilot as evidence of full isolation or model quality.
