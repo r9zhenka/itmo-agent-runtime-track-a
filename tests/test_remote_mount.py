@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from client.remote import ssh_command
-from client.workspace_server import WorkspaceServer, parts_for
+from client.workspace_server import QuotaExceeded, WorkspaceServer, parts_for
 from runtime.common import Fault
 from runtime.mount_lease import check_lease, write_lease
 from runtime.remote_mount import MountedFolder, emit, mount_command
@@ -40,6 +40,22 @@ class WorkspaceTests(unittest.TestCase):
             return response.status, response.read()
         finally:
             conn.close()
+
+    def test_quota_scan_observes_directory_mutations_on_the_workspace_filesystem(self):
+        # /tmp may be tmpfs while actual workspaces are on Btrfs/ext4. A retained
+        # directory description must not reuse a stale enumeration after mkdir.
+        with tempfile.TemporaryDirectory(prefix="quota-scan-", dir=Path.cwd()) as tmp:
+            root = Path(tmp)
+            exporter = WorkspaceServer(root, max_bytes=10, max_entries=3)
+            try:
+                for index in range(3):
+                    (root / str(index)).mkdir()
+                    self.assertEqual(exporter.usage(), (0, index + 1))
+                (root / "extra").mkdir()
+                with self.assertRaises(QuotaExceeded):
+                    exporter.usage()
+            finally:
+                exporter.close()
 
     def test_bidirectional_files_ranges_and_directory_listing(self):
         (self.root / "local.txt").write_text("from client")

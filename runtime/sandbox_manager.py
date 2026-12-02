@@ -10,6 +10,9 @@ from .docker_engine import Docker
 from .mount_lease import check_lease, lease_name
 
 
+OOM_STATE_GRACE_S = 0.5
+
+
 class SandboxManager:
     """A session owns /work; each command receives a fresh disposable container."""
     def __init__(self, engine, local_root, host_root, image="project-a-sandbox:cp1",
@@ -263,6 +266,19 @@ class SandboxManager:
                         logs = self.engine.logs(cid)
                         check_status()
                         result.update(logs)
+                        # Docker's exit and OOM notifications are asynchronous.
+                        # A first stopped snapshot may still lack OOMKilled.
+                        # Reconcile a SIGKILL-shaped exit before deleting its
+                        # evidence; exit137 alone must never imply an OOM.
+                        oom_deadline = time.monotonic() + OOM_STATE_GRACE_S
+                        while state["ExitCode"] == 137 and not state.get("OOMKilled"):
+                            remaining = oom_deadline - time.monotonic()
+                            if remaining <= 0:
+                                break
+                            session["cancel"].wait(min(0.05, remaining))
+                            check_status()
+                            state = self.engine.inspect(cid)
+                            check_status()
                         result["exit_code"] = state["ExitCode"]
                         if state.get("OOMKilled"):
                             result["error"] = {"kind": "sandbox", "message": "Memory limit exceeded", "retryable": False}

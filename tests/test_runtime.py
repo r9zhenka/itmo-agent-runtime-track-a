@@ -43,6 +43,48 @@ class SandboxTests(unittest.TestCase):
         with self.assertRaises(Fault):
             self.execute("true")
 
+    def test_delayed_docker_oom_flag_is_reconciled_before_cleanup(self):
+        states = [{"Running": False, "ExitCode": 137, "OOMKilled": False},
+                  {"Running": False, "ExitCode": 137, "OOMKilled": True}]
+        with patch.object(self.engine, "inspect", side_effect=states) as inspect:
+            result = self.execute("true")
+        self.assertEqual(inspect.call_count, 2)
+        self.assertEqual(result["exit_code"], 137)
+        self.assertEqual(result["error"], {"kind": "sandbox", "message": "Memory limit exceeded", "retryable": False})
+        self.assertFalse(self.engine.containers)
+
+    def test_exit137_without_oom_evidence_remains_a_command_error(self):
+        state = {"Running": False, "ExitCode": 137, "OOMKilled": False}
+        with patch.object(self.engine, "inspect", return_value=state), patch(
+                "runtime.sandbox_manager.OOM_STATE_GRACE_S", 0.01):
+            result = self.execute("true")
+        self.assertEqual(result["exit_code"], 137)
+        self.assertEqual(result["error"]["kind"], "command")
+        self.assertFalse(self.engine.containers)
+
+    def test_oom_reconciliation_respects_command_deadline(self):
+        state = {"Running": False, "ExitCode": 137, "OOMKilled": False}
+        with patch.object(self.engine, "inspect", return_value=state):
+            result = self.execute("true", timeout=0.01)
+        self.assertEqual(result["error"]["kind"], "timeout")
+        self.assertFalse(self.engine.containers)
+
+    def test_cancel_during_oom_reconciliation_preserves_cancelled_result(self):
+        def state(cid):
+            self.manager.session("s")["cancel"].set()
+            return {"Running": False, "ExitCode": 137, "OOMKilled": True}
+        calls = 0
+        def inspect(cid):
+            nonlocal calls
+            calls += 1
+            if calls > 1:
+                return state(cid)
+            return {"Running": False, "ExitCode": 137, "OOMKilled": False}
+        with patch.object(self.engine, "inspect", side_effect=inspect):
+            result = self.execute("true")
+        self.assertEqual(result["error"]["kind"], "cancelled")
+        self.assertFalse(self.engine.containers)
+
     def test_timeout_cleans_up_and_next_operation_works(self):
         result = self.execute("sleep 5", timeout=0.15)
         self.assertEqual(result["error"]["kind"], "timeout")

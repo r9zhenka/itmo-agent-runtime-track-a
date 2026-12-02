@@ -132,3 +132,12 @@ historical evidence, not relabelled as a deployed independent-watchdog test. The
 replacement resource script has eight checks, with the real crash tests separate.
 Current acceptance status and artifact locations are in [the fixes report](cp2-fixes.md).
 No model-quality claim follows from any infrastructure probe.
+
+## Post-campaign CI fixes
+
+[OOM classification and quota scan fix](ci-oom-fix.md): for exit 137 without
+OOMKilled the manager reconciles Docker state for at most 0.5 seconds, bounded
+by cancellation and the operation deadline. SIGKILL alone remains a command
+error. Export quota scans open a fresh directory description for each traversal
+to observe mutations on Btrfs. Limits and the original strict OOM check are retained.
+The historical CP3 measurements did not execute these later changes.

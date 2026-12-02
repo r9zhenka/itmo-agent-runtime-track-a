@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-02T21:23:23.556486+00:00",
+  "offline_tests": 341,
+  "offline_elapsed_seconds": 66.072,
+  "real_hardening_checks": 9,
+  "real_hardening_passed": true,
+  "source_hashes": {
+    "runtime/sandbox_manager.py": "36ce951cf387a1cfadf74a1ffde68cfe8192d261cd9ff1e305b196a7c159c806",
+    "client/workspace_server.py": "83f0d81088e8ca34cc36bfb96b1f403d7e7d65bde4c4b6657a77ae9a830a0212",
+    "scripts/hardening_check.py": "205082d63cf048efd0dd833f9b437c95b12496b19576c4576682bca1f7b445e7",
+    "tests/test_runtime.py": "1a5548da6d3a018e24e86e75451df91f57e66f2812da45d397916e5f6f517604",
+    "tests/test_remote_mount.py": "b6da0a5644f3e809a3ce8b9a752254aba456cac93a7756d20d874c788f721f3a"
+  },
+  "ci_run_validating_this_patch": null,
+  "live_model_calls": 0,
+  "full_acceptance_rerun": false,
+  "full_acceptance_limitation": "Current local environment has no /dev/fuse or pinned rclone",
+  "frozen_experiment_untouched": true,
+  "live_ubuntu_untouched": true
+}

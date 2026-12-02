@@ -48,8 +48,9 @@ retained; [all 117 final-cohort sessions are closed and resources released](docs
 is confirmed separately after the campaign: only harness was recreated; source/
 images/model/limits match the frozen manifest, with zero generation requests.
 
-Latest [MAIN offline validation](docs/evidence/cp3/current-validation/authorized200-offline.json):
-**336/336 PASS in 73.695 s**. Preparation 301 and the separate Ubuntu acceptance
+Latest [MAIN offline validation](docs/evidence/cp3/ci-fix-20261202/validation.json):
+**341/341 PASS in 66.072 s**. [Post-campaign CI fixes](docs/ci-oom-fix.md) reconcile
+late Docker OOM state and refresh quota scans; real hardening checks passed 9/9. Preparation 301 and the separate Ubuntu acceptance
 **291 tests, 15/15 integration steps and cleanup PASS** retain their own source
 scopes: [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
 Synthetic39/39 and recorded9/9 validate infrastructure, not live-model quality.

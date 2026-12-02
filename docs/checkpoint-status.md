@@ -20,7 +20,10 @@ concurrency and budget confounds prevent a causal superiority claim.
   and [metrics](evidence/cp3/final-campaign/final-metrics.md) explain basis/composites,
   cost, failures and limits. Archived candidate bytes/hashes have their
   [own scope](evidence/cp3/final-campaign/candidate-artifacts.md).
-- Latest MAIN offline suite: **336/336 PASS, 73.695 s**, [report](evidence/cp3/current-validation/authorized200-offline.json).
+- Latest MAIN offline suite: **341/341 PASS, 66.072 s**, [report](evidence/cp3/ci-fix-20261202/validation.json).
+  [Post-campaign fixes](ci-oom-fix.md) add bounded OOM-state reconciliation and fresh
+  directory descriptions for quota scans; real hardening passed 9/9. New GitHub CI
+  for this patch is still pending. Historical campaign-stage 336 remains separate.
   Earlier 330 client-fix and 326 UI/checker stages remain separate evidence.
   Ubuntu acceptance is a different snapshot: **291 tests, 15/15 integration steps,
   cleanup PASS**, including Docker/SSH/FUSE, history restart, synthetic39/39 and

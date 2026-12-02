@@ -382,21 +382,28 @@ class WorkspaceServer:
             nonlocal used_bytes, used_entries
             if depth > 64:
                 raise QuotaExceeded("Workspace tree is too deep")
-            with os.scandir(fd) as entries:
-                for entry in entries:
-                    if entry.name == ".git" or entry.name.startswith(HIDDEN):
-                        continue
-                    info = entry.stat(follow_symlinks=False)
-                    used_entries += 1
-                    if stat.S_ISREG(info.st_mode):
-                        used_bytes += info.st_size
-                    self.require_quota(used_bytes, used_entries)
-                    if stat.S_ISDIR(info.st_mode):
-                        child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
-                        try:
-                            visit(child, depth + 1)
-                        finally:
-                            os.close(child)
+            # A fresh open description is required: retained directory handles
+            # can enumerate stale entries after mutations (notably on Btrfs).
+            # Opening "." stays anchored to the checked fd without following links.
+            scan_fd = os.open(".", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+            try:
+                with os.scandir(scan_fd) as entries:
+                    for entry in entries:
+                        if entry.name == ".git" or entry.name.startswith(HIDDEN):
+                            continue
+                        info = entry.stat(follow_symlinks=False)
+                        used_entries += 1
+                        if stat.S_ISREG(info.st_mode):
+                            used_bytes += info.st_size
+                        self.require_quota(used_bytes, used_entries)
+                        if stat.S_ISDIR(info.st_mode):
+                            child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=fd)
+                            try:
+                                visit(child, depth + 1)
+                            finally:
+                                os.close(child)
+            finally:
+                os.close(scan_fd)
         visit(self.fd, 0)
         return used_bytes, used_entries
 

@@ -1,0 +1,41 @@
+{
+  "passed": false,
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "kernel": "7.0.0-1018-aws",
+    "architecture": "x86_64",
+    "timestamp_utc": "2026-12-02T19:38:28.094381+00:00"
+  },
+  "model": "synthetic-replay",
+  "network": "Loopback/SSH and Docker bridges only; all images and tools must be prepared beforehand",
+  "steps": [
+    {
+      "name": "start-isolated-replay-stack",
+      "passed": true,
+      "duration_seconds": 23.076
+    },
+    {
+      "name": "offline-unit-cli-http",
+      "passed": true,
+      "duration_seconds": 63.303
+    },
+    {
+      "name": "docker-isolation",
+      "passed": true,
+      "duration_seconds": 4.097
+    },
+    {
+      "name": "isolated-code-grader",
+      "passed": true,
+      "duration_seconds": 11.279
+    },
+    {
+      "name": "adversarial-hardening",
+      "passed": false,
+      "duration_seconds": 4.065
+    }
+  ],
+  "error": "adversarial-hardening failed",
+  "cleanup_passed": true
+}

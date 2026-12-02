@@ -154,6 +154,11 @@ def main():
                         (result.get("error") or {}).get("kind") == "sandbox"
                         and (result.get("error") or {}).get("message") == "Memory limit exceeded"
                         and not containers(engine, instance), result)
+                result = execute("sigkill", "import os,signal; os.kill(os.getpid(),signal.SIGKILL)")
+                require("SIGKILL without OOM stays a command error and container removed",
+                        result["exit_code"] == 137
+                        and (result.get("error") or {}).get("kind") == "command"
+                        and not containers(engine, instance), result)
                 result = execute("pids", PIDS)
                 detail = json.loads(result["stdout"]) if result["exit_code"] == 0 else result
                 require("PID limit rejects bounded process storm", result["exit_code"] == 0
