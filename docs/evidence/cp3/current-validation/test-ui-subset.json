@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-02T00:08:45.814149+00:00",
+  "command": "make test-ui",
+  "python": "3.14.10",
+  "tests_run": 18,
+  "passed": true,
+  "subset_of_330_offline_suite": true,
+  "live_model_evaluated": false,
+  "real_remote_ssh_executed": false,
+  "native_tk_visual_smoke_executed": false,
+  "makefile_sha256": "b5081cc77aa450020ec4c18248eb4f7cedd13de474038845b62b2ee6945b5eeb",
+  "modules": [
+    "tests.test_client",
+    "tests.test_history_client",
+    "tests.test_remote_events",
+    "tests.test_desktop_presentation"
+  ]
+}
