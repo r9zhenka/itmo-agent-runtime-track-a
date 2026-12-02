@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "campaign_id": "cp3-20261201-frozen",
+  "authorized_by": "user",
+  "authorized_cap": 200000000,
+  "previous_cap": 100000000,
+  "authorization_text": "Да",
+  "authorization_context": "Ответ на вопрос об увеличении верхней границы кампании до200 млн для продолжения63 незапущенных попыток. Разрешение на push не предоставлено.",
+  "authorized_at": "2026-12-02T05:46:40.307734+00:00",
+  "source_output": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/itmo-agent-runtime-track-a/results/cp3/campaign-20261201-resumed",
+  "observed_runs_at_authorization": 288,
+  "remaining_unstarted_at_authorization": 63,
+  "conservative_charged_at_stop": 96415844,
+  "reported_tokens_all_cp3_at_stop": 4743409,
+  "no_failed_attempts_retried": true
+}

@@ -2,7 +2,7 @@
 
 ## Current checkpoint 3 implementation and evaluation
 
-The [current report](cp3-report.md) describes the budget-stopped partial comparison and the exact
+The [current report](cp3-report.md) describes the partial comparison and running authorized continuation, with the exact
 source/evidence boundaries. Implementation now includes owner-scoped SQLite
 history and its GUI/API viewer, plus three actual harness policies: `baseline`,
 `plan-execute`, `verify-final`. The experiment fixes one eligible
@@ -22,18 +22,29 @@ not a claim that three different models were evaluated.
   **plan-execute 114/117**. They are uncorrected observations pending uniform
   checker audit. Verify-final stopped at **54 observations / 42 original PASS**:
   **288/351 observed, 63 never started**. The collector exited with status 2 at its
-  automatic budget guard; it is not running. Full checkpoint-3 coverage, final
-  matrix/basis conclusions and a winning pair are not established.
+  automatic budget guard under the previous 100-million cap. Current status is
+  **running_authorized200**: continuation started **2026-12-02T05:57:43Z**,
+  unit `project-a-cp3-authorized200-20261202.service`. The 288/351 snapshot is
+  historical, not a live counter. Full coverage, final matrix/basis conclusions
+  and a winning pair are not established.
 - Known reported usage: **4402412 scored tokens**, **4743409** including prior
-  CP3 pilots/manual/aborted runs. Conservative charge is **96415844/100000000**,
-  not actual provider consumption. Remaining **3584156** is below the next
-  **4000000** reservation. The authorized cap remains 100 million; an increase
-  to 200 million is awaiting explicit approval. No new paid run is active.
-  [Budget-stop audit](evidence/cp3/collector-interruption/budget-stop-audit.json).
+  CP3 pilots/manual/aborted runs at the historical stop. Its conservative charge
+  was **96415844/100000000**, not actual provider consumption; the old headroom
+  **3584156** was below the next **4000000** reservation. The user explicitly
+  authorized **200 million** at **2026-12-02T05:46:40Z** for the 63 never-started
+  slots, preserving prior charges and failures.
+  [Authorization](evidence/cp3/budget-authorization-200m.json);
+  [historical budget-stop audit](evidence/cp3/collector-interruption/budget-stop-audit.json).
 - [Collector recovery](evidence/cp3/collector-interruption/recovery-applied.json)
   preserves the original ledger and adds three actual cancelled attempts as FAIL
   without retrying them. The derived continuation writes to
-  `results/cp3/campaign-20261201-resumed` while executing frozen source `2d13990`.
+  `results/cp3/campaign-20261201-resumed`. The new continuation writes to
+  `results/cp3/campaign-20261202-authorized200`, log `/tmp/project-a-cp3-authorized200.log`,
+  while executing unchanged frozen source `2d13990` / fingerprint `e7d5074d…`.
+  Its [versioned external adapter](evidence/cp3/authorized-continuation/prepare.json)
+  changes the authorized controller cap, not measured benchmark source; it carries
+  **96415844** prior charge and preserves all 288 previous records.
+  [Actual start](evidence/cp3/authorized-continuation/start.json).
 - The current MAIN `RemoteClient.event_batch()` checks for a dead SSH-helper
   before HTTP reads. The measured frozen CLI retains its earlier retry behavior;
   the partial matrix does not measure the corrected MAIN client.
@@ -175,14 +186,14 @@ preparations from the outstanding measured comparison. No winning pair is declar
 
 ## Checkpoint 3 work
 
-Follow the [actual budget-stop status](cp3-report.md), including collector recovery and
+Follow the [actual running-continuation status](cp3-report.md), including collector recovery and
 source boundaries. Model eligibility was rechecked on 2026-12-01; the current
 experiment intentionally uses the same permitted model for all three policies.
 Additional models are not needed to complete this declared comparison.
 
-- Await an explicit decision on continuing the incomplete experiment; keep the
-  authorized 100-million cap unchanged. Only after authorization, finish the
-  remaining never-started slots without retrying recorded failures.
+- Complete the running continuation under the explicitly authorized 200-million
+  cap, retaining all prior charges and unknown usage. Only the 63 previously
+  never-started slots are scheduled; recorded failures are not retried.
 - Audit all 351 observations and apply any checker correction uniformly, preserving
   original raw/events/manifests and a separate revision audit.
 - Publish the complete matrix and basis/composite analysis with failures, unknown

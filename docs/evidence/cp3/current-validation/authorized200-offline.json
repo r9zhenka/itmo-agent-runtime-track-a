@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-02T06:05:32.468401+00:00",
+  "command": "python3 -B -m unittest discover -s tests -v",
+  "python": "3.14.10",
+  "tests_run": 336,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 73.695,
+  "passed": true,
+  "docker_integration_executed": false,
+  "live_model_evaluated": false,
+  "source_hashes": {
+    "scripts/cp3_authorized_continuation.py": "282ef514a373aa8eae5eb3e7a2936a09296c1fe4a8c3fa8c34cd77f6e3333bcb",
+    "tests/test_cp3_authorized_continuation.py": "4a01ab1397e4f9c707877e81281afda1c5d46ee142998c5fcf09807b0e02e299",
+    "client/remote.py": "892a58beb8664aeec21ee09e412d8c0372fb3bbace45f5038f82957320919631",
+    "tests/test_remote_events.py": "2c1026fddb71617a64ab67a6ee7da745f5b7701f44df5c7a28e947c5e0833452",
+    "scripts/regrade_cp3_observations.py": "133655e23ba75db195dd38269785520b383e0ec1be4587116db985435f1ae2c7",
+    "baf/additional_checks.py": "bfb244b6506ccd8d5c522e3ecc083ef0d0106bb6d23faf09ef6bed2f42421ff1"
+  }
+}

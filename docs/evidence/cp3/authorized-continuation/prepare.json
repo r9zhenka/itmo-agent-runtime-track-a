@@ -1,0 +1,320 @@
+{
+  "phase": "prepare",
+  "applied": true,
+  "output": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/itmo-agent-runtime-track-a/results/cp3/campaign-20261202-authorized200",
+  "version": "cp3-budget-authorization-v1",
+  "campaign_id": "cp3-20261201-frozen",
+  "source_output": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/itmo-agent-runtime-track-a/results/cp3/campaign-20261201-resumed",
+  "frozen_root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990",
+  "measured_source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+  "controller_adapter_sha256": "282ef514a373aa8eae5eb3e7a2936a09296c1fe4a8c3fa8c34cd77f6e3333bcb",
+  "previous_cap": 100000000,
+  "authorized_cap": 200000000,
+  "prior_charged": 96415844,
+  "initial_charged": 255337,
+  "remaining_global_headroom": 103584156,
+  "recorded_attempts": 288,
+  "remaining_attempts": 63,
+  "remaining": {
+    "baseline": [],
+    "plan-execute": [],
+    "verify-final": [
+      {
+        "task": "B7.1",
+        "repeat": 1
+      },
+      {
+        "task": "B7.1",
+        "repeat": 2
+      },
+      {
+        "task": "B7.1",
+        "repeat": 3
+      },
+      {
+        "task": "B7.2",
+        "repeat": 1
+      },
+      {
+        "task": "B7.2",
+        "repeat": 2
+      },
+      {
+        "task": "B7.2",
+        "repeat": 3
+      },
+      {
+        "task": "B7.3",
+        "repeat": 1
+      },
+      {
+        "task": "B7.3",
+        "repeat": 2
+      },
+      {
+        "task": "B7.3",
+        "repeat": 3
+      },
+      {
+        "task": "B8.1",
+        "repeat": 1
+      },
+      {
+        "task": "B8.1",
+        "repeat": 2
+      },
+      {
+        "task": "B8.1",
+        "repeat": 3
+      },
+      {
+        "task": "B8.2",
+        "repeat": 1
+      },
+      {
+        "task": "B8.2",
+        "repeat": 2
+      },
+      {
+        "task": "B8.2",
+        "repeat": 3
+      },
+      {
+        "task": "B8.3",
+        "repeat": 1
+      },
+      {
+        "task": "B8.3",
+        "repeat": 2
+      },
+      {
+        "task": "B8.3",
+        "repeat": 3
+      },
+      {
+        "task": "B1.4",
+        "repeat": 1
+      },
+      {
+        "task": "B1.4",
+        "repeat": 2
+      },
+      {
+        "task": "B1.4",
+        "repeat": 3
+      },
+      {
+        "task": "B2.4",
+        "repeat": 1
+      },
+      {
+        "task": "B2.4",
+        "repeat": 2
+      },
+      {
+        "task": "B2.4",
+        "repeat": 3
+      },
+      {
+        "task": "B3.4",
+        "repeat": 1
+      },
+      {
+        "task": "B3.4",
+        "repeat": 2
+      },
+      {
+        "task": "B3.4",
+        "repeat": 3
+      },
+      {
+        "task": "B4.4",
+        "repeat": 1
+      },
+      {
+        "task": "B4.4",
+        "repeat": 2
+      },
+      {
+        "task": "B4.4",
+        "repeat": 3
+      },
+      {
+        "task": "B5.4",
+        "repeat": 1
+      },
+      {
+        "task": "B5.4",
+        "repeat": 2
+      },
+      {
+        "task": "B5.4",
+        "repeat": 3
+      },
+      {
+        "task": "B6.4",
+        "repeat": 1
+      },
+      {
+        "task": "B6.4",
+        "repeat": 2
+      },
+      {
+        "task": "B6.4",
+        "repeat": 3
+      },
+      {
+        "task": "B7.4",
+        "repeat": 1
+      },
+      {
+        "task": "B7.4",
+        "repeat": 2
+      },
+      {
+        "task": "B7.4",
+        "repeat": 3
+      },
+      {
+        "task": "B8.4",
+        "repeat": 1
+      },
+      {
+        "task": "B8.4",
+        "repeat": 2
+      },
+      {
+        "task": "B8.4",
+        "repeat": 3
+      },
+      {
+        "task": "B9.1",
+        "repeat": 1
+      },
+      {
+        "task": "B9.1",
+        "repeat": 2
+      },
+      {
+        "task": "B9.1",
+        "repeat": 3
+      },
+      {
+        "task": "B9.2",
+        "repeat": 1
+      },
+      {
+        "task": "B9.2",
+        "repeat": 2
+      },
+      {
+        "task": "B9.2",
+        "repeat": 3
+      },
+      {
+        "task": "B9.3",
+        "repeat": 1
+      },
+      {
+        "task": "B9.3",
+        "repeat": 2
+      },
+      {
+        "task": "B9.3",
+        "repeat": 3
+      },
+      {
+        "task": "C1",
+        "repeat": 1
+      },
+      {
+        "task": "C1",
+        "repeat": 2
+      },
+      {
+        "task": "C1",
+        "repeat": 3
+      },
+      {
+        "task": "C2",
+        "repeat": 1
+      },
+      {
+        "task": "C2",
+        "repeat": 2
+      },
+      {
+        "task": "C2",
+        "repeat": 3
+      },
+      {
+        "task": "C3",
+        "repeat": 1
+      },
+      {
+        "task": "C3",
+        "repeat": 2
+      },
+      {
+        "task": "C3",
+        "repeat": 3
+      },
+      {
+        "task": "C4",
+        "repeat": 1
+      },
+      {
+        "task": "C4",
+        "repeat": 2
+      },
+      {
+        "task": "C4",
+        "repeat": 3
+      }
+    ]
+  },
+  "preserved_prefixes": {
+    "baseline.jsonl": {
+      "bytes": 190781,
+      "sha256": "3587c3d8b541414e3c026bb533d52e6a22324ae37b3474486a010a36c8988cb3"
+    },
+    "baseline.events.jsonl": {
+      "bytes": 1686360,
+      "sha256": "e65f1b3b0cd44cb3e1bff5d0690cd3f249a34d8a1fe845e6b3c199b9380d0ed5"
+    },
+    "plan-execute.jsonl": {
+      "bytes": 194259,
+      "sha256": "95f9e8340ff2b96d0fc258f7225fcb2738eb6a63bca96492d97ce4d95f796ab3"
+    },
+    "plan-execute.events.jsonl": {
+      "bytes": 1825141,
+      "sha256": "cd7b7022feca85281f6e1753ce6db056dafd3c39f806333e7868940c15583557"
+    },
+    "verify-final.jsonl": {
+      "bytes": 94420,
+      "sha256": "f40c33a0cb4c124744dc86b19e44b87f719ba90a664eb21291d8d9385cad2db7"
+    },
+    "verify-final.events.jsonl": {
+      "bytes": 1099374,
+      "sha256": "21d86716db480dcad28620425ee9e6f1f7d56c9628beca92534e5ec7013d9095"
+    }
+  },
+  "authorization": {
+    "schema_version": 1,
+    "campaign_id": "cp3-20261201-frozen",
+    "authorized_by": "user",
+    "authorized_cap": 200000000,
+    "previous_cap": 100000000,
+    "authorization_text": "Да",
+    "authorization_context": "Ответ на вопрос об увеличении верхней границы кампании до200 млн для продолжения63 незапущенных попыток. Разрешение на push не предоставлено.",
+    "authorized_at": "2026-12-02T05:46:40.307734+00:00",
+    "source_output": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/itmo-agent-runtime-track-a/results/cp3/campaign-20261201-resumed",
+    "observed_runs_at_authorization": 288,
+    "remaining_unstarted_at_authorization": 63,
+    "conservative_charged_at_stop": 96415844,
+    "reported_tokens_all_cp3_at_stop": 4743409,
+    "no_failed_attempts_retried": true
+  },
+  "measured_code_changes": false,
+  "rerun_completed_attempts": false
+}

@@ -158,7 +158,28 @@ def compare_matrix(audit, matrix):
     return differences
 
 
-def audit(campaign, inputs=None):
+def authorized_limit(path, campaign_id):
+    """Independent authorization validation; historical default remains100M."""
+    if path is None:
+        return 100_000_000, None
+    source = Path(path)
+    raw = source.read_bytes()
+    value = decode(raw)
+    if (value.get("schema_version") != 1 or value.get("authorized_by") != "user"
+            or value.get("campaign_id") != campaign_id or value.get("previous_cap") != 100_000_000
+            or type(value.get("authorized_cap")) is not int or value["authorized_cap"] != 200_000_000
+            or not isinstance(value.get("authorization_text"), str) or not value["authorization_text"].strip()
+            or not isinstance(value.get("authorization_context"), str) or not value["authorization_context"].strip()):
+        raise ValueError("Explicit matching user authorization is required to audit a200M cap")
+    stamp = datetime.datetime.fromisoformat(value["authorized_at"].replace("Z", "+00:00"))
+    if stamp.tzinfo is None:
+        raise ValueError("Authorization timestamp needs its timezone")
+    return value["authorized_cap"], {"version": "independent-budget-authorization-v1",
+                                    "path": str(source), "sha256": hashlib.sha256(raw).hexdigest(),
+                                    "record": value}
+
+
+def audit(campaign, inputs=None, authorization=None):
     campaign = Path(campaign)
     manifests = {policy: decode((campaign / "manifests" / (policy + ".json")).read_text()) for policy in POLICIES}
     for manifest in manifests.values():
@@ -202,6 +223,7 @@ def audit(campaign, inputs=None):
         result["failed_attempts"] = [{key: row.get(key) for key in ("task", "repeat", "error_kind", "reason", "tokens", "usage_partial", "trace_id")} for row in rows if not row["pass"]]
         pairs[label] = result
     budget = decode((campaign / "budget.json").read_text())
+    cap, authority = authorized_limit(authorization, next(iter(manifests.values()))["campaign_id"])
     ledger = []
     # Always use ORIGINAL campaign raw for budget; regrading cannot undo usage.
     for path in [campaign / (policy + ".jsonl") for policy in POLICIES] + sorted((campaign / "pilot").glob("*.jsonl")):
@@ -225,11 +247,11 @@ def audit(campaign, inputs=None):
                        "scope": "Snapshot of newline-terminated input records; partial campaign remains partial"},
             "complete": all(pair["complete"] for pair in pairs.values()), "observed_runs": len(combined),
             "pairs": pairs, "input_snapshots": snapshots,
-            "budget": {"authorized_limit": 100_000_000, "configured_limit": budget["token_budget"],
+            "budget": {"authorized_limit": cap, "authorization": authority, "configured_limit": budget["token_budget"],
                        "initial_charged": budget["initial_charged"], "ledger": ledger,
                        "conservative_charged": conservative_charge,
                        "remaining_conservative_headroom": budget["token_budget"] - conservative_charge,
-                       "within_configured_and_authorized_limit": conservative_charge <= budget["token_budget"] <= 100_000_000,
+                       "within_configured_and_authorized_limit": conservative_charge <= budget["token_budget"] <= cap,
                        "note": "Unknown usage prevents an exact bill. Charges shown are conservative scheduling reservations, not actual provider tokens."}}
 
 
@@ -239,8 +261,9 @@ def main():
     parser.add_argument("--input", nargs="+", help="Optional corrected JSONL; budget still uses original raw")
     parser.add_argument("--matrix", help="Optional production matrix JSON to compare independently")
     parser.add_argument("--output", required=True)
+    parser.add_argument("--authorization", help="Explicit user authorization JSON for a new total cap; default100M unchanged")
     args = parser.parse_args()
-    report = audit(args.campaign, args.input)
+    report = audit(args.campaign, args.input, args.authorization)
     if args.matrix:
         report["matrix_comparison"] = {"path": args.matrix, "differences": compare_matrix(report, decode(Path(args.matrix).read_text()))}
     target = Path(args.output)

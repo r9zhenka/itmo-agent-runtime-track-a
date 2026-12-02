@@ -27,29 +27,40 @@ unit-тесты; runtime и три policy не менялись. Итогова�
 
 ## Сравнительный эксперимент
 
-**Статус: budget-stopped / awaiting decision, не running.** Контроллер завершился
-с exit 2 по guard. Наблюдались **288/351** попыток: baseline 117 (105 исходных PASS),
-plan-execute 117 (114 PASS), verify-final 54 (42 PASS/12 FAIL). В третьей серии
-осталось **63 never-started** слота; три её FAIL вызваны внешним collector interruption.
-Полного ЧП3, финального победителя и score revision пока нет: все девять B5.4
-не собраны. Не начатые попытки не объявляются ни PASS, ни FAIL.
+**Текущий статус: running_authorized200.** Пользователь явно разрешил cap
+**200 млн** `2026-12-02T05:46:40Z`: [авторизация](budget-authorization-200m.json).
+Продолжение запущено `2026-12-02T05:57:43Z`, unit
+`project-a-cp3-authorized200-20261202.service`: [start proof](authorized-continuation/start.json).
+Output — MAIN `results/cp3/campaign-20261202-authorized200`, лог
+`/tmp/project-a-cp3-authorized200.log`. Запланированы только 63 ранее never-started
+слота; исходные FAIL не повторяются. [Подготовка](authorized-continuation/prepare.json)
+фиксирует сохранение 288 прежних записей/sidecars и перенос charge 96 415 844.
+Внешний версионированный adapter применяет новый cap, не меняя frozen source.
+
+**Исторический snapshot стопа при cap 100 млн:** exit 2 по guard, **288/351** попыток:
+baseline 117 (105 исходных PASS), plan-execute 117 (114 PASS), verify-final 54
+(42 PASS/12 FAIL). Тогда оставались 63 never-started слота; три verify FAIL вызваны
+внешним collector interruption. Полного ЧП3, финального победителя и score revision
+пока нет; итоговая коррекция ждёт завершения 351 и равномерного аудита всех девяти B5.4.
+Не начатые на этом snapshot попытки не объявляются ни PASS, ни FAIL.
 
 [Budget-stop audit](collector-interruption/budget-stop-audit.json) фиксирует
 консервативный charge **96415844/100000000**, remaining headroom **3584156** меньше
 следующего резерва **4000000**. Известный reported usage — **4402412 scored tokens**,
 **4743409** с ранее учтёнными CP3 pilots/manual/aborted runs. Charge не является
-фактическим расходом провайдера. Увеличение cap до 200 млн не одобрено: сохраняем
-100 млн и не запускаем новые платные попытки до отдельного решения.
+фактическим расходом провайдера. Эти числа относятся к историческому стопу,
+а не к живому счётчику нового продолжения. Авторизация 200 млн не обнуляет
+накопленную charge и unknown-usage резервы; исторические аудиты не переписываются.
 
 Live-пилоты хранятся отдельно и не являются scored попытками.
-[Архив кампании](campaign/README.md) содержит все 288 результатов и sidecars,
+[Исторический архив стопа](campaign/README.md) содержит все 288 результатов и sidecars,
 manifests и [частичную матрицу](campaign/matrix.partial.md)
 ([JSON](campaign/matrix.partial.json)). Статус — partial,
 `cp3_coverage_complete=false`; [независимая проверка](campaign/independent-audit-partial.json)
 не нашла расхождений. [Общий поднабор из 54 попыток](campaign/partial-stop-review.md)
 разбирается отдельно от несовпадающего состава полных и частичной серий.
 
-### Collector SIGTERM: восстановление и текущий output
+### Collector SIGTERM: восстановление и первое продолжение
 
 Измеряемый source по-прежнему frozen commit `2d13990`, fingerprint
 `e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1`.
@@ -78,6 +89,8 @@ manifests и [частичную матрицу](campaign/matrix.partial.md)
 На этой исторической границе сохранённые попытки не повторялись; затем продолжение
 дошло до описанной выше бюджетной остановки. Три collector failures остаются end-to-end
 FAIL и отдельным внешним confound; они не доказывают неспособность модели.
+Новый разрешённый unit продолжает только отсутствующие слоты в отдельном
+`campaign-20261202-authorized200`; прежние каталоги остаются историей.
 Это промежуточный статус, без нового победителя, итогового score или regrade.
 
 ## Проверка текущего рабочего дерева
@@ -89,13 +102,21 @@ UI/checker-stage: к предыдущим 301 добавлены шесть те
 [Source scope этого этапа](current-validation/source-scope.json) не заменяется
 последующей проверкой. Исходный checker действующей frozen-кампании не изменён.
 
-Последний MAIN-этап:
+Предыдущий MAIN client-fix этап:
 [current-validation/client-fix-validation.json](current-validation/client-fix-validation.json),
 **330/330 offline PASS**, без пропусков, `2026-12-01T23:28:16Z`. Добавлены четыре
 регрессии `tests/test_remote_events.py` для исправления `client/remote.py`.
 [Scope девяти файлов](current-validation/client-fix-source-scope.json) фиксирует
 точные SHA256 этой проверки. Это offline evidence, без нового live experiment
 или Docker integration; исторические 291 Ubuntu и 301 Fedora остаются отдельно.
+
+**Последняя MAIN offline-проверка:**
+[current-validation/authorized200-offline.json](current-validation/authorized200-offline.json),
+**336/336 PASS**, failures/errors/skips 0, **73.695 s**, `2026-12-02T06:05:32Z`.
+Добавлены шесть тестов внешнего authorized-continuation adapter; точные source
+hashes сохранены в отчёте. Это standard-library suite без Docker integration
+и live-model evaluation. Она не заменяет прежние 326/330 этапы и не меняет
+исторические 301 Fedora /291 Ubuntu: measured frozen runtime/policies прежние.
 
 MAIN `RemoteClient.event_batch()` вызывает `ensure_connected()` перед HTTP:
 подтверждённо завершившийся или отсутствующий SSH-helper приводит к non-retryable
@@ -117,9 +138,9 @@ transport error, а живой helper сохраняет SSE retry/cursor. Ус�
 проверки всех девяти B5.4 только после полного сбора 351 наблюдения, без
 повторных генераций и без изменения исходных raw/events/manifests.
 
-## Рабочее состояние VM после остановки
+## Историческое состояние VM перед разрешённым продолжением
 
-Все 54 сессии verify-final закрыты, активных командных контейнеров и mount helpers
+После стопа cap 100 млн все 54 тогдашние сессии verify-final были закрыты, активных командных контейнеров и mount helpers
 не осталось: [проверка ресурсов](collector-interruption/budget-stop-resources.json).
 [Исходный baseline восстановлен](collector-interruption/baseline-restore.json)
 как рабочий default, без объявления победителя.

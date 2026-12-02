@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-02T05:58:45.619779+00:00",
+  "scope": "MAIN-only authorization/copy/import guard; no SSH/Docker/model calls by these tests",
+  "invocation": "python3 -B stdin unittest.defaultTestLoader.loadTestsFromName(tests.test_cp3_authorized_continuation)",
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": true,
+  "duration_seconds": 0.09231,
+  "controller_version": "cp3-budget-authorization-v1",
+  "controller_adapter_sha256": "282ef514a373aa8eae5eb3e7a2936a09296c1fe4a8c3fa8c34cd77f6e3333bcb",
+  "matches_active_continuation_proof": true,
+  "authorized_cap": 200000000,
+  "carried_conservative_charge": 96415844,
+  "frozen_measured_source_fingerprint": "e7d5074d63e1afe68e8607b8dff8d7dec7233639522756c202ed5fd11f7e51f1",
+  "measured_code_changes": false,
+  "generation_requests": 0,
+  "transcript": "test_continuation_may_append_but_cannot_rewrite_recorded_prefix (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_continuation_may_append_but_cannot_rewrite_recorded_prefix) ... ok\ntest_explicit_200m_user_approval_is_required (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_explicit_200m_user_approval_is_required) ... ok\ntest_import_guard_refuses_cached_main_package (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_import_guard_refuses_cached_main_package) ... ok\ntest_prepare_keeps_old_prefix_and_reservations_without_double_initial_charge (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_prepare_keeps_old_prefix_and_reservations_without_double_initial_charge) ... ok\ntest_prepare_never_overwrites_original_or_an_existing_output (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_prepare_never_overwrites_original_or_an_existing_output) ... ok\ntest_wrong_new_cap_or_initial_charge_is_not_a_continuation (tests.test_cp3_authorized_continuation.AuthorizedContinuationTests.test_wrong_new_cap_or_initial_charge_is_not_a_continuation) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.022s\n\nOK\n"
+}

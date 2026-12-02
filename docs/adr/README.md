@@ -11,9 +11,8 @@
 | [0007](0007-network.md) | Accepted; CP2 extension | Networkless sandbox, separate mount and provider transports |
 | [0008](0008-evaluation.md) | Provisional | Synthetic replay for CI; quality selection pending |
 | [0009](0009-provider-transport.md) | Accepted for CP2 | Optional provider HTTP CONNECT through an SSH Unix socket |
-
 | [0010](0010-conversation-history.md) | Accepted | Owner-scoped SQLite conversation archive; no command replay |
-
 | [0011](0011-harness-comparison.md) | Accepted experiment design | Three actual control policies on one eligible model; winner pending |
+| [0012](0012-final-harness-selection.md) | Awaiting final351 | Draft comparison criteria and limitations; no selected pair |
 
 Keep superseded decisions in the repository and link their replacement.

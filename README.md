@@ -25,24 +25,34 @@ The [current checkpoint-3 report](docs/cp3-report.md) tracks the actual comparis
 one eligible `deepseek-ai/DeepSeek-V4.1-Flash-1017` model with three implemented
 harness policies (`baseline`, `plan-execute`, `verify-final`). Two original ledgers
 are complete: **baseline 105/117** and **plan-execute 114/117**. These are uncorrected
-scores pending the uniform observation-checker audit. **The collector is now
-budget-stopped**, not running: verify-final has 54 observations (42 original PASS),
-for **288/351 total**; 63 slots were never started. No paid run is scheduled while
-awaiting a decision, and the full checkpoint-3 comparison is not complete.
+scores pending the uniform observation-checker audit. At the historical 100-million
+budget stop, verify-final had 54 observations (42 original PASS), for **288/351 total**;
+63 slots were never started. **Current status: running_authorized200**. The user
+approved a **200-million** cap at **2026-12-02T05:46:40Z**; continuation started
+at **05:57:43Z** as `project-a-cp3-authorized200-20261202.service`. Only the 63
+previously never-started slots are scheduled, with no recorded FAIL retried.
+The 288/351 figures above describe the preserved stop snapshot; the comparison
+remains incomplete until all 351 attempts and the uniform audit are confirmed.
 
 Known reported usage is **4,402,412 scored tokens**, or **4,743,409** including
 prior CP3 pilots/manual and aborted runs. The guard accounts for **96,415,844**
 conservative tokens, including unknown-usage reservations; this is not actual
 provider consumption. Its **3,584,156** remaining headroom is below the next
-4-million reservation. The authorized cap remains **100 million**: a proposed
-increase to 200 million has not been approved. See the
-[budget-stop audit](docs/evidence/cp3/collector-interruption/budget-stop-audit.json)
+4-million reservation under the previous **100-million** cap. These usage figures
+are the preserved stop snapshot. The current **200-million** authorization keeps
+all existing charges and unknown-usage reservations; it does not reset accounting.
+See the [explicit authorization](docs/evidence/cp3/budget-authorization-200m.json),
+[historical budget-stop audit](docs/evidence/cp3/collector-interruption/budget-stop-audit.json)
 and [partial campaign archive](docs/evidence/cp3/campaign/README.md).
 
 [Collector interruption and recovery](docs/evidence/cp3/collector-interruption/recovery-applied.json)
 preserve the original frozen results and record three already-started cancelled
 attempts as FAIL without retries. Continuation uses the same frozen source and
-writes a derived ledger to `results/cp3/campaign-20261201-resumed`. The
+first wrote a derived ledger to `results/cp3/campaign-20261201-resumed`. Current
+output is `results/cp3/campaign-20261202-authorized200`, log
+`/tmp/project-a-cp3-authorized200.log`. The [versioned external budget adapter](docs/evidence/cp3/authorized-continuation/prepare.json)
+keeps the measured frozen source unchanged and carries **96,415,844** prior charge;
+see [actual start](docs/evidence/cp3/authorized-continuation/start.json). The
 [completion plan](docs/cp3-plan.md) also tracks matrix/basis analysis and defense.
 Historical checkpoint-2 measurements below describe their original revisions,
 before conversation storage. Offline analytics do not establish live quality.
