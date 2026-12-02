@@ -36,6 +36,12 @@ def copy_source(source, target):
         shutil.copy2(source / name, target / name)
 
 
+    example = source / "docs/examples/multiuser-broker.json"
+    if example.is_file():
+        destination = target / "docs/examples"
+        destination.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(example, destination / example.name)
+
     # Fixed, public benchmark evidence only; never copy arbitrary docs or .env.
     evidence = source / "docs/evidence/cp2-fixes"
     for name in ("provider-record-smoke.jsonl", "provider-record-events.json"):
@@ -48,9 +54,9 @@ def copy_source(source, target):
 def replay_environment(root, port, project):
     env = dict(os.environ)
     for key in list(env):
-        if key.startswith(("LLM_", "COMPOSE_")) or key == "PYTHONPATH":
+        if key.startswith(("LLM_", "COMPOSE_", "TENANT_")) or key == "PYTHONPATH":
             env.pop(key)
-    env.update(HARNESS_POLICY="baseline", LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
+    env.update(MULTIUSER_MODE="0", HARNESS_POLICY="baseline", LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
                LLM_EXTRA_JSON="{}", LLM_HTTP_PROXY="", LLM_PROXY_SOCKET="",
                ALLOW_LOCAL_RW="1", GATEWAY_PORT=str(port), GATEWAY_BIND="127.0.0.1",
                WORKSPACE_ROOT=str(root / "workspaces"), INSTANCE_ID=project,

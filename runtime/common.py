@@ -6,6 +6,7 @@ import socket
 import threading
 import urllib.error
 import urllib.request
+from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
@@ -128,13 +129,52 @@ class Server(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
+    def __init__(self, server_address, handler, bind_and_activate=True, *, max_connections=64):
+        if type(max_connections) is not int or not 1 <= max_connections <= 64:
+            raise ValueError("HTTP connection capacity must be between 1 and 64")
+        self._connection_slots = threading.BoundedSemaphore(max_connections)
+        super().__init__(server_address, handler, bind_and_activate)
 
-def make_server(app, token, host="0.0.0.0", port=8000):
+    def process_request(self, request, client_address):
+        if not self._connection_slots.acquire(blocking=False):
+            raw = json.dumps(Fault("busy", "HTTP connection capacity reached", 503, True).as_dict()).encode()
+            response = (b"HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n"
+                        b"Content-Type: application/json\r\nContent-Length: " + str(len(raw)).encode()
+                        + b"\r\n\r\n" + raw)
+            try:
+                request.settimeout(0.2)
+                request.sendall(response)
+            except OSError:
+                pass
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self._connection_slots.release()
+            self.shutdown_request(request)
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._connection_slots.release()
+
+
+def make_server(app, token, host="0.0.0.0", port=8000, *, max_connections=64):
     identities = token if isinstance(token, dict) else {"default": token}
     if (not identities or any(not isinstance(name, str) or not name or
             not isinstance(secret, str) or not secret for name, secret in identities.items())
             or len(set(identities.values())) != len(identities)):
         raise ValueError("Authentication requires distinct nonempty tokens and identity names")
+
+    acquire_request = getattr(app, "acquire_request", None)
+    release_request = getattr(app, "release_request", None)
+    if ((acquire_request is None) != (release_request is None)
+            or acquire_request is not None and (not callable(acquire_request) or not callable(release_request))):
+        raise ValueError("HTTP request admission requires paired acquire/release methods")
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -164,6 +204,24 @@ def make_server(app, token, host="0.0.0.0", port=8000):
                 raise Fault("auth", "Invalid bearer token", 401)
             return principal
 
+        @contextmanager
+        def admitted_request(self, principal):
+            if acquire_request is None:
+                yield
+                return
+            acquire_request(principal)
+            try:
+                yield
+            finally:
+                release_request(principal)
+
+        def send_fault(self, fault):
+            self.close_connection = True
+            try:
+                self.send_json(fault.as_dict(), fault.status)
+            except (BrokenPipeError, ConnectionResetError, socket.timeout):
+                pass
+
         def do_GET(self):
             try:
                 path = urlsplit(self.path)
@@ -171,64 +229,64 @@ def make_server(app, token, host="0.0.0.0", port=8000):
                     self.send_json(app.health())
                     return
                 principal = self.authenticate()
-                if path.path != "/v0/events" or not hasattr(app, "events"):
-                    raise Fault("validation", "Unknown endpoint", 404)
-                query = parse_qs(path.query)
-                sid = query.get("session_id", [""])[0]
-                try:
-                    after = int(query.get("after", ["0"])[0])
-                    if after < 0:
-                        raise ValueError()
-                except ValueError:
-                    raise Fault("validation", "Invalid event cursor") from None
-                # A finite SSE response; reconnect with the last event ID.
-                events = (app.events_authenticated(sid, after, principal)
-                          if hasattr(app, "events_authenticated") else app.events(sid, after))
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.send_header("Cache-Control", "no-cache")
-                self.send_header("Connection", "close")
-                self.end_headers()
-                self.close_connection = True
-                for event in events:
-                    self.wfile.write((f"id: {event['seq']}\nevent: {event['type']}\n"
-                                      f"data: {json.dumps(event)}\n\n").encode())
-                    self.wfile.flush()
-                self.wfile.write(b": reconnect\n\n")
+                with self.admitted_request(principal):
+                    if path.path != "/v0/events" or not hasattr(app, "events"):
+                        raise Fault("validation", "Unknown endpoint", 404)
+                    query = parse_qs(path.query)
+                    sid = query.get("session_id", [""])[0]
+                    try:
+                        after = int(query.get("after", ["0"])[0])
+                        if after < 0:
+                            raise ValueError()
+                    except ValueError:
+                        raise Fault("validation", "Invalid event cursor") from None
+                    # A finite SSE response; reconnect with the last event ID.
+                    events = (app.events_authenticated(sid, after, principal)
+                              if hasattr(app, "events_authenticated") else app.events(sid, after))
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Cache-Control", "no-cache")
+                    self.send_header("Connection", "close")
+                    self.end_headers()
+                    self.close_connection = True
+                    for event in events:
+                        self.wfile.write((f"id: {event['seq']}\nevent: {event['type']}\n"
+                                          f"data: {json.dumps(event)}\n\n").encode())
+                        self.wfile.flush()
+                    self.wfile.write(b": reconnect\n\n")
             except Fault as exc:
-                self.send_json(exc.as_dict(), exc.status)
+                self.send_fault(exc)
             except (BrokenPipeError, ConnectionResetError, socket.timeout):
-                pass
+                self.close_connection = True
 
         def do_POST(self):
             try:
                 principal = self.authenticate()
-                if self.path != "/v0":
-                    raise Fault("validation", "Unknown endpoint", 404)
-                try:
-                    size = int(self.headers.get("Content-Length", "0"))
-                except ValueError:
-                    raise Fault("validation", "Invalid Content-Length") from None
-                if not 0 < size <= MAX_BODY:
-                    raise Fault("validation", "Invalid request size", 413)
-                try:
-                    body = json.loads(self.rfile.read(size))
-                except (ValueError, UnicodeDecodeError):
-                    raise Fault("validation", "Invalid JSON") from None
-                if not isinstance(body, dict) or type(body.get("v")) is not int or body["v"] != 0:
-                    raise Fault("validation", "Expected protocol v=0")
-                self.send_json(app.dispatch_authenticated(body, principal)
-                               if hasattr(app, "dispatch_authenticated") else app.dispatch(body))
+                with self.admitted_request(principal):
+                    if self.path != "/v0":
+                        raise Fault("validation", "Unknown endpoint", 404)
+                    try:
+                        size = int(self.headers.get("Content-Length", "0"))
+                    except ValueError:
+                        raise Fault("validation", "Invalid Content-Length") from None
+                    if not 0 < size <= MAX_BODY:
+                        raise Fault("validation", "Invalid request size", 413)
+                    try:
+                        body = json.loads(self.rfile.read(size))
+                    except (ValueError, UnicodeDecodeError):
+                        raise Fault("validation", "Invalid JSON") from None
+                    if not isinstance(body, dict) or type(body.get("v")) is not int or body["v"] != 0:
+                        raise Fault("validation", "Expected protocol v=0")
+                    self.send_json(app.dispatch_authenticated(body, principal)
+                                   if hasattr(app, "dispatch_authenticated") else app.dispatch(body))
             except Fault as exc:
-                self.close_connection = True
-                self.send_json(exc.as_dict(), exc.status)
+                self.send_fault(exc)
             except (BrokenPipeError, ConnectionResetError, socket.timeout):
-                pass
-            except Exception:
                 self.close_connection = True
-                self.send_json(Fault("sandbox", "Internal service error", 500).as_dict(), 500)
+            except Exception:
+                self.send_fault(Fault("sandbox", "Internal service error", 500))
 
-    return Server((host, port), Handler)
+    return Server((host, port), Handler, max_connections=max_connections)
 
 
 def serve(app, token):

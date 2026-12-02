@@ -32,6 +32,9 @@ SANDBOX = {
         "timeout_s": {"type": "number", "minimum": 0.1, "maximum": 120}}),
     **{op: message(op, {"session_id": ID}) for op in ("collect", "cancel", "release")},
 }
+# Tenant identity is assigned by the gateway/harness, never by a public client.
+SANDBOX["provision"]["properties"]["owner"] = string(128)
+
 SANDBOX["start"] = message("start", {key: value for key, value in SANDBOX["exec"]["properties"].items()
                                       if key not in ("v", "op")})
 SANDBOX["events"] = message("events", {"session_id": ID, "after": {"type": "integer", "minimum": 0}})

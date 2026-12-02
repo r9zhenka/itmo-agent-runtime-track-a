@@ -8,6 +8,7 @@ import os
 import select
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import threading
@@ -70,10 +71,21 @@ def probe(url, token):
 
 
 class MountedFolder:
-    def __init__(self, root, mode, url, token, uid, gid):
+    def __init__(self, root, mode, url, token, uid, gid, *, broker_managed=False,
+                 workspace=None, heartbeat=None):
         self.root, self.mode = Path(root).resolve(strict=True), mode
         self.url, self.token, self.uid, self.gid = url, token, uid, gid
-        self.workspace = PREFIX + uuid.uuid4().hex
+        self.broker_managed, self.heartbeat = broker_managed, heartbeat
+        if broker_managed:
+            from .mount_lease import lease_name
+            if (not isinstance(workspace, str) or lease_name(workspace) != workspace
+                    or not workspace.startswith(PREFIX)):
+                raise ValueError("Broker requires an opaque remote workspace")
+            self.workspace = workspace
+        else:
+            if workspace is not None or heartbeat is not None:
+                raise ValueError("Explicit workspace and heartbeat require broker mode")
+            self.workspace = PREFIX + uuid.uuid4().hex
         self.path = self.root / self.workspace
         self.process = None
         self.created = False
@@ -82,11 +94,19 @@ class MountedFolder:
     def start(self):
         check_dependencies()
         probe(self.url, self.token)
-        self.path.mkdir(mode=0o700)
+        if self.broker_managed:
+            info = self.path.lstat()
+            if (not stat.S_ISDIR(info.st_mode) or info.st_uid != self.uid
+                    or info.st_gid != self.gid or info.st_mode & 0o077):
+                raise RuntimeError("Broker mountpoint ownership or mode is invalid")
+        else:
+            self.path.mkdir(mode=0o700)
         self.created = True
         # Keep a descriptor of the underlying directory, not the FUSE root.
         self.underlying_fd = os.open(self.path, os.O_RDONLY | os.O_DIRECTORY)
-        env = {k: v for k, v in os.environ.items() if not k.startswith("RCLONE_")}
+        env = ({"PATH": "/opt/project-a/bin:/usr/bin:/bin", "HOME": "/nonexistent", "LANG": "C.UTF-8"}
+               if self.broker_managed else
+               {k: v for k, v in os.environ.items() if not k.startswith("RCLONE_")})
         env.update(RCLONE_WEBDAV_URL=self.url, RCLONE_WEBDAV_VENDOR="other",
                    RCLONE_WEBDAV_BEARER_TOKEN=self.token)
         self.process = subprocess.Popen(mount_command(self.path, self.mode, self.uid, self.gid),
@@ -108,10 +128,14 @@ class MountedFolder:
         if self.process.poll() is not None or not os.path.ismount(self.path):
             raise RuntimeError("Remote filesystem mount stopped")
         probe(self.url, self.token)
-        write_lease(self.root, self.workspace, self.mode, time.time() + TTL)
+        if self.broker_managed:
+            if self.heartbeat is not None:
+                self.heartbeat()
+        else:
+            write_lease(self.root, self.workspace, self.mode, time.time() + TTL)
 
     def revoke(self):
-        if self.created:
+        if self.created and not self.broker_managed:
             write_lease(self.root, self.workspace, self.mode, 0)
 
     def close(self):
@@ -149,8 +173,9 @@ class MountedFolder:
             raise failure
         if os.path.ismount(self.path):
             raise RuntimeError("Mount is still attached")
-        self.path.rmdir()  # Never recursively delete a mounted user's folder.
-        (self.root / CONTROL / (self.workspace + ".json")).unlink(missing_ok=True)
+        if not self.broker_managed:
+            self.path.rmdir()  # Never recursively delete a mounted user's folder.
+            (self.root / CONTROL / (self.workspace + ".json")).unlink(missing_ok=True)
         self.created = False
 
 

@@ -14,5 +14,6 @@
 | [0010](0010-conversation-history.md) | Accepted | Owner-scoped SQLite conversation archive; no command replay |
 | [0011](0011-harness-comparison.md) | Accepted design; completed 351/351 | Three actual policies on one eligible model |
 | [0012](0012-final-harness-selection.md) | Accepted selection | Plan-execute + exact DeepSeek ID; complete comparison and explicit confounds |
+| [0013](0013-multiuser-isolation.md) | Accepted design; host acceptance pending sudo | Strict owner/UID/broker/resource profile on one trusted host |
 
 Keep superseded decisions in the repository and link their replacement.

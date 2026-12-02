@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .common import Fault, Remote, serve
 from .history import HistoryStore
+from .tenant_limits import TenantLimits, multiuser_enabled
 from .harness_policy import RunPolicy, validate_policy
 from .contracts import HARNESS, TOOLS, tool_definitions, validate, validate_request
 
@@ -19,7 +20,11 @@ Finish with a short account of the work performed. Never invent a tool result.""
 
 
 class Harness:
-    def __init__(self, sandbox, model, traces, max_steps=16, run_timeout=180, session_limit=128, retained_sessions=128, history=None, policy="baseline"):
+    def __init__(self, sandbox, model, traces, max_steps=16, run_timeout=180, session_limit=128, retained_sessions=128, history=None, policy="baseline", multiuser_mode=False, tenant_limits=None):
+        if type(multiuser_mode) is not bool or (multiuser_mode and tenant_limits is None):
+            raise ValueError("Strict multiuser harness requires an explicit tenant quota ledger")
+        self.multiuser_mode = multiuser_mode
+        self.tenant_limits = tenant_limits if multiuser_mode else None
         self.policy = validate_policy(policy)
         self.sandbox, self.model = sandbox, model
         self.history = history or HistoryStore()
@@ -71,13 +76,23 @@ class Harness:
             if sum(not state["closed"] for state in self.sessions.values()) >= self.session_limit:
                 raise Fault("busy", "Active session capacity reached; release a session", 429)
             sid = uuid.uuid4().hex
-            self.sandbox("provision", session_id=sid, workspace=workspace, mode=mode)
+            if self.tenant_limits:
+                self.tenant_limits.open_session(owner, sid)
+            provisioned = False
             try:
+                self.sandbox("provision", session_id=sid, workspace=workspace, mode=mode,
+                             **({"owner": owner} if self.multiuser_mode else {}))
+                provisioned = True
                 self.history.create(sid, owner, workspace, mode)
-            except Fault:
-                self.sandbox("release", session_id=sid)
+            except BaseException:
+                try:
+                    if provisioned:
+                        self.sandbox("release", session_id=sid)
+                finally:
+                    if self.tenant_limits:
+                        self.tenant_limits.release_session(sid)
                 raise
-            self.sessions[sid] = {"sid": sid, "events": [], "condition": threading.Condition(self.lock),
+            self.sessions[sid] = {"sid": sid, "owner": owner, "events": [], "condition": threading.Condition(self.lock),
                 "messages": [{"role": "system", "content": SYSTEM}], "runs": {},
                 "current": None, "closed": False, "cancelled": False}
             self.requests[request_id] = (signature, sid)
@@ -103,10 +118,29 @@ class Harness:
                 event["trace_error"] = "Metadata trace storage unavailable"
             session["condition"].notify_all()
 
+    def _release_run_quota(self, run):
+        if self.tenant_limits and not run.get("quota_released"):
+            self.tenant_limits.finish_run(run["id"])
+            run["quota_released"] = True
+
     def finish(self, session, run, outcome, *, cancel_owner=False, **payload):
         with self.lock:
             if run["finished"] or (run["stop"].is_set() and not cancel_owner):
                 return
+            if not cancel_owner:
+                try:
+                    self._release_run_quota(run)
+                except Fault:
+                    outcome = "error"
+                    payload["error"] = {"kind": "quota", "message": "Run quota could not be released", "retryable": False}
+            if self.tenant_limits:
+                limit = self.tenant_limits.profile(session["owner"])["max_reply_bytes"]
+                archived_text = payload.get("text") or (payload.get("error") or {}).get("message", "")
+                if isinstance(archived_text, str) and len(archived_text.encode("utf-8")) > limit:
+                    outcome = "error"
+                    payload.pop("text", None)
+                    payload["error"] = {"kind": "quota", "message": "Final response exceeds owner reply byte limit",
+                                        "retryable": False, "details": {"limit": "max_reply_bytes", "maximum": limit}}
             try:
                 self.history.finish(session["sid"], run["id"], outcome,
                                     payload.get("text") or (payload.get("error") or {}).get("message", ""))
@@ -137,15 +171,21 @@ class Harness:
             run = {"id": uuid.uuid4().hex, "text": text, "finished": False,
                    "stop": threading.Event(), "started": time.monotonic(), "tokens": 0,
                    "model_calls": 0, "tool_calls": 0}
-            self.history.begin(session_id, run["id"], text)
+            if self.tenant_limits:
+                self.tenant_limits.start_run(session["owner"], session_id, run["id"])
+            try:
+                self.history.begin(session_id, run["id"], text)
+            except BaseException:
+                self._release_run_quota(run)
+                raise
             session["runs"][request_id] = session["current"] = run
             session["messages"].append({"role": "user", "content": text})
-            self.emit(session, run, "started")
-            thread = threading.Thread(target=self.run, args=(session, run), daemon=True)
-            run["thread"] = thread
             try:
+                self.emit(session, run, "started")
+                thread = threading.Thread(target=self.run, args=(session, run), daemon=True)
+                run["thread"] = thread
                 thread.start()
-            except RuntimeError:
+            except Exception:
                 self.finish(session, run, "error", error={"kind": "sandbox", "message": "Run worker could not start", "retryable": False})
             return {"v": 0, "run_id": run["id"], "session_id": session_id}
 
@@ -169,9 +209,31 @@ class Harness:
                 with self.lock:
                     if run["stop"].is_set() or run["finished"]:
                         return
+                    ticket = (self.tenant_limits.reserve_model(session["owner"], run["id"], f"{run['id']}-{step}")
+                              if self.tenant_limits else None)
                     run["model_calls"] += 1
-                response = self.model("complete", messages=session["messages"],
-                                      tools=[] if policy.phase == "plan" else tool_definitions())
+                try:
+                    response = self.model("complete", messages=session["messages"],
+                                          tools=[] if policy.phase == "plan" else tool_definitions())
+                except BaseException as exc:
+                    if ticket:
+                        details = getattr(exc, "details", None) or {}
+                        usage = details.get("usage", {}) if isinstance(details, dict) else {}
+                        known = usage.get("total_tokens", 0) if isinstance(usage, dict) else 0
+                        if type(known) is not int or not 0 <= known <= 1_000_000_000:
+                            known = 0
+                        complete = (isinstance(details, dict) and details.get("usage_complete") is True
+                                    and isinstance(usage, dict) and type(usage.get("total_tokens")) is int
+                                    and 0 <= usage["total_tokens"] <= 1_000_000_000)
+                        self.tenant_limits.settle_model(ticket, tokens=known if complete else None, known_tokens=known)
+                    raise
+                else:
+                    if ticket:
+                        usage = response.get("usage", {}) if isinstance(response, dict) else {}
+                        known = usage.get("total_tokens") if isinstance(usage, dict) else None
+                        if type(known) is not int or not 0 <= known <= 1_000_000_000:
+                            known = None
+                        self.tenant_limits.settle_model(ticket, tokens=known)
                 if time.monotonic() - run["started"] >= self.run_timeout:
                     raise Fault("timeout", "Run deadline exceeded", 408)
                 with self.lock:
@@ -248,7 +310,8 @@ class Harness:
                 if run["stop"].is_set():
                     return  # Cancellation owns the terminal outcome, including cleanup failures.
                 if exc.kind == "model" and isinstance(exc.details, dict):
-                    known = exc.details.get("usage", {}).get("total_tokens", 0)
+                    usage = exc.details.get("usage")
+                    known = usage.get("total_tokens", 0) if isinstance(usage, dict) else 0
                     if type(known) is int and known >= 0:
                         run["tokens"] += known
                 self.finish(session, run, "error", error=exc.as_dict()["error"])
@@ -256,6 +319,15 @@ class Harness:
             with self.lock:
                 if not run["stop"].is_set():
                     self.finish(session, run, "error", error={"kind": "model", "message": "Invalid model response or internal failure"})
+
+        finally:
+            with self.lock:
+                try:
+                    self._release_run_quota(run)
+                except Fault:
+                    # Fail closed: persistent slot remains occupied until recovery;
+                    # if a terminal already exists, never publish a second one.
+                    run["quota_release_failed"] = True
 
     def events(self, session_id, after):
         session = self.session(session_id)
@@ -295,6 +367,8 @@ class Harness:
         session = self.session(session_id)
         self.cancel(session_id)
         result = self.sandbox("release", session_id=session_id)
+        if self.tenant_limits:
+            self.tenant_limits.release_session(session_id)
         with self.lock:
             session["closed"] = True
         try:
@@ -311,14 +385,19 @@ class Harness:
             except Fault:
                 pass
         self.history.close()
+        if self.tenant_limits:
+            self.tenant_limits.close()
 
 
 if __name__ == "__main__":
     token = os.environ["INTERNAL_TOKEN"]
+    strict = multiuser_enabled(os.getenv("MULTIUSER_MODE", "0"))
+    limits = TenantLimits.from_environment() if strict else None
     serve(Harness(Remote(os.getenv("SANDBOX_URL", "http://sandbox-manager:8000"), token),
                   Remote(os.getenv("LLM_URL", "http://llm-proxy:8000"), token, timeout=125),
                   os.getenv("TRACE_DIR", "/traces"),
                   int(os.getenv("MAX_STEPS", "16")),
                   float(os.getenv("RUN_TIMEOUT", "600")),
                   history=HistoryStore(os.getenv("HISTORY_DB", "/data/history.sqlite3")),
-                  policy=os.getenv("HARNESS_POLICY", "baseline")), token)
+                  policy=os.getenv("HARNESS_POLICY", "baseline"),
+                  multiuser_mode=strict, tenant_limits=limits), token)

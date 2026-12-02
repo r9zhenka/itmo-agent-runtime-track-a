@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "backend": "docker",
+  "docker_version": "29.9.3",
+  "image_id": "sha256:e56f775ec30576784b8ceb54bfb91844edb1b5205196c7e4ad43ce3249405dc2",
+  "instance": "tenant-check-8175f772c97e4e4d9ebc0220a98612e6",
+  "live_model_calls": 0,
+  "host_accounts_created": 0,
+  "fuse_used": false,
+  "started_at": "2026-12-02T22:51:58.475825+00:00",
+  "source_sha256": {
+    "scripts/check_tenant_docker.py": "811a5b2a259e3eecd959447bb3857e631eee436a16a5abe047fa1574d21c1e39",
+    "runtime/__init__.py": "5dd3d76b9854103c8f582a6cb6e13430950b14db1fd74940e66a5da8af1b54d6",
+    "runtime/common.py": "f7dd3a0614f7c225c1ace11f9014feb8497ffe77c862aad0113f2982974f0696",
+    "runtime/contracts.py": "761bad03a1b737d35dec62d5f9bd699b34aa0f2cba887a9d4a7213af54c303bb",
+    "runtime/docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+    "runtime/mount_lease.py": "7b63a63cf54aaf7402d8fd35b24bf50bed719fb98b9f25e06faff194b021dc76",
+    "runtime/sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+    "runtime/sandbox_watchdog.py": "0409f87ac078e8a6fc22f83eb7696d1b8f232c7a1e1e610482950fd0c1f7a0b7"
+  },
+  "fixture_setup": {
+    "phase": "prepare",
+    "pass": true,
+    "metadata": {
+      "pool": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755"
+      },
+      "control": {
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o755"
+      },
+      "workspaces": {
+        "alice": {
+          "uid": 20001,
+          "gid": 20001,
+          "mode": "0o700"
+        },
+        "bob": {
+          "uid": 20002,
+          "gid": 20002,
+          "mode": "0o700"
+        },
+        "read-only": {
+          "uid": 20001,
+          "gid": 20001,
+          "mode": "0o700"
+        },
+        "expired": {
+          "uid": 20001,
+          "gid": 20001,
+          "mode": "0o700"
+        }
+      },
+      "leases": {
+        "alice": {
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o644"
+        },
+        "bob": {
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o644"
+        },
+        "read-only": {
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o644"
+        },
+        "expired": {
+          "uid": 0,
+          "gid": 0,
+          "mode": "0o644"
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "controller root with no effective capabilities",
+      "pass": true,
+      "detail": {
+        "uid": 0,
+        "cap_eff_hex": "0000000000000000"
+      }
+    },
+    {
+      "check": "controller read-only root filesystem",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "Bob denied Alice opaque workspace ID",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "mode escalation denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "expired lease denied",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "alice kernel UID/GID and own bind read/write",
+      "pass": true,
+      "detail": {
+        "uid": 20001,
+        "gid": 20001,
+        "marker": "alice-private",
+        "written": "written-by-20001"
+      }
+    },
+    {
+      "check": "alice cannot reach peer workspace through parent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "bob kernel UID/GID and own bind read/write",
+      "pass": true,
+      "detail": {
+        "uid": 20002,
+        "gid": 20002,
+        "marker": "bob-private",
+        "written": "written-by-20002"
+      }
+    },
+    {
+      "check": "bob cannot reach peer workspace through parent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "kernel DAC denies Bob explicitly bound Alice0700 folder",
+      "pass": true,
+      "detail": {
+        "exit_code": 1,
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/peer/marker.txt'\n"
+      }
+    },
+    {
+      "check": "both owner commands started",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "cancel Alice leaves Bob running",
+      "pass": true,
+      "detail": {
+        "v": 0,
+        "type": "result",
+        "session_id": "alice",
+        "operation_id": "cancel",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "error": {
+          "kind": "cancelled",
+          "message": "Session cancelled",
+          "retryable": false
+        },
+        "truncated": false,
+        "duration_ms": 888.707
+      }
+    },
+    {
+      "check": "both cancelled commands cleaned",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "watchdog reaps deadline and wrong owner only in its instance",
+      "pass": true,
+      "detail": [
+        {
+          "container": "e78345ef81c64f6b7041418fc9153c09e1adee821b81b1537f2827fd58aa4554",
+          "reason": "mount_lease"
+        },
+        {
+          "container": "500640c1ea030a6112e648ccef5c5616b8d437d7d737298608f00f782ed52554",
+          "reason": "deadline"
+        }
+      ]
+    },
+    {
+      "check": "manager cleanup preserves another instance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "controller cleanup succeeded",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "scope": "Real Docker kernel UID/DAC and disposable bind fixtures; no SSH/FUSE/broker-install proof",
+  "fixture_restored_to_host_user": true,
+  "owned_containers_remaining": 0,
+  "preexisting_containers_preserved": true,
+  "temporary_fixture_removed": true,
+  "error": null,
+  "sources_unchanged": true,
+  "finished_at": "2026-12-02T22:52:08.236661+00:00",
+  "pass": true
+}

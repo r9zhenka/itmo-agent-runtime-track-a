@@ -5,6 +5,7 @@ import threading
 
 from .common import Fault, Remote, serve
 from .contracts import CLIENT, validate_request
+from .mount_lease import multiuser_mode
 
 
 class Gateway:
@@ -13,11 +14,34 @@ class Gateway:
     Identity tokens isolate sessions, not OS/SSH accounts. The host and workspace
     selection remain a trusted administration boundary.
     """
-    def __init__(self, harness, retained_sessions=128):
+    def __init__(self, harness, retained_sessions=128, request_limit=None):
+        if request_limit is not None and (type(request_limit) is not int or request_limit < 1):
+            raise ValueError("HTTP per-identity request limit must be a positive integer or None")
+        self.request_limit = request_limit
+        self._active_requests = {}
         self.harness = harness
         self.owners = {}
         self.lock = threading.RLock()
         self.retained_sessions = retained_sessions
+
+    def acquire_request(self, principal):
+        if self.request_limit is None:
+            return
+        with self.lock:
+            active = self._active_requests.get(principal, 0)
+            if active >= self.request_limit:
+                raise Fault("busy", "Active HTTP request limit reached", 429, True)
+            self._active_requests[principal] = active + 1
+
+    def release_request(self, principal):
+        if self.request_limit is None:
+            return
+        with self.lock:
+            active = self._active_requests.get(principal, 0)
+            if active <= 1:
+                self._active_requests.pop(principal, None)
+            else:
+                self._active_requests[principal] = active - 1
 
     def health(self):
         return {"status": "ok", "service": "gateway", "v": 0}
@@ -82,6 +106,7 @@ def client_identities(default_token, extra_json=""):
 
 
 if __name__ == "__main__":
+    limit = int(os.getenv("TENANT_HTTP_REQUEST_LIMIT", "4")) if multiuser_mode() else None
     serve(Gateway(Remote(os.getenv("HARNESS_URL", "http://harness:8000"),
-                         os.environ["INTERNAL_TOKEN"])),
+                         os.environ["INTERNAL_TOKEN"]), request_limit=limit),
           client_identities(os.environ["CLIENT_TOKEN"], os.getenv("CLIENT_IDENTITIES_JSON", "")))

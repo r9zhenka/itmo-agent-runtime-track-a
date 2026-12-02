@@ -30,6 +30,11 @@
             "ro",
             "rw"
           ]
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
         }
       },
       "required": [

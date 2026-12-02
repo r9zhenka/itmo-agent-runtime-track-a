@@ -7,7 +7,7 @@ from pathlib import Path
 from .common import Fault, serve
 from .contracts import SANDBOX, TOOLS, validate, validate_request
 from .docker_engine import Docker
-from .mount_lease import check_lease, lease_name
+from .mount_lease import check_lease, lease_name, multiuser_mode
 
 
 OOM_STATE_GRACE_S = 0.5
@@ -16,9 +16,13 @@ OOM_STATE_GRACE_S = 0.5
 class SandboxManager:
     """A session owns /work; each command receives a fresh disposable container."""
     def __init__(self, engine, local_root, host_root, image="project-a-sandbox:cp1",
-                 uid=1000, gid=1000, instance="checkpoint1", allow_local_rw=False):
+                 uid=1000, gid=1000, instance="checkpoint1", allow_local_rw=False,
+                 multiuser=False, trusted_uid=0):
         self.engine = engine
-        self.local_root = Path(local_root).resolve()
+        configured_root = Path(local_root)
+        self.local_root = configured_root.resolve()
+        self.lease_root = configured_root if multiuser else self.local_root
+        self.multiuser, self.trusted_uid = multiuser, trusted_uid
         self.host_root = Path(host_root)
         if not self.host_root.is_absolute():
             raise ValueError("WORKSPACE_ROOT must be an absolute Docker-host path")
@@ -45,8 +49,10 @@ class SandboxManager:
                 raise Fault("validation", "Unknown session", 404)
             return self.sessions[sid]
 
-    def provision(self, session_id, workspace, mode):
-        check_lease(self.local_root, workspace, mode)
+    def provision(self, session_id, workspace, mode, owner=None):
+        lease = check_lease(self.lease_root, workspace, mode, owner=owner,
+                            strict=self.multiuser, trusted_uid=self.trusted_uid)
+        uid, gid = (lease["uid"], lease["gid"]) if self.multiuser else (self.uid, self.gid)
         if mode == "rw" and lease_name(workspace) is None and not self.allow_local_rw:
             raise Fault("validation", "Local read-write bind mounts require explicit ALLOW_LOCAL_RW=1 for trusted development; use a quota-controlled remote folder", 403)
         relative = Path(workspace)
@@ -58,7 +64,7 @@ class SandboxManager:
             raise Fault("validation", "Workspace escapes the configured root")
         if path != resolved or not path.is_dir():
             raise Fault("validation", "Workspace must be an existing directory without symlink components")
-        signature = (str(relative), mode)
+        signature = (str(relative), mode, owner if self.multiuser else None, uid, gid)
         with self.lock:
             if session_id in self.sessions:
                 current = self.sessions[session_id]
@@ -76,7 +82,8 @@ class SandboxManager:
                     raise Fault("busy", "Workspace overlaps an active session", 409)
             self.sessions[session_id] = {
                 "sid": session_id, "signature": signature, "path": path, "source": str(self.host_root / relative),
-                "mode": mode, "cancel": threading.Event(), "released": False,
+                "mode": mode, "owner": owner if self.multiuser else None, "uid": uid, "gid": gid,
+                "cancel": threading.Event(), "released": False,
                 "remote_workspace": lease_name(workspace),
                 "active": None, "operations": {}, "exec_lock": threading.Lock(),
                 "cleanup_lock": threading.Lock(), "pending": None,
@@ -177,11 +184,12 @@ class SandboxManager:
                            "Target": "/work/.git", "ReadOnly": True})
         return {
             "Image": self.image, "Cmd": cmd, "WorkingDir": "/work",
-            "User": f"{self.uid}:{self.gid}", "Tty": False,
+            "User": f"{session['uid']}:{session['gid']}", "Tty": False,
             "Env": ["PATH=/usr/local/bin:/usr/bin:/bin", "HOME=/tmp", "LANG=C.UTF-8",
                     "PYTHONDONTWRITEBYTECODE=1", "PYTHONUNBUFFERED=1"],
             "Labels": {"project-a.instance": self.instance, "project-a.session": sid,
                        "project-a.operation": opid,
+                       **({"project-a.owner": session["owner"]} if self.multiuser else {}),
                        "project-a.workspace": session["remote_workspace"] or "local",
                        "project-a.mode": session["mode"], "project-a.guard": "v1",
                        "project-a.deadline": str(deadline if deadline is not None else time.time() + 120)},
@@ -226,7 +234,10 @@ class SandboxManager:
 
         def check_status():
             if session["remote_workspace"]:
-                check_lease(self.local_root, session["remote_workspace"], session["mode"])
+                lease = check_lease(self.lease_root, session["remote_workspace"], session["mode"],
+                                    owner=session["owner"], strict=self.multiuser, trusted_uid=self.trusted_uid)
+                if self.multiuser and (lease["uid"], lease["gid"]) != (session["uid"], session["gid"]):
+                    raise Fault("transport", "Owned mount assignment changed; reconnect the folder", 503)
             if session["cancel"].is_set():
                 raise Fault("cancelled", "Session cancelled", 409)
             if time.monotonic() - started >= timeout_s:
@@ -364,6 +375,7 @@ class SandboxManager:
 
 
 def main():
+    strict = multiuser_mode()
     engine = Docker(os.getenv("DOCKER_SOCKET", "/var/run/docker.sock"))
     instance = os.getenv("INSTANCE_ID", "checkpoint1")
     engine.cleanup(instance)  # Recover containers left by an interrupted manager.
@@ -371,7 +383,8 @@ def main():
                          os.getenv("SANDBOX_IMAGE", "project-a-sandbox:cp1"),
                          int(os.getenv("SANDBOX_UID", "1000")),
                          int(os.getenv("SANDBOX_GID", "1000")), instance,
-                         allow_local_rw=os.getenv("ALLOW_LOCAL_RW", "0") == "1")
+                         allow_local_rw=os.getenv("ALLOW_LOCAL_RW", "0") == "1",
+                         multiuser=strict)
     serve(app, os.environ["INTERNAL_TOKEN"])
 
 

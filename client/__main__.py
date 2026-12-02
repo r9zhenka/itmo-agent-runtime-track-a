@@ -21,11 +21,15 @@ def main(argv=None):
     for remote_parser in (gui, mount):
         remote_parser.add_argument("--ssh-host", required=remote_parser is mount,
                                    help="SSH config alias or user@host (key authentication)")
-        remote_parser.add_argument("--server-repo", required=remote_parser is mount,
+        remote_parser.add_argument("--server-repo",
                                    help="Absolute repository path on the Docker host")
         remote_parser.add_argument("--ssh-config", help="Optional OpenSSH client configuration file")
-        remote_parser.add_argument("--ssh-port", type=int, default=22)
-        remote_parser.add_argument("--gateway-port", type=int, default=18080)
+        remote_parser.add_argument("--ssh-port", type=int, help="Default22; strict multiuser2222")
+        remote_parser.add_argument("--gateway-port", type=int, help="Default18080; strict multiuser18081")
+        remote_parser.add_argument("--multiuser", action="store_true",
+                                   help="Use the restricted SSH mount broker (no server repository access)")
+        remote_parser.add_argument("--remote-export-port", type=int,
+                                   help="Fixed reverse port assigned by the server administrator")
     connect = sub.add_parser("connect")
     connect.add_argument("--workspace", required=True, help="Folder relative to server WORKSPACE_ROOT")
     connect.add_argument("--mode", choices=["ro", "rw"], default="rw")
@@ -49,20 +53,28 @@ def main(argv=None):
     args = parser.parse_args(argv)
     client = Client(args.server, args.token)
     try:
+        remote_options = {}
+        if args.action in ("gui", "mount"):
+            args.ssh_port = (2222 if args.multiuser else 22) if args.ssh_port is None else args.ssh_port
+            args.gateway_port = (18081 if args.multiuser else 18080) if args.gateway_port is None else args.gateway_port
+            if args.multiuser:
+                if not args.ssh_host or args.remote_export_port is None:
+                    raise ValueError("--multiuser requires --ssh-host and --remote-export-port")
+                remote_options = {"multiuser": True, "reverse_port": args.remote_export_port}
+            elif args.ssh_host and not args.server_repo:
+                raise ValueError("--server-repo is required for trusted legacy SSH mounting")
         if args.action == "gui":
             from .desktop import launch
             remote = None
             if args.ssh_host:
-                if not args.server_repo:
-                    raise ValueError("--server-repo is required with --ssh-host")
                 remote = {"ssh_host": args.ssh_host, "server_repo": args.server_repo,
-                          "ssh_port": args.ssh_port, "gateway_port": args.gateway_port, "ssh_config": args.ssh_config}
+                          "ssh_port": args.ssh_port, "gateway_port": args.gateway_port, "ssh_config": args.ssh_config, **remote_options}
             launch(args.server, args.token, config.get("WORKSPACE_ROOT", ""), remote=remote)
         elif args.action == "mount":
             import time
             from .remote import RemoteClient
             client = RemoteClient(args.token, args.ssh_host, args.server_repo,
-                                  args.ssh_port, args.gateway_port, args.ssh_config)
+                                  args.ssh_port, args.gateway_port, args.ssh_config, **remote_options)
             try:
                 sid = client.create(args.folder, args.mode)
                 print(json.dumps({"session_id": sid, "server": client.server,
