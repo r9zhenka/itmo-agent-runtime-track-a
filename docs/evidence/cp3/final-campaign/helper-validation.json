@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-02T06:48:39.894807+00:00",
+  "kind": "targeted manual evidence-helper checks; separate from336 unittest suite",
+  "checks": {
+    "synthetic_secret_detected_without_returning_value": true,
+    "missing_service_secret_fails_closed": true,
+    "readonly_sqlite_reports_missing_ids_and_other_running_conversation": true,
+    "incomplete_campaign_refuses_remote_resource_check_and_output": true,
+    "incomplete_campaign_refuses_candidate_capture_and_output": true,
+    "active_campaign_refuses_original_archive_and_output": true
+  },
+  "source_hashes": {
+    "docs/evidence/cp3/review_secrets.py": "b39630c3de5e687be97eddf3b2751228efb1817cd4dfabc77d08b810e4ebebb2",
+    "docs/evidence/cp3/final-campaign/verify_resources.py": "3594158394ba6865d6eade8fe63780e5773c8f4d43d03d8f22fe41bb51d4487a",
+    "docs/evidence/cp3/final-campaign/capture_candidates.py": "f699a102689430940b32d417ae6810d53544cee20fa9b93e9174b7c4bec80f9c",
+    "docs/evidence/cp3/final-campaign/archive_original.py": "97e38a04ddc0ba54a3b49f31f95b0a5fb912a8da48fb1c6ff01a0d8eafbbae4a"
+  },
+  "live_model_requests": 0,
+  "final_resources_checked": false,
+  "final_candidate_capture_executed": false
+}

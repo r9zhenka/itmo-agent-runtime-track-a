@@ -1,9 +1,8 @@
 {
-  "timestamp": "2026-12-01T23:28:16.880636+00:00",
+  "timestamp": "2026-12-02T06:05:32.468401+00:00",
   "python": "3.14.10",
-  "command": "python3 -m scripts.validate",
-  "make_target": "test-ci",
-  "tests_run": 330,
+  "command": "python3 -B -m unittest discover -s tests -v",
+  "tests_run": 336,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -11,5 +10,8 @@
   "executor": "test-only local fixture process executor; NOT Docker isolation",
   "model": "synthetic-replay",
   "live_model_evaluated": false,
-  "docker_integration_executed": false
+  "docker_integration_executed": false,
+  "elapsed_seconds": 73.695,
+  "equivalent_make_target": "test-ci",
+  "source_of_summary": "docs/evidence/cp3/current-validation/authorized200-offline.json"
 }
