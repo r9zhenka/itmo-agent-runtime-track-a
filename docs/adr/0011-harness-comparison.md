@@ -1,6 +1,7 @@
 # 0011 — Три алгоритма харнеса на одной доступной модели
 
-Status: accepted experiment design; comparative winner pending.
+Status: accepted experiment design; experiment completed 351/351.
+Final selection accepted in [ADR 0012](0012-final-harness-selection.md).
 
 ## Контекст
 
@@ -55,6 +56,8 @@ custom-verify-final+DeepSeek. На каждой 39 задач × 3 повтор�
 изменений нагрузки общего провайдера; timestamp и ошибки сохраняются, причинные
 выводы о скорости ограничены. Три повтора не дают статистической значимости.
 
-Выбор пары будет отдельным решением по полной матрице. Этот ADR заранее
-фиксирует метод и не объявляет победителя; [ADR 0008](0008-evaluation.md) пока
-остаётся provisional. Полные сырые результаты и анализ базиса нужны до защиты.
+Эксперимент завершён 351/351; исходные и corrected матрицы и анализ базиса
+сохранены в [финальном архиве](../evidence/cp3/final-campaign/README.md).
+[ADR 0012](0012-final-harness-selection.md) принимает plan-execute + точный DeepSeek ID
+по наблюдаемым данным, с явными provider/time-order/concurrency/budget confounds.
+Этот ADR сохраняет заранее принятый дизайн и не подменяет итоговый выбор.

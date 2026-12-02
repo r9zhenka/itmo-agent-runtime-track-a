@@ -9,10 +9,10 @@
 | [0005](0005-mounting.md) | Accepted; two-machine acceptance passed | WebDAV over SSH + rclone/FUSE; same-host bind retained |
 | [0006](0006-sessions.md) | Accepted; CP2 extension | Exclusive workspaces, lease loss and no automatic reexecution |
 | [0007](0007-network.md) | Accepted; CP2 extension | Networkless sandbox, separate mount and provider transports |
-| [0008](0008-evaluation.md) | Provisional | Synthetic replay for CI; quality selection pending |
+| [0008](0008-evaluation.md) | Selection superseded by 0012 | Replay/live evaluation retained; CP2 evidence historical |
 | [0009](0009-provider-transport.md) | Accepted for CP2 | Optional provider HTTP CONNECT through an SSH Unix socket |
 | [0010](0010-conversation-history.md) | Accepted | Owner-scoped SQLite conversation archive; no command replay |
-| [0011](0011-harness-comparison.md) | Accepted experiment design | Three actual control policies on one eligible model; winner pending |
-| [0012](0012-final-harness-selection.md) | Awaiting final351 | Draft comparison criteria and limitations; no selected pair |
+| [0011](0011-harness-comparison.md) | Accepted design; completed 351/351 | Three actual policies on one eligible model |
+| [0012](0012-final-harness-selection.md) | Accepted selection | Plan-execute + exact DeepSeek ID; complete comparison and explicit confounds |
 
 Keep superseded decisions in the repository and link their replacement.

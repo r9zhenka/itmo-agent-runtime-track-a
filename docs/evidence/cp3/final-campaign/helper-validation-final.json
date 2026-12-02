@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-02T07:25:20.098937+00:00",
+  "kind": "Final evidence-helper execution; separate from336 offline unittest suite",
+  "source_hashes": {
+    "docs/evidence/cp3/review_secrets.py": "d22ef4194f403e0a27b94a3dd67ba531d706ebaafcb3c7b7d5e3b7370e81b82b",
+    "docs/evidence/cp3/final-campaign/verify_resources.py": "94f249fc342110909b5adaa4c5d62eb5625b829037291079e1fffd169b17e65f",
+    "docs/evidence/cp3/final-campaign/capture_candidates.py": "81efcb4644bb657424856a668346cb067d6c0e8a83e882dddd2d4c222a17fe2a",
+    "docs/evidence/cp3/final-campaign/archive_original.py": "97e38a04ddc0ba54a3b49f31f95b0a5fb912a8da48fb1c6ff01a0d8eafbbae4a"
+  },
+  "checks": {
+    "synthetic_extra_identity_token_detected_without_value_or_identity_disclosure": true,
+    "actual_readonly_resource_proof": "resources.json",
+    "actual_completed_archive": "original/archive-sha256.json",
+    "actual_bounded_candidate_capture": "candidate-artifacts.jsonl",
+    "actual_snapshot_replay": "snapshot-replay.json",
+    "final_publication_secret_scan": "secret-review.json",
+    "local_env_scan_scope": "Local .env tokens are compared during final actual secret review; values never returned"
+  },
+  "observations": 351,
+  "code_attempts_captured": 54,
+  "files_captured": 216,
+  "explicit_missing_files": 4,
+  "model_requests": 0,
+  "historical_guard_tests": "helper-validation.json"
+}

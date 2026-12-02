@@ -1,0 +1,92 @@
+[
+  {
+    "session_id": "b641f2ee566c483da6b084d17cc732f7",
+    "workspace": "remote-0ab0800d6df94ea4abd3ce179083e6f3",
+    "mode": "rw",
+    "created_at": 1796165299.524752,
+    "updated_at": 1796165481.1281328,
+    "status": "closed",
+    "messages": [
+      {
+        "seq": 1,
+        "run_id": "4ffd7205d71f4dc4b54a87ff58ce232c",
+        "role": "user",
+        "task_id": "B3.3",
+        "text_sha256": "f215ceb96bed8bdc768050ec1b07757a23420e5d0cac4a00f7f65167b69fe024",
+        "text_bytes": 182,
+        "created_at": 1796165299.688183,
+        "status": "cancelled"
+      },
+      {
+        "seq": 2,
+        "run_id": "4ffd7205d71f4dc4b54a87ff58ce232c",
+        "role": "assistant",
+        "task_id": null,
+        "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text_bytes": 0,
+        "created_at": 1796165481.027128,
+        "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "session_id": "e1bf416b6a294a04b9c35822c3af3fc0",
+    "workspace": "remote-91afd6dc9a014940b366bd61d62a7a31",
+    "mode": "rw",
+    "created_at": 1796165180.4119165,
+    "updated_at": 1796165480.9616532,
+    "status": "closed",
+    "messages": [
+      {
+        "seq": 1,
+        "run_id": "35e6df3840c64437a3131f4ac455545c",
+        "role": "user",
+        "task_id": "B3.3",
+        "text_sha256": "f215ceb96bed8bdc768050ec1b07757a23420e5d0cac4a00f7f65167b69fe024",
+        "text_bytes": 182,
+        "created_at": 1796165180.6591277,
+        "status": "cancelled"
+      },
+      {
+        "seq": 2,
+        "run_id": "35e6df3840c64437a3131f4ac455545c",
+        "role": "assistant",
+        "task_id": null,
+        "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text_bytes": 0,
+        "created_at": 1796165480.861452,
+        "status": "cancelled"
+      }
+    ]
+  },
+  {
+    "session_id": "68766ca220ea4e149bc0eb96bc89d30a",
+    "workspace": "remote-d747b884003f42dd95e678144b54fcf7",
+    "mode": "rw",
+    "created_at": 1796165177.306067,
+    "updated_at": 1796165481.1457262,
+    "status": "closed",
+    "messages": [
+      {
+        "seq": 1,
+        "run_id": "8872727cbb834816a3b900a098646027",
+        "role": "user",
+        "task_id": "B3.2",
+        "text_sha256": "0f687487c3e12c54fc79da0e89d9c83eab61726a457007f3184a93a289ce62e1",
+        "text_bytes": 98,
+        "created_at": 1796165177.5133147,
+        "status": "cancelled"
+      },
+      {
+        "seq": 2,
+        "run_id": "8872727cbb834816a3b900a098646027",
+        "role": "assistant",
+        "task_id": null,
+        "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text_bytes": 0,
+        "created_at": 1796165481.0436604,
+        "status": "cancelled"
+      }
+    ]
+  }
+]

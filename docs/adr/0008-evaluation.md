@@ -1,6 +1,7 @@
 # 0008 — Evaluation modes and deferred pair selection
 
-Status: provisional; no quality-based pair selection has been made.
+Status: pair selection superseded by [ADR 0012](0012-final-harness-selection.md), 2026-12-02.
+Replay/live provenance and independent grading decisions remain in effect.
 
 ## Decision
 
@@ -22,7 +23,7 @@ synthetic replay as model-quality evidence.
 Checkpoint 1 can validate B1–B5 task plumbing without credentials. To choose a
 pair, run all required tasks and repetitions on course-eligible models, record
 versions/index/date, compare success rates, time and tokens, and supersede this ADR
-with the resulting evidence. Only one custom harness is currently implemented.
+with the resulting evidence. At that historical checkpoint only one custom harness was implemented.
 
 ## B6 grading extension
 
@@ -54,5 +55,8 @@ records and all runtime failures were preserved. A separate C3 follow-up passed
 3/3 after correcting the client watch timeout. Raw records, correction audit,
 token uncertainty and timings are linked from the [CP2 report](../cp2-report.md).
 
-One pair supports a baseline, not a comparative choice. This ADR remains
-provisional until additional pairs and composite/basis results support a decision.
+One pair supported a baseline, not a comparative choice. The later CP3 campaign
+completed 351 attempts across three actual policies. [ADR 0012](0012-final-harness-selection.md)
+selects plan-execute + `deepseek-ai/DeepSeek-V4.1-Flash-1017` after uniform auditing:
+corrected 106/117 baseline, 114/117 plan and 102/117 verify. CP2 evidence above remains
+historical; CP3 selection does not replace its raw records or replay rules.

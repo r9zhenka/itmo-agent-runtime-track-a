@@ -2,55 +2,49 @@
 
 ## Current checkpoint 3 implementation and evaluation
 
-The [current report](cp3-report.md) describes the partial comparison and running authorized continuation, with the exact
-source/evidence boundaries. Implementation now includes owner-scoped SQLite
-history and its GUI/API viewer, plus three actual harness policies: `baseline`,
-`plan-execute`, `verify-final`. The experiment fixes one eligible
-`deepseek-ai/DeepSeek-V4.1-Flash-1017` model, verified on **2026-12-01**;
-see [eligibility](model-eligibility.md). This is three harness/model pairs,
-not a claim that three different models were evaluated.
+The [final report](cp3-report.md) records **351/351 live attempts**: one eligible
+`deepseek-ai/DeepSeek-V4.1-Flash-1017` model and three implemented harness policies.
+The selected pair is **plan-execute + that model**, accepted in [ADR 0012](adr/0012-final-harness-selection.md).
+This selection follows observed quality on the fixed campaign; provider/time-order,
+concurrency and budget confounds prevent a causal superiority claim.
 
-- Latest MAIN offline validation: **330/330 PASS**,
-  [client-fix report](evidence/cp3/current-validation/client-fix-validation.json)
-  and [nine-file scope](evidence/cp3/current-validation/client-fix-source-scope.json).
-  The previous **326** UI/checker-stage result is retained separately.
-- Controller preparation: **301 Fedora tests PASS**. Separate Ubuntu acceptance:
-  **291 tests, 15/15 steps and cleanup PASS**, including actual history restart,
-  SSH/FUSE, synthetic39/39 and recorded9/9. See [Ubuntu evidence](evidence/cp3/ubuntu/summary.json).
-  These checks concern different documented source scopes; none is a new GitHub CI result.
-- Two original CP3 ledgers are complete: **baseline 105/117**,
-  **plan-execute 114/117**. They are uncorrected observations pending uniform
-  checker audit. Verify-final stopped at **54 observations / 42 original PASS**:
-  **288/351 observed, 63 never started**. The collector exited with status 2 at its
-  automatic budget guard under the previous 100-million cap. Current status is
-  **running_authorized200**: continuation started **2026-12-02T05:57:43Z**,
-  unit `project-a-cp3-authorized200-20261202.service`. The 288/351 snapshot is
-  historical, not a live counter. Full coverage, final matrix/basis conclusions
-  and a winning pair are not established.
-- Known reported usage: **4402412 scored tokens**, **4743409** including prior
-  CP3 pilots/manual/aborted runs at the historical stop. Its conservative charge
-  was **96415844/100000000**, not actual provider consumption; the old headroom
-  **3584156** was below the next **4000000** reservation. The user explicitly
-  authorized **200 million** at **2026-12-02T05:46:40Z** for the 63 never-started
-  slots, preserving prior charges and failures.
-  [Authorization](evidence/cp3/budget-authorization-200m.json);
-  [historical budget-stop audit](evidence/cp3/collector-interruption/budget-stop-audit.json).
-- [Collector recovery](evidence/cp3/collector-interruption/recovery-applied.json)
-  preserves the original ledger and adds three actual cancelled attempts as FAIL
-  without retrying them. The derived continuation writes to
-  `results/cp3/campaign-20261201-resumed`. The new continuation writes to
-  `results/cp3/campaign-20261202-authorized200`, log `/tmp/project-a-cp3-authorized200.log`,
-  while executing unchanged frozen source `2d13990` / fingerprint `e7d5074d…`.
-  Its [versioned external adapter](evidence/cp3/authorized-continuation/prepare.json)
-  changes the authorized controller cap, not measured benchmark source; it carries
-  **96415844** prior charge and preserves all 288 previous records.
-  [Actual start](evidence/cp3/authorized-continuation/start.json).
-- The current MAIN `RemoteClient.event_batch()` checks for a dead SSH-helper
-  before HTTP reads. The measured frozen CLI retains its earlier retry behavior;
-  the partial matrix does not measure the corrected MAIN client.
-- There are **11 ADRs**, including [0010: SQLite history](adr/0010-conversation-history.md)
-  and [0011: harness comparison](adr/0011-harness-comparison.md). The experiment
-  design is accepted; evidence-based pair selection remains pending.
+- Corrected scores: **baseline 106/117, plan-execute 114/117, verify-final 102/117**.
+  [Original matrix](evidence/cp3/final-campaign/original/matrix.md) retains 105/114/102;
+  [corrected matrix](evidence/cp3/final-campaign/corrected/corrected-matrix.md) has 322
+  PASS instead of 321. [Uniform B5.4 audit](evidence/cp3/final-campaign/corrected/audit.json)
+  covers all nine observations; only baseline B5.4#2 changes. The other 342 records,
+  raw/events/manifests and all runtime failures are preserved, without generation retries.
+- [Independent original](evidence/cp3/final-campaign/independent-audit-original.json)
+  and [corrected](evidence/cp3/final-campaign/independent-audit-corrected.json) audits
+  confirm complete coverage. [Full review](evidence/cp3/final-campaign/full-review.md)
+  and [metrics](evidence/cp3/final-campaign/final-metrics.md) explain basis/composites,
+  cost, failures and limits. Archived candidate bytes/hashes have their
+  [own scope](evidence/cp3/final-campaign/candidate-artifacts.md).
+- Latest MAIN offline suite: **336/336 PASS, 73.695 s**, [report](evidence/cp3/current-validation/authorized200-offline.json).
+  Earlier 330 client-fix and 326 UI/checker stages remain separate evidence.
+  Ubuntu acceptance is a different snapshot: **291 tests, 15/15 integration steps,
+  cleanup PASS**, including Docker/SSH/FUSE, history restart, synthetic39/39 and
+  recorded9/9: [summary](evidence/cp3/ubuntu/summary.json).
+- The historical cap 100-million stop preserved 288 observations. Explicit
+  [200-million authorization](evidence/cp3/budget-authorization-200m.json) allowed
+  only 63 never-started slots; the versioned external adapter retained previous
+  charge and frozen source `2d13990`/`e7d5074d…`. Final reported scored tokens:
+  **6290231**, uncertain usage in 26 attempts; conservative charge **110245813/200000000**
+  is not actual provider consumption.
+- [Controller exit 1](evidence/cp3/final-campaign/unit-exit.json) means complete
+  coverage with retained failures. [Resources](evidence/cp3/final-campaign/resources.json)
+  confirm 117 final-cohort sessions closed, no running conversations, command
+  containers, FUSE mounts, helpers, guards or rclone processes.
+- MAIN includes owner-scoped SQLite history and GUI/API viewing. Its later
+  `RemoteClient.event_batch()` dead-helper guard is separately tested; the live
+  matrix measured the older frozen CLI and does not measure that fix or new UI.
+- There are **12 ADR records**. [0008](adr/0008-evaluation.md)'s deferred selection
+  is superseded by 0012; [0011](adr/0011-harness-comparison.md)'s design completed.
+  [Selected-policy deployment](evidence/cp3/final-campaign/selected-policy-deployment.json)
+  is confirmed after the campaign: only harness was recreated, source/images/model/
+  limits match the frozen manifest, with zero generation requests.
+
+No new GitHub CI run, oral rehearsal or actual user GUI demo is claimed here.
 
 ## Historical checkpoint 2 implementation and acceptance
 
@@ -184,22 +178,17 @@ basis/composite analysis are implemented. The [completion plan](cp3-plan.md),
 [defense guide](cp3-defense.md) and [self-check](cp3-self-check.md) distinguish these
 preparations from the outstanding measured comparison. No winning pair is declared.
 
-## Checkpoint 3 work
+## Checkpoint 3 closeout
 
-Follow the [actual running-continuation status](cp3-report.md), including collector recovery and
-source boundaries. Model eligibility was rechecked on 2026-12-01; the current
-experiment intentionally uses the same permitted model for all three policies.
-Additional models are not needed to complete this declared comparison.
+The planned runtime/history implementation, three-policy comparison, uniform
+checker audit and [selection ADR 0012](adr/0012-final-harness-selection.md) are complete.
+Use the [final report](cp3-report.md), [defense guide](cp3-defense.md) and
+[35-question self-check](cp3-self-check.md) to prepare the explanation.
 
-- Complete the running continuation under the explicitly authorized 200-million
-  cap, retaining all prior charges and unknown usage. Only the 63 previously
-  never-started slots are scheduled; recorded failures are not retried.
-- Audit all 351 observations and apply any checker correction uniformly, preserving
-  original raw/events/manifests and a separate revision audit.
-- Publish the complete matrix and basis/composite analysis with failures, unknown
-  usage and external collector confounds explicitly retained.
-- Replace the provisional pair-selection decision with comparative evidence in an
-  ADR, then complete the [defense rehearsal](cp3-defense.md).
+- Preserve the separate [selected-policy deployment proof](evidence/cp3/final-campaign/selected-policy-deployment.json);
+  deployment was confirmed without new generation calls.
+- Rehearse the 10–15-minute talk and answer questions in your own words.
+- Review final changes and request explicit push permission before publishing.
 
-Do not present unexecuted CI jobs, configuration tests, synthetic replay or a
-single successful pilot as evidence of full isolation or model quality.
+Historical CI/replay evidence does not replace the live campaign or prove that
+an oral rehearsal or actual GUI demonstration has taken place.

@@ -34,6 +34,15 @@ for entry in Path('/proc').iterdir():
         guards+=b'runtime.mount_guard' in args
         rclones+=bool(args and os.path.basename(args[0])==b'rclone' and b':webdav:' in args)
     except (OSError,RuntimeError): continue
+from runtime.remote_mount import host_settings
+import re
+root=Path(host_settings()['WORKSPACE_ROOT']).resolve()
+mounts=[]
+for line in Path('/proc/self/mountinfo').read_text().splitlines():
+    if ' - fuse.rclone ' not in line: continue
+    point=Path(re.sub(r'\\([0-7]{3})',lambda m:chr(int(m[1],8)),line.split()[4]))
+    if point==root or point.is_relative_to(root): mounts.append(str(point))
+r['remaining_fuse_mounts']=mounts
 r.update({'remote_mount_helpers':helpers,'mount_guards':guards,'rclone_mounts':rclones,'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'read_only_proof':True,'model_requests':0})
 print(json.dumps(r))
 '''
@@ -59,7 +68,7 @@ def main():
     report=json.loads(proc.stdout)
     with args.output.open('x') as target: target.write(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report))
-    if report['cohort_statuses']!={'closed':117} or report['missing_cohort_sids'] or report['all_running_conversations'] or report['active_command_containers'] or report['remote_mount_helpers'] or report['mount_guards'] or report['rclone_mounts']:
+    if report['cohort_statuses']!={'closed':117} or report['missing_cohort_sids'] or report['all_running_conversations'] or report['active_command_containers'] or report['remote_mount_helpers'] or report['mount_guards'] or report['rclone_mounts'] or report['remaining_fuse_mounts']:
         raise SystemExit(1)
 
 

@@ -101,7 +101,8 @@ def main():
             or type(resources.get("remote_mount_helpers")) is not int
             or resources["remote_mount_helpers"] != 0
             or resources.get("mount_guards") != 0
-            or resources.get("rclone_mounts") != 0):
+            or resources.get("rclone_mounts") != 0
+            or resources.get("remaining_fuse_mounts") != []):
         parser.error("Final 117-session cohort must be closed with zero running conversations/helpers/containers")
     try:
         checked_at = utc_timestamp(resources["checked_at"])

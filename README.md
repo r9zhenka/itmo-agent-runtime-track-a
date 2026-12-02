@@ -21,53 +21,41 @@ Preparation materials: [current architecture with SQLite](docs/cp3-architecture.
 [35-question self-check](docs/cp3-self-check.md), and
 [local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
 
-The [current checkpoint-3 report](docs/cp3-report.md) tracks the actual comparison:
-one eligible `deepseek-ai/DeepSeek-V4.1-Flash-1017` model with three implemented
-harness policies (`baseline`, `plan-execute`, `verify-final`). Two original ledgers
-are complete: **baseline 105/117** and **plan-execute 114/117**. These are uncorrected
-scores pending the uniform observation-checker audit. At the historical 100-million
-budget stop, verify-final had 54 observations (42 original PASS), for **288/351 total**;
-63 slots were never started. **Current status: running_authorized200**. The user
-approved a **200-million** cap at **2026-12-02T05:46:40Z**; continuation started
-at **05:57:43Z** as `project-a-cp3-authorized200-20261202.service`. Only the 63
-previously never-started slots are scheduled, with no recorded FAIL retried.
-The 288/351 figures above describe the preserved stop snapshot; the comparison
-remains incomplete until all 351 attempts and the uniform audit are confirmed.
+The [checkpoint-3 comparison](docs/cp3-report.md) is **complete: 351/351 live attempts**,
+39 tasks × three repeats × three harness policies on the eligible model
+`deepseek-ai/DeepSeek-V4.1-Flash-1017`. We selected **plan-execute** for this runtime:
+**114/117**, versus baseline **106/117** and verify-final **102/117** after the
+uniform checker audit. This is an observed result for this campaign, with provider,
+time-order, concurrency and budget confounds; it does not establish causal
+superiority or the best model. See [selection ADR 0012](docs/adr/0012-final-harness-selection.md).
 
-Known reported usage is **4,402,412 scored tokens**, or **4,743,409** including
-prior CP3 pilots/manual and aborted runs. The guard accounts for **96,415,844**
-conservative tokens, including unknown-usage reservations; this is not actual
-provider consumption. Its **3,584,156** remaining headroom is below the next
-4-million reservation under the previous **100-million** cap. These usage figures
-are the preserved stop snapshot. The current **200-million** authorization keeps
-all existing charges and unknown-usage reservations; it does not reset accounting.
-See the [explicit authorization](docs/evidence/cp3/budget-authorization-200m.json),
-[historical budget-stop audit](docs/evidence/cp3/collector-interruption/budget-stop-audit.json)
-and [partial campaign archive](docs/evidence/cp3/campaign/README.md).
+The [original matrix](docs/evidence/cp3/final-campaign/original/matrix.md) retains
+**321 PASS** (105/114/102). The [corrected matrix](docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md)
+has **322 PASS**: all nine B5.4 observations were checked uniformly, changing only
+baseline B5.4 repeat 2 from FAIL to PASS. The other 342 records and every raw/event/
+manifest file remain unchanged; no scored failure was retried. See the
+[audit](docs/evidence/cp3/final-campaign/corrected/audit.json),
+[independent original audit](docs/evidence/cp3/final-campaign/independent-audit-original.json),
+[independent corrected audit](docs/evidence/cp3/final-campaign/independent-audit-corrected.json)
+and [final evidence guide](docs/evidence/cp3/final-campaign/README.md).
 
-[Collector interruption and recovery](docs/evidence/cp3/collector-interruption/recovery-applied.json)
-preserve the original frozen results and record three already-started cancelled
-attempts as FAIL without retries. Continuation uses the same frozen source and
-first wrote a derived ledger to `results/cp3/campaign-20261201-resumed`. Current
-output is `results/cp3/campaign-20261202-authorized200`, log
-`/tmp/project-a-cp3-authorized200.log`. The [versioned external budget adapter](docs/evidence/cp3/authorized-continuation/prepare.json)
-keeps the measured frozen source unchanged and carries **96,415,844** prior charge;
-see [actual start](docs/evidence/cp3/authorized-continuation/start.json). The
-[completion plan](docs/cp3-plan.md) also tracks matrix/basis analysis and defense.
-Historical checkpoint-2 measurements below describe their original revisions,
-before conversation storage. Offline analytics do not establish live quality.
-Preparation passed **301 Fedora tests**; the separately frozen Ubuntu acceptance
-passed **291 tests and 15/15 integration steps**, including history restart,
-39/39 synthetic and 9/9 recorded tasks. See [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
-The campaign controller was added after that integration snapshot and has separate
-unit coverage; the tested runtime/policy files are unchanged.
+Reported scored usage is **6,290,231 tokens**, with 26 uncertain-usage attempts.
+Conservative charge is **110,245,813/200,000,000**, not actual provider consumption.
+The earlier 100-million stop at 288/351 and explicit 200-million authorization remain
+historical evidence. The controller finished with exit 1 because failed cases are
+retained; [all 117 final-cohort sessions are closed and resources released](docs/evidence/cp3/final-campaign/resources.json).
+[Selection deployment](docs/evidence/cp3/final-campaign/selected-policy-deployment.json)
+is confirmed separately after the campaign: only harness was recreated; source/
+images/model/limits match the frozen manifest, with zero generation requests.
 
-The latest [MAIN client-fix validation](docs/evidence/cp3/current-validation/client-fix-validation.json)
-passed **330/330 offline tests**, including four regressions for stopping event
-retries when the SSH helper is confirmed dead. This later MAIN-only client fix
-is not part of the frozen `2d13990` CLI used by the live experiment; its quality
-or latency is not measured by that matrix. The earlier 301/291 checks remain
-separately versioned evidence, not a new GitHub CI result.
+Latest [MAIN offline validation](docs/evidence/cp3/current-validation/authorized200-offline.json):
+**336/336 PASS in 73.695 s**. Preparation 301 and the separate Ubuntu acceptance
+**291 tests, 15/15 integration steps and cleanup PASS** retain their own source
+scopes: [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
+Synthetic39/39 and recorded9/9 validate infrastructure, not live-model quality.
+The measured frozen `2d13990` CLI retains the old watch behavior; the later MAIN
+client guard and UI were tested separately and are not measured by this matrix.
+No new GitHub CI run or actual user GUI demonstration is claimed.
 
 ## Historical checkpoint 1 and 2 evidence
 

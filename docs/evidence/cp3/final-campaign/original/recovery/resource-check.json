@@ -1,0 +1,21 @@
+{
+  "workspaces": [
+    {
+      "workspace": "remote-0ab0800d6df94ea4abd3ce179083e6f3",
+      "remaining_container_ids": [],
+      "mount_present": false
+    },
+    {
+      "workspace": "remote-91afd6dc9a014940b366bd61d62a7a31",
+      "remaining_container_ids": [],
+      "mount_present": false
+    },
+    {
+      "workspace": "remote-d747b884003f42dd95e678144b54fcf7",
+      "remaining_container_ids": [],
+      "mount_present": false
+    }
+  ],
+  "remote_mount_helpers": 0,
+  "checked_at": "2026-12-01T23:00:41.264172+00:00"
+}

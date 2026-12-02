@@ -1,0 +1,15 @@
+{
+  "cohort_statuses": {
+    "closed": 117
+  },
+  "missing_cohort_sids": [],
+  "all_running_conversations": 0,
+  "active_command_containers": [],
+  "remaining_fuse_mounts": [],
+  "remote_mount_helpers": 0,
+  "mount_guards": 0,
+  "rclone_mounts": 0,
+  "checked_at": "2026-12-02T07:10:50.528391+00:00",
+  "read_only_proof": true,
+  "model_requests": 0
+}

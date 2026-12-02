@@ -1,0 +1,131 @@
+{
+  "version": "cp3-committed-snapshot-replay-v1",
+  "passed": true,
+  "evaluation_fingerprint": "b96805ae6e12b1ea8f17f83691d03cf196c7acaf90ed9994fb3a1db194dd6433",
+  "checker_source_sha256": {
+    "baf/additional_checks.py": "bfb244b6506ccd8d5c522e3ecc083ef0d0106bb6d23faf09ef6bed2f42421ff1",
+    "baf/observations.py": "7fe811776dd3f92cc993775410673d3f0a8584ed7162b2ee634f12865af94b8b",
+    "baf/artifacts.py": "efc82bc92b38eaf1a959aa1baa6bcfe6ef08ae8bb7ec7cfbb170e1f98a246e17",
+    "baf/json_output.py": "eaa370c817b0a37302b314e4723332758f4b23d831e23335829869b59825f0a1",
+    "baf/additional_cases.py": "1a9082717efb141248cc0facc955622e3e0c9908e76f13832d9ac78266e7aa6f",
+    "scripts/regrade_cp3_observations.py": "133655e23ba75db195dd38269785520b383e0ec1be4587116db985435f1ae2c7"
+  },
+  "snapshot_inputs_validated_before_any_tempwrite": true,
+  "allowed_snapshot_filenames": [
+    "answer.json",
+    "probe.py"
+  ],
+  "max_utf8_bytes_per_file": 65536,
+  "regraded": 9,
+  "regraded_matches_corrected": 9,
+  "unchanged_other_records": 342,
+  "runtime_failures_preserved": 1,
+  "unsafe_filenames_rejected": [
+    "../escape.py",
+    "/tmp/escape.py",
+    "nested/probe.py"
+  ],
+  "checks": [
+    {
+      "pair_label": "custom-baseline+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 1,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-baseline+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 2,
+      "original_pass": false,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-baseline+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 3,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-plan-execute+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 1,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-plan-execute+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 2,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-plan-execute+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 3,
+      "original_pass": false,
+      "replayed_pass": false,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 1,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    },
+    {
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 2,
+      "original_pass": false,
+      "replayed_pass": false,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": true
+    },
+    {
+      "pair_label": "custom-verify-final+deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "task": "B5.4",
+      "repeat": 3,
+      "original_pass": true,
+      "replayed_pass": true,
+      "matches_committed_corrected": true,
+      "runtime_failure_preserved": false
+    }
+  ],
+  "historical_workspaces_read": false,
+  "candidate_executions": 0,
+  "model_calls": 0,
+  "docker_calls": 0,
+  "network_calls": 0,
+  "input_mutations": 0,
+  "input_sha256": {
+    "corrected/snapshots.json": "62d9c671312aa873fb8507088a1115765bccb436aec30e74c108d17717dc8167",
+    "corrected/corrected.jsonl": "123001a1975a7f78887a78207a6ec52ce763e3248e7cb7e7b732ad1b2d2fa5f6",
+    "corrected/audit.json": "43cc92e11f705493f438f7df18a6fd193f54563d9f619a63c0dfebead1d6227b",
+    "original/baseline.jsonl": "3587c3d8b541414e3c026bb533d52e6a22324ae37b3474486a010a36c8988cb3",
+    "original/baseline.events.jsonl": "e65f1b3b0cd44cb3e1bff5d0690cd3f249a34d8a1fe845e6b3c199b9380d0ed5",
+    "original/plan-execute.jsonl": "95f9e8340ff2b96d0fc258f7225fcb2738eb6a63bca96492d97ce4d95f796ab3",
+    "original/plan-execute.events.jsonl": "cd7b7022feca85281f6e1753ce6db056dafd3c39f806333e7868940c15583557",
+    "original/verify-final.jsonl": "7b1cbfe2c4a4d6aabea20924aa04bc5988468c842406fbcf48ece08617964680",
+    "original/verify-final.events.jsonl": "2447f9100613c11ea92517cd9650d2cc8136fb035a32e060385ff59825852ace",
+    "original/manifests/baseline.json": "56ea9c48426baa410ff40b2eee1cff3047107e7ba5218bc1ec139a1e921aec1e",
+    "original/manifests/plan-execute.json": "67428cf7dc12ef82a972eada3127fa5a93865699ccf0add2de233e255ac9b962",
+    "original/manifests/verify-final.json": "33f9485df3555972649453368e9a905ea307fe3a46cfa07406df423f43890a3e"
+  }
+}

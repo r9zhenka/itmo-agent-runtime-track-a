@@ -13,6 +13,12 @@ import base64,hashlib,json,os,sys
 value=json.load(sys.stdin)
 secrets={key:os.environ[key].encode() for key in value['labels'] if os.environ.get(key)}
 if len(secrets)!=len(value['labels']): raise SystemExit('Missing required service secret')
+if 'CLIENT_TOKEN' in secrets:
+    extras=json.loads(os.getenv('CLIENT_IDENTITIES_JSON') or '{}')
+    if not isinstance(extras,dict): raise SystemExit('Invalid extra identity configuration')
+    for index,token in enumerate(extras.values()):
+        if not isinstance(token,str) or not token: raise SystemExit('Invalid extra identity token')
+        secrets['CLIENT_IDENTITIES_JSON['+str(index)+']']=token.encode()
 matches=[]
 for name,encoded in value['files'].items():
     data=base64.b64decode(encoded,validate=True)
@@ -68,6 +74,21 @@ def main():
     proc=subprocess.run(['ssh','-F',args.ssh_config,'-T','-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=10',args.ssh_host,command],input=payload,capture_output=True,timeout=420)
     if proc.returncode: raise SystemExit('Remote secret review failed; output withheld')
     report=json.loads(proc.stdout)
+    local_secrets={}
+    local_env=repo/'.env'
+    if local_env.exists():
+        if local_env.is_symlink(): raise ValueError('Refuse symlink private env')
+        config={}
+        for line in local_env.read_text().splitlines():
+            key,sep,value=line.partition('=')
+            if sep: config[key.strip()]=value.strip().strip("\"'")
+        for key in ('CLIENT_TOKEN','INTERNAL_TOKEN','LLM_API_KEY'):
+            if config.get(key): local_secrets[key]=config[key].encode()
+        for index,token in enumerate(json.loads(config.get('CLIENT_IDENTITIES_JSON') or '{}').values()):
+            if isinstance(token,str) and token: local_secrets['CLIENT_IDENTITIES_JSON['+str(index)+']']=token.encode()
+    local_matches=[{'path':name,'secret_label':key} for name,data in blobs.items() for key,value in local_secrets.items() if value in data]
+    report['reports'].append({'role':'fedora-private-env','files_scanned':len(blobs),'secret_labels_checked':sorted(local_secrets),'matches':local_matches})
+    report['local_env_checked']=local_env.exists()
     for name,digest in hashes.items():
         if hashlib.sha256((repo/name).read_bytes()).hexdigest()!=digest: raise ValueError('Publication file changed during review: '+name)
     report.update({'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':len(blobs),'artifact_bytes':sum(map(len,blobs.values())),'artifact_sha256':hashes,'private_env_excluded':True,'user_unrelated_paths_excluded':True,'api_key_remained_on_vm':True,'output_excluded_to_avoid_self_hash_cycle':str(output.relative_to(repo))})

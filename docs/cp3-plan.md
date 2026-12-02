@@ -1,10 +1,14 @@
 # План завершения ЧП3
 
-Это рабочий план, а не отчёт об уже выполненных экспериментах. Исторические
-результаты ЧП2 не подменяют новую сравнительную кампанию. Текущий итог определяется
-по фактическим manifest/JSONL и материалам защиты, а не по наличию этого файла.
+План выполнен в части реализации, 351 live attempts, uniform-аудита и выбора пары.
+[Финальный отчёт](cp3-report.md), [архив](evidence/cp3/final-campaign/README.md)
+и [ADR 0012](adr/0012-final-harness-selection.md): **plan-execute +
+`deepseek-ai/DeepSeek-V4.1-Flash-1017`**, corrected 114/117 против 106/117 baseline
+и 102/117 verify. Deployment подтверждён [отдельно](evidence/cp3/final-campaign/selected-policy-deployment.json).
+Личная устная репетиция и фактический GUI-показ этим не подтверждаются; push
+требует отдельного разрешения. Ниже сохранены метод и последовательность работы.
 
-## Обязательная работа
+## Последовательность выполненной работы и финального review
 
 1. Проверить доступ к Ubuntu, Docker/FUSE, провайдеру и доступным моделям.
 2. Добавить SQLite-историю переписок разных HTTP-пользователей: постоянное
@@ -35,16 +39,20 @@
 Это верхний предел всей кампании, не целевой расход. Неизвестный usage после
 ошибки провайдера не следует считать нулевым.
 
-**Текущий статус: running_authorized200.** Продолжение запущено
-`2026-12-02T05:57:43Z`, unit `project-a-cp3-authorized200-20261202.service`:
-[start proof](evidence/cp3/authorized-continuation/start.json).
-Новый output — MAIN `results/cp3/campaign-20261202-authorized200`, лог
-`/tmp/project-a-cp3-authorized200.log`. Запланированы только 63 ранее never-started
-слота; все 288 старых записей, FAIL и charge 96 415 844 сохранены.
-[Внешний budget adapter](evidence/cp3/authorized-continuation/prepare.json)
-версионирует новый cap, не меняя измеряемый frozen source `2d13990` / `e7d5074d…`.
-Полный итог, uniform-аудит B5.4 и [ADR выбора](adr/0012-final-harness-selection.md)
-ожидают завершения 351; победитель пока не выбран.
+**Итог: complete 351/351.** Разрешённое продолжение 63 previously never-started
+слотов завершено; исходные 288 записей и FAIL не пересоздавались. Unit exit 1
+означает полный сбор с сохранёнными неудачами, не прерывание контроллера.
+[Resources](evidence/cp3/final-campaign/resources.json) подтверждает 117 закрытых
+финальных сессий и отсутствие command containers/helpers/guards/FUSE/rclone.
+Reported scored tokens 6290231, uncertain usage 26; conservative charge 110245813
+при разрешённом cap 200M не является фактическим provider consumption.
+
+Uniform B5.4 audit охватил все 9 попыток: baseline B5.4#2 FAIL→PASS,
+321→322 PASS суммарно, 342 остальные записи неизменны. [Исходная](evidence/cp3/final-campaign/original/matrix.md)
+и [исправленная](evidence/cp3/final-campaign/corrected/corrected-matrix.md) матрицы
+сохранены отдельно; [audit](evidence/cp3/final-campaign/corrected/audit.json)
+не делает новых модельных/контейнерных запусков. Подробные метрики и confounds —
+в [отчёте](cp3-report.md). История 100M stop/200M authorization остаётся в архиве.
 
 ## Три алгоритма с общей моделью
 
@@ -141,7 +149,7 @@ policy допускается только при неуспешном запу�
 
 ## Анализ
 
-После scored прогонов:
+Анализ полного сохранённого набора без новых LLM-запросов:
 
 ```bash
 python3 -m scripts.cp3_experiment analyze \

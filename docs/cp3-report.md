@@ -1,52 +1,41 @@
-# ЧП3: эксперимент и итоговый отчёт
+# ЧП3: итоговый эксперимент и выбор пары
 
-**Статус: running_authorized200.** Пользователь явно разрешил cap
-**200 млн токенов** `2026-12-02T05:46:40Z`: [подтверждение](evidence/cp3/budget-authorization-200m.json).
-Продолжение запущено **2026-12-02T05:57:43Z**: unit
-`project-a-cp3-authorized200-20261202.service`, [доказательство старта](evidence/cp3/authorized-continuation/start.json).
-Запланированы только **63 ранее не запускавшихся слота**. Сохранён исторический
-стоп при cap 100 млн: exit 2,
-**288/351 наблюдений**. Исходные FAIL не повторяются, предыдущий расход и резервы
-не обнуляются. Полного завершения ЧП3 и финального выбора пары пока нет;
-частичная матрица не заменяет требуемый полный эксперимент.
+**Завершено 351/351 live attempts**: 39 задач × 3 повтора × 3 policy на
+`deepseek-ai/DeepSeek-V4.1-Flash-1017`. Выбрана **plan-execute + эта точная модель**:
+после равномерного аудита **114/117**, baseline 106/117, verify-final 102/117.
+Решение принято в [ADR 0012](adr/0012-final-harness-selection.md). Это выбор по
+наблюдаемому качеству в данной кампании; provider/API, time-order, concurrency
+и budget confounds не позволяют объявить причинное превосходство алгоритма.
 
-Замороженная кампания ранее пережила SIGTERM сборщика: три начатые отменённые
-попытки восстановлены как FAIL без повторной генерации. Все ошибки сохранены;
-равномерная коррекция B5.4 отложена до завершения 351 и аудита всех девяти наблюдений.
-Этот отчёт фиксирует метод и фактический неполный срез, без окончательного score
-или победителя.
+| Policy | Исходные PASS /117 | После аудита /117 | C1–C4 /12 | Reported tokens | Unknown usage runs |
+|---|---:|---:|---:|---:|---:|
+| baseline |105|106 (90.60%)|9|1363705|9|
+| plan-execute |114|114 (97.44%)|12|1759716|2|
+| verify-final |102|102 (87.18%)|11|3166810|15|
 
-Новый campaign ID: `cp3-20261201-frozen`. Замороженный commit:
-`2d13990fa9928a7e084d1b8b15c8f4934db7d12a`. Запуск выполняется из
-`/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990`:
-source-файлы этого worktree защищены от записи, результаты сохраняются отдельно.
-Обновления GUI в пользовательском рабочем дереве не входят в этот snapshot:
-измеряются неизменные benchmark CLI, harness и policies из указанного commit.
-Позднее исправление `RemoteClient.event_batch()` также находится только в основном
-дереве и не входит в измеряемый CLI. Документация может дополняться во время
-прогонов, измеряемый код не меняется.
+[Исходная matrix](evidence/cp3/final-campaign/original/matrix.md) содержит 321 PASS,
+[corrected matrix](evidence/cp3/final-campaign/corrected/corrected-matrix.md) — 322.
+[Uniform audit](evidence/cp3/final-campaign/corrected/audit.json) проверил все 9 B5.4;
+только baseline B5.4#2 изменился FAIL→PASS. Остальные 342 записи, runtime failures
+и исходные raw/events/manifests сохранены, повторной генерации/исполнения нет.
+Независимые [original](evidence/cp3/final-campaign/independent-audit-original.json)
+и [corrected](evidence/cp3/final-campaign/independent-audit-corrected.json) аудиты
+подтверждают 351 unique attempts, полное покрытие и совпадение метрик.
 
-После reconciliation исходный каталог `results/cp3/campaign-20261201-frozen`
-в этом worktree оставлен неизменным. Первое продолжение писало в MAIN
-`results/cp3/campaign-20261201-resumed`; campaign ID и frozen source те же.
-Предыдущее продолжение было запущено `2026-12-01T23:05:48Z` пользовательским unit
-`project-a-cp3-resumed-20261201.service`, лог `/tmp/project-a-cp3-resumed.log`.
-Это не повтор уже учтённых попыток: запускаются только ранее не начатые слоты.
-[Фактическая команда и preflight первого продолжения](evidence/cp3/collector-interruption/resume-unit.json).
+[Полный архив](evidence/cp3/final-campaign/README.md),
+[подробные метрики](evidence/cp3/final-campaign/final-metrics.md),
+[разбор](evidence/cp3/final-campaign/full-review.md) и
+[снимки candidate artifacts](evidence/cp3/final-campaign/candidate-artifacts.md)
+дают пути к проверяемым данным. [Cleanup](evidence/cp3/final-campaign/resources.json):
+117 финальных сессий closed, активных conversations/containers/helpers/guards/
+rclone/FUSE нет. [Exit 1 контроллера](evidence/cp3/final-campaign/unit-exit.json)
+означает полный сбор с сохранёнными FAIL, а не незавершённую кампанию.
 
-После стопа при cap 100 млн новый output — MAIN
-`results/cp3/campaign-20261202-authorized200`; лог `/tmp/project-a-cp3-authorized200.log`.
-[Подготовка](evidence/cp3/authorized-continuation/prepare.json) фиксирует byte-exact
-префиксы всех 288 прежних записей и перенос charge **96 415 844**. Внешний
-версионированный `scripts/cp3_authorized_continuation.py` применяет новый разрешённый
-cap; измеряемый source commit `2d13990` и fingerprint `e7d5074d…` не менялись.
-Это изменение контроллера авторизации, не новая версия измеряемого harness/CLI.
-
-Опорные материалы: [архитектура](cp3-architecture.md), [план](cp3-plan.md),
-[дизайн эксперимента — ADR 0011](adr/0011-harness-comparison.md),
-[каталог БАФ](baf.md), [свои задачи](baf-additions.md),
-[происхождение evidence](evidence/cp3/README.md),
-[рассказ](cp3-defense.md), [самопроверка](cp3-self-check.md).
+[Deployment выбранной policy](evidence/cp3/final-campaign/selected-policy-deployment.json)
+подтверждён `2026-12-02T07:13:06Z`: изменён только HARNESS_POLICY, пересоздан только
+harness, source/images/model/лимиты совпадают с frozen manifest, generation calls 0.
+Это отдельное операционное действие после измерений. MAIN проверен 336 offline
+тестами; Ubuntu 291/15 steps — отдельная приёмка, не новая CI или устная репетиция.
 
 ## Вопрос эксперимента и три пары
 
@@ -89,22 +78,14 @@ DeepSeek 4.1/4.0 Flash разрешены явно; на этом основан
 остаётся отдельным и не заменяет новую проверку. Provider model ID также не
 является независимым доказательством используемых им весов.
 
-## Замороженные источники и manifests
+## Замороженные источники и версии оценки
 
-Manifests созданы перед scored-попытками в
-`results/cp3/campaign-20261201-frozen/manifests/{baseline,plan-execute,verify-final}.json`.
-Public config находится в `results/cp3/config.json`; `.env` в manifest не входит.
-В resumed output manifests и исходные raw/events перенесены без изменения
-исходных байтов. На границе recovery к verify-final добавлены три восстановленных
-наблюдения; затем дописывались только ранее не начатые попытки.
-[Recovery audit](evidence/cp3/collector-interruption/recovery-applied.json)
-сохраняет исходные SHA256 и границу этого продолжения.
-В подготовленном [архиве кампании](evidence/cp3/campaign/README.md) сохранены все
-288 результатов, полученные события, manifests и [частичная матрица](evidence/cp3/campaign/matrix.partial.md).
-[JSON матрицы](evidence/cp3/campaign/matrix.partial.json) и
-[независимый аудит](evidence/cp3/campaign/independent-audit-partial.json) воспроизводят
-срез остановленного output без новых модельных запусков.
-Полнота архива наблюдений не означает, что получены все запланированные 351 попытка.
+Campaign ID `cp3-20261201-frozen`, commit
+`2d13990fa9928a7e084d1b8b15c8f4934db7d12a`. Source worktree
+`../.cp3-frozen-2d13990` защищён от записи. [Public config](evidence/cp3/final-campaign/original/config.json)
+и [manifests](evidence/cp3/final-campaign/README.md) созданы до scored прогонов.
+Source allowlist не содержит `.env`, пользовательские workspaces или текст отчёта.
+Различие policy объявлено заранее, остальная конфигурация зафиксирована.
 
 | Поле baseline manifest | SHA256 fingerprint |
 |---|---|
@@ -114,17 +95,18 @@ Public config находится в `results/cp3/config.json`; `.env` в manifes
 | Environment | `885d870420654a7008f5bbe212ec33533635558e576ed82f3434982d0fd3f937` |
 | Baseline manifest | `483c5d1dddbf3b6a4c0050348f97aa425ac34d48a4eecc51cfa7822a0b9084cb` |
 
-Точный набор source-файлов и их отдельных SHA256 хранится в `source_hashes`
-каждого manifest. Это allowlist кода, схем, fixtures/recordings и Docker configs;
-он не включает пользовательские workspaces, `.env` и изменяемый текст отчёта.
-Различие `harness.config.policy` объявлено заранее; остальная среда одинакова.
+Финальный [original archive](evidence/cp3/final-campaign/original/archive-sha256.json)
+сохраняет raw/events/manifests/config/budget/pilots/recovery/authorization как байты.
+Переносы между output-каталогами сохраняют исходные префиксы; новые строки — только
+ранее не запускавшиеся слоты. Budget adapter изменил разрешённую границу контроллера,
+не измеряемый runtime/harness/CLI. Fingerprints проверяют согласованность данных,
+но не являются удалённой аттестацией исполнения или доказательством весов модели.
 
-[scripts/cp3_experiment.py](../scripts/cp3_experiment.py) проверяет сравнимость,
-различие действительных пар, source snapshot и привязку raw records к manifest.
-[scripts/cp3_campaign.py](../scripts/cp3_campaign.py) проверяет публичные факты
-удалённого runtime при переключении policy. Fingerprints связывают наблюдения
-с декларациями и выявляют подмену/несогласованность, но не являются удалённой
-аттестацией исполнения или доказательством весов провайдера.
+Поздние GUI-изменения и MAIN `RemoteClient.event_batch()` guard не вошли в frozen
+benchmark. Поэтому ни UX нового интерфейса, ни эффект guard нельзя приписать
+этой live-матрице. Серверный final/closed не восстанавливает отсутствующий OS exit
+старого SSH-helper. [Отдельные client tests](evidence/cp3/current-validation/client-fix-validation.json)
+проверяют условие подтверждённо умершего процесса, не меняя исторические FAIL.
 
 ## Общая среда и бюджет
 
@@ -138,7 +120,7 @@ Public config находится в `results/cp3/config.json`; `.env` в manifes
 | Run deadline | Настроенный дедлайн 600 секунд; не строгий предел полного wall-clock времени |
 | Tool deadline | До 30 секунд и не больше оставшегося run time |
 | Provider timeout | 90 секунд |
-| Параллелизм | Три независимых сессии внутри одной policy |
+| Параллелизм | Максимум 3 независимых сессии внутри одной policy; actual scheduling ограничен budget headroom |
 | Порядок policies | baseline → plan-execute → verify-final |
 | Транспорт | Fedora exporter → SSH → Ubuntu rclone/FUSE → `/work` |
 | Command sandbox | 1 CPU, RAM 256 MiB, 64 PIDs, tmpfs 64 MiB |
@@ -165,6 +147,10 @@ Run deadline проверяется между операциями и посл�
 начатый model RPC и очистка имеют отдельные таймауты и могут завершиться после
 дедлайна; полное wall-clock время не ограничено строго 600 секундами.
 
+Перед стопом 100M scheduling guard снижал actual concurrency verify из-за
+оставшегося headroom; после разрешения 200M запас восстановился. Поэтому
+настроенный максимум 3 не означает постоянные три одновременные попытки.
+
 Равенство верхней границы не означает равный фактический расход: plan и verify
 используют те же 16 обращений и оставляют меньше ходов execution. Этот компромисс
 является частью эксперимента. Фазы видны в `model.phase`/`harness_policy`, итоговые
@@ -176,28 +162,34 @@ Run deadline проверяется между операциями и посл�
 неизвестном usage, включая headroom на in-flight runs. Usage без отчёта провайдера
 не становится нулём; это ограничение наблюдаемой стоимости, а не точный счёт биллинга.
 
-### Фактическая остановка по guard
+## Финальные метрики и цена решения
 
-[Независимый аудит](evidence/cp3/collector-interruption/budget-stop-audit.json)
-на `2026-12-01T23:59:56Z` фиксирует **96 415 844 / 100 000 000** conservative charge
-и **3 584 156** headroom. Следующая попытка требует резерв **4 000 000**, поэтому
-контроллер штатно отказался её начинать и завершился с exit 2. Это остановка
-планировщика по бюджету, а не утверждение, что провайдер потратил 96 млн токенов.
+Все 351 scored attempts сообщают 6290231 токен; usage uncertain у 26 попыток.
+С учётом ранних CP3 manual/pilots/aborted series известно 6631228 токенов.
+Это нижняя граница reported usage, а не точный счёт провайдера.
+[Независимый бюджетный аудит](evidence/cp3/final-campaign/independent-audit-original.json)
+подтверждает conservative charge **110245813/200000000**, headroom 89754187.
+Резервы при неизвестных/in-flight ответах не сняты; charge не равна расходу.
 
-Сообщённый scored usage — **4 402 412 токенов**. Вместе с ранее учтёнными пилотами,
-ручным pilot и прерванной ранней серией в контуре ЧП3 известно **4 743 409**.
-При неполном usage это нижняя граница наблюдаемого расхода. Большая разница с
-charge обусловлена консервативными резервами, которые не сняты и не уменьшены.
-[Разбор неизвестного usage](evidence/cp3/collector-interruption/budget-analysis.md)
-не установил основания считать потерянные ответы бесплатными или подменять
-reserve меньшим числом.
+| Policy | PASS по повторам /39 | Population σ/range,п.п. | Generation median/p95,s | Duration median/p95,s | Timing N |
+|---|---|---|---|---|---:|
+| baseline |36,35,35|1.209 /2.564|70.923 /230.733|72.179 /236.841|117|
+| plan-execute |38,38,38|0 /0|107.109 /245.393|110.150 /246.167|117|
+| verify-final |34,35,33|2.094 /5.128|149.417 /409.816|150.362 /414.032|114|
 
-После этого snapshot пользователь ответил «Да» на увеличение cap до **200 млн**
-`2026-12-02T05:46:40Z`: [авторизация](evidence/cp3/budget-authorization-200m.json).
-Новый unit запущен `2026-12-02T05:57:43Z` для 63 never-started слотов с теми же
-frozen source, исходными FAIL, charge и резервами. [Start proof](evidence/cp3/authorized-continuation/start.json)
-фиксирует фактическую команду; исторические stop-аудиты не переписываются. Частичный результат и работающий runtime
-не означают полного выполнения A-11.
+Таблица использует corrected scores. Generation заканчивается до независимого
+grading; duration включает grading/cleanup. Для трёх восстановленных verify
+попыток клиентское время не было сохранено, N=114, его не подменяли серверным.
+Три повтора не дают статистической значимости; nearest-rank p95 при N=3 — максимум.
+B1–B9/C1–C4, все repeat rates и модельные/tool counters опубликованы в
+[матрице](evidence/cp3/final-campaign/corrected/corrected-matrix.md) и
+[metrics](evidence/cp3/final-campaign/final-metrics.md).
+
+Plan дал 8 дополнительных наблюдаемых успехов относительно corrected baseline,
+12 относительно verify; все его повторы 38/39, все C1–C4 прошли. Цена относительно
+baseline — больше reported tokens (1.760M против 1.364M) и выше median duration
+(110.150 s против 72.179 s). Ранние API failures уменьшают reported cost baseline,
+поэтому это не точное сравнение стоимости одинаково завершённой работы.
 
 ## Набор задач и метод оценивания
 
@@ -218,249 +210,97 @@ Scored результаты — только `provider=live`. Synthetic replay �
 При прерывании controller оставляет lock; сначала сверяются in-flight эффекты
 и платные попытки, затем решается вопрос безопасного продолжения.
 
-## Пилоты, остановка и расход вне новой scored-кампании
+## Свойство базиса и C1–C4
 
-Шесть пилотов B1.1/B6.1 для трёх policies завершились **6/6 PASS**,
-**85 660 сообщённых токенов**. Они скопированы без изменения в
-`results/cp3/campaign-20261201-frozen/pilot/` и учитываются отдельно от scored.
-Более ранний ручной baseline pilot потребовал **6 757** токенов: все семь
-предварительных запусков вместе — **92 417**, они не входят в новые 351 попытку.
-Успех простых пилотов не является основанием выбрать победителя.
+| Composite | Разложение | Baseline /3 | Plan /3 | Verify /3 |
+|---|---|---:|---:|---:|
+| C1: bugfix | B2→B1→B7→B4→B5 |2|3|3|
+| C2: расходы | B2→B8→B7→B3 |3|3|2|
+| C3: код и тесты | B1→B6→B5→B4 |1|3|3|
+| C4: уведомление | B2→B8→B7→B9→B3 |3|3|3|
 
-Первоначальная `cp3-20261201` остановлена после 17 строк: 14 исходных PASS и три
-отклонения source guard. Во время её выполнения в общем рабочем дереве менялись
-`client/desktop.py` и появился `client/presentation.py`, что нарушило заранее
-зафиксированный snapshot, даже при неизменном harness. Три отклонённые строки
-B2.2#2, B2.3#2, B2.2#3 имеют правильные файлы и успешный финальный outcome;
-их `pass=false` означает integrity failure, а не семантическую ошибку модели.
+Для plan C2/C4 все участвующие B-группы и C прошли: статус
+`compatible_on_tested_tasks`. Для plan C1/C3, всех baseline и verify композиций
+`basis_not_perfect`: хотя C может пройти, нужные B неидеальны. Контрпример
+«все B прошли, C упала» не наблюдался. Это совместимость на фиксированном наборе,
+не доказательство универсального базиса. Повторы разных задач не составляют
+одну причинную цепочку, вероятности БАФ не перемножаются без независимости.
+[Полный разбор](evidence/cp3/final-campaign/full-review.md) сохраняет причины отказов.
 
-[Исходные 17 строк](evidence/cp3/aborted-gui-change/baseline.jsonl),
-[события](evidence/cp3/aborted-gui-change/baseline.events.jsonl), manifests/budget
-сохранены без изменения байтов. [Аудит трёх отклонений](evidence/cp3/failure-notes-draft.md)
-отделяет output correctness от source integrity.
-[Reconciliation](evidence/cp3/aborted-gui-change/reconciliation.json) фиксирует
-решение: **все 17 исключены из новой матрицы, целиком перезапускаются все 351
-попытка**, а не только неудачные задачи. Старые PASS также не переносятся.
-Остановка не используется для выборочного улучшения исходных вердиктов.
+## Разбор успехов, ошибок и артефактов
 
-Прерванная scored-часть израсходовала **248 580** сообщённых/charged токенов.
-Новый `initial_charged=255337` включает её и ручной pilot `6757`; шесть скопированных
-пилотов controller считает отдельно как `85660`. Итого до новых scored-попыток
-в глобальном контроле бюджета учтено **340 997 токенов**. Исторический расход
-не удаляется и не подмешивается в scored-метрики новой кампании.
+- Plan успешно завершил все C1–C4 (12/12), включая независимую проверку кода
+  в C1/C3. Агент не видит hidden expected outputs; публичный test log не заменяет grader.
+- Baseline B4.4#3 записал правильный INI побайтно, но исчерпал 16 model calls
+  до final. [Трейс](evidence/cp3/step-limit-trace-draft.md) отделяет semantic artifact
+  correctness от end-to-end FAIL; верный файл сам по себе не исправляет run.
+- Baseline C1#1 показал `Ran 2 tests/OK`, но тот же tool result имел exit 127.
+  Это не false-negative только из-за stderr/формата. [Разбор](evidence/cp3/c1-trace-draft.md)
+  сохраняет FAIL; точные аргументы команды не архивировались и не выдуманы.
+- B5.4#2 baseline был отклонён узким парсером наблюдения. Все9 попыток
+  проверены единообразно как данные; лишь эта одна меняет вердикт. Audit не
+  затрагивает timeout/provider/collector failures, не выполняет новый код и не вызывает LLM.
+- Три collector interruptions остаются внешним end-to-end confound, API/timeout/
+  transport ошибки — не повод удалять строки. [Full review](evidence/cp3/final-campaign/full-review.md)
+  и отдельные трейс-разборы связывают диагнозы с имеющимися событиями.
 
-## Прерывание collector и продолжение без ретраев
+[Candidate snapshot](evidence/cp3/final-campaign/candidate-artifacts.md): 54 code attempts,
+216 артефактов, 212 прочитаны, 4 отсутствуют. [JSONL](evidence/cp3/final-campaign/candidate-artifacts.jsonl)
+содержит bounded bytes/hashes/read errors после закрытия ресурсов. Это текущие
+данные, а не историческая аттестация файлов при grading: исходный grader не сохранял
+source SHA. Кандидаты при архивировании не исполнялись и не импортировались.
 
-Сборщик исходной frozen-кампании получил SIGTERM (exit 143 около
-`2026-12-01T22:51:21Z`). Кто отправил сигнал, аудит не устанавливает.
-На момент остановки в исходных файлах сохранены 117 baseline-попыток
-(105 исходных PASS), 117 plan-execute (114 исходных PASS) и 23 verify-final
-(22 исходных PASS). Это промежуточные исходные вердикты, не итоговая матрица
-и не результаты после какой-либо коррекции чекеров.
+## Выбор и deployment
 
-Ещё три реально начатые verify-final-сессии отсутствовали в ledger, но имели
-единственный серверный финал `cancelled`. По существующим run IDs дочитаны
-**полные SSE events**, без новых create/send или модельных запросов. Они добавлены
-как **FAIL/transport** с пометкой `collector_sigterm` в производную копию:
-B3.2 repeat 3 и две B3.3 с новыми учётными метками repeat 1/2. Для B3.3 историческое
-соответствие сессии исходному номеру повтора и конкретному local workspace
-не установлено: новые метки назначены по `(server created_at, session_id)`,
-а не представлены как восстановленный исторический факт.
+Выбрана **custom-plan-execute + `deepseek-ai/DeepSeek-V4.1-Flash-1017`** — лучший
+наблюдаемый результат 114/117 на данном наборе и 12/12 композиций. Принимаем
+наблюдаемую дополнительную цену относительно baseline. Verify gate не гарантирует
+содержательной проверки; успешный ReadFile/команда может быть недостаточной.
+[ADR 0012](adr/0012-final-harness-selection.md) сохраняет альтернативы и ограничения;
+[ADR 0008](adr/0008-evaluation.md) закрыт в части deferred selection.
 
-[recovery-applied.json](evidence/cp3/collector-interruption/recovery-applied.json)
-фиксирует неизменность оригиналов и byte-exact prefix в продолжении. Известный
-usage трёх восстановленных попыток — **137 111 токенов**; ещё три обращения к API
-не дали полученного до отмены ответа, поэтому `usage_partial=true`, и сохранён
-дополнительный консервативный резерв **12 млн**. Это расход уже начатых попыток,
-не три новых повтора. Отсутствующие client `generation_ms`/`duration_ms` не
-синтезированы из server duration и не подставлены нулём.
+Deployment на Ubuntu подтверждён [отдельным metadata-only probe](evidence/cp3/final-campaign/selected-policy-deployment.json):
+policy plan-execute, source/images/точный model ID/параметры/лимиты совпадают
+с frozen manifest; пересоздан только harness, generation requests 0. Секреты не
+выгружались с VM. Это не дополнительный scored run и не новый GUI quality test.
 
-[Независимый аудит продолжения](evidence/cp3/collector-interruption/resume-budget-audit.json)
-на `2026-12-01T23:05:15Z` проверил 260 сохранённых наблюдений: 117 + 117 + 26.
-В verify-final на этой границе 22 PASS и 4 FAIL, оставался **91 ранее не начатый
-слот**. До старта unit были сверены все 26 verify event sidecars; продолжение
-не переисполняет сохранённые ошибки. Консервативно учтено **63 923 055 / 100 000 000**
-токенов, оставалось **36 076 945** scheduling headroom. Это снимок резервного
-учёта, не фактический расход провайдера и не текущий счётчик движущегося прогона.
+## Проверки реализации и их границы
 
-[Проверка ресурсов](evidence/cp3/collector-interruption/resource-check.json)
-зафиксировала отсутствие оставшихся контейнеров и монтирований трёх прерванных
-сессий. Измеряемые runtime/policies/source не менялись. Три внешних сбоя collector
-остаются в общей end-to-end статистике, но их нельзя интерпретировать как
-доказательство неспособности verify-final решить соответствующие БАФ.
-Они создают отдельный confound сравнения и должны быть явно названы при разборе
-итогов. Финальный выбор и выводы о качестве откладываются до сбора всех 351
-наблюдения и отдельного аудита.
+- [Ubuntu acceptance](evidence/cp3/ubuntu/summary.json): 291 offline tests,
+  15/15 integration steps и cleanup PASS на [129-file snapshot](evidence/cp3/ubuntu/source-manifest.json).
+  Проверены Docker/SSH/FUSE, watchdog/guard аварии, history restart и два owner,
+  synthetic39/39 и recorded9/9. Это отдельный инфраструктурный снимок.
+- [Подготовка Fedora](evidence/cp3-preparation/fedora-validation.json): 301 tests.
+  Позже сохранены [326 UI/checker-stage](evidence/cp3/current-validation/fedora-validation.json),
+  [330 client-fix-stage](evidence/cp3/current-validation/client-fix-validation.json).
+- Последняя MAIN [offline suite](evidence/cp3/current-validation/authorized200-offline.json):
+  **336/336 PASS, 73.695 s**, без failures/errors/skips. Включены 6 regressions
+  authorization adapter. Эта suite не выполняла Docker integration или live generation.
+- [Fake-client Tk smoke](evidence/cp3/ui/validation.json) проверил callbacks/потоки/
+  history/reconnect отдельно от модели. Он не подтверждает actual user GUI demo.
 
-## Уже выполненные проверки инфраструктуры
+Все эти scopes остаются отдельно; новый GitHub CI run или личная устная репетиция
+не заявляются. Реализация включает owner-scoped SQLite archive, но не auto-resume
+команд, full POSIX или ОС-мультитенантность общего SSH-аккаунта.
 
-[Приёмка Ubuntu](evidence/cp3/ubuntu/summary.json): **15/15 шагов PASS, cleanup PASS**.
-Включены Docker isolation, ограничение ресурсов, независимый grader, synthetic
-39/39, recorded9/9, WebDAV/SSH/FUSE, helper SIGKILL, manager/harness SIGKILL и
-сохранность SQLite/изоляция двух владельцев после фактического restart сервисов.
-Внутри этой приёмки выполнен **291 offline-тест**.
+## Воспроизведение без новых модельных вызовов
 
-[Manifest Ubuntu](evidence/cp3/ubuntu/source-manifest.json) фиксирует 129 файлов,
-SHA256 снимка `d4fe2d76f532d8b64ed8b1040d8e7508ea352420bf3060313d8547aa2f99285a`.
-Это отдельный scope fingerprint, а не другой результат хеширования manifest
-новой scored-кампании. Затем добавлены controller кампании и десять unit-тестов;
-сам runtime и policies не изменены. [Fedora validation](evidence/cp3-preparation/fedora-validation.json)
-содержит **301 offline-тест PASS**. 301 не является числом тестов Ubuntu;
-два отчёта не доказывают полный Docker/SSH запуск всех scripts одной ревизии.
-
-### Последующие проверки основного дерева: 326 и 330
-
-[UI/checker-stage validation](evidence/cp3/current-validation/fedora-validation.json)
-сохраняет **326/326 offline PASS**: к предыдущим 301 добавились шесть тестов
-пользовательского UI и 19 тестов узкой коррекции B5.4/версионированной оценки.
-Его [source scope](evidence/cp3/current-validation/source-scope.json) сохранён
-отдельно; этот отчёт не заменён более поздним запуском.
-
-Последняя [MAIN validation](evidence/cp3/current-validation/client-fix-validation.json)
-на `2026-12-01T23:28:16Z` — **330/330 offline PASS**, без пропусков: добавлены
-четыре регрессии remote event stream.
-[Scope девяти проверенных файлов](evidence/cp3/current-validation/client-fix-source-scope.json)
-включает `client/remote.py` и `tests/test_remote_events.py`. Числа 291 Ubuntu и
-301 предыдущей Fedora suite остаются привязаны к своим неизменным отчётам.
-
-В MAIN `RemoteClient.event_batch()` перед чтением HTTP проверяет владельца
-SSH-туннеля через `ensure_connected()`. Если process отсутствует или его `poll()`
-подтверждает завершение, watch получает non-retryable transport error; повторять
-HTTP к оставшемуся локальному порту до 900 секунд не требуется. При живом helper
-обычное восстановление retryable SSE и cursor сохранено. Условие мёртвого процесса
-и оба сценария проверены offline-тестами, без live-модели.
-
-**Измеряемый frozen CLI `2d13990` содержит прежнее поведение:** inherited
-`Client.watch()` мог повторять retryable HTTP-ошибки до 900-секундного watch timeout,
-не проверяя завершение SSH-helper перед очередной event batch. MAIN-исправление
-не внесено в frozen worktree или Ubuntu и не меняет текущие scored attempts.
-Задержки и отказы матрицы относятся к старому CLI; их нельзя приписывать новому
-клиенту или выдавать матрицу за измерение его исправленного поведения.
-Закрытая серверная сессия сама по себе не доказывает OS exit процесса SSH-helper:
-его фактический exit code для конкретного задержанного сбора не установлен.
-Успешный conditional regression test не восстанавливает этот отсутствующий факт.
-
-Все эти evidence не утверждают новый GitHub CI PASS, новую полную Docker-приёмку
-после client fix или финальную матрицу live-качества.
-
-## Историческая частичная матрица на стопе 100 млн: 288 из 351
-
-Фактические `results/cp3/campaign-20261201-resumed/matrix.json` и `matrix.md`
-созданы в основном дереве; JSON-срез сформирован `2026-12-02T00:00:35Z`.
-Его статус `partial`, `cp3_coverage_complete=false`. Ниже исходные вердикты,
-без ожидаемой равномерной коррекции B5.4:
-
-| Policy | Наблюдений / план | Исходных PASS | Исходных FAIL | Никогда не начаты | Сообщённые токены |
-|---|---:|---:|---:|---:|---:|
-| baseline | 117 / 117 | 105 | 12 | 0 | 1363705 |
-| plan-execute | 117 / 117 | 114 | 3 | 0 | 1759716 |
-| verify-final | 54 / 117 | 42 | 12 | 63 | 1278991 |
-
-В 12 verify-final FAIL входят три внешних collector interruptions. Они сохранены
-в end-to-end счёте и отдельно названы confound, а не объявлены ошибками модели.
-На старте разрешённого продолжения оставались 63 never-started слота третьей policy: 18 по курсовым B7/B8,
-24 по собственным B1.4–B8.4, 9 по B9 и 12 по C1–C4. Эти слоты не считаются
-наблюдёнными FAIL или PASS в этом snapshot. На момент стопа составные задачи verify-final не запускались.
-Нельзя заявлять полную проверку свойства базиса или победителя трёхпарного сравнения.
-
-Для одинаковых 18 курсовых задач B1.1–B6.3 (54 попытки каждой пары) результаты
-составляют baseline **53/54**, plan-execute **52/54**, verify-final **42/54**.
-[Разбор одинакового поднабора](evidence/cp3/campaign/partial-stop-review.md)
-сохраняет все отказы, включая три collector interruptions. Полные 114/117 и
-частичные 42/54 охватывают разные задачи; непосредственно ранжировать по ним
-пары нельзя. Даже одинаковый поднабор не устраняет различия во времени запуска,
-доступности провайдера и давлении общего бюджета.
-Все девять B5.4 пока не наблюдались, поэтому окончательная score revision не применена.
-
-Финальная таблица должна содержать B1–B9/C1–C4 для всех пар: passed/observed,
-observed/expected, три repeat rates и их population σ/range, сообщённые токены,
-unknown-usage runs, generation/duration median/p95 и N. Не считать пропущенные
-попытки наблюдёнными успехами или провалами без явного обозначения.
-
-## Свойство базиса — ожидается анализ
-
-Раздел `basis_analysis` частичной матрицы доступен, но для verify-final данных
-по участвующим группам и C1–C4 не хватает; итог трёхпарного сравнения не установлен.
-Полный анализ требует завершения разрешённого сбора и аудита.
-Разложения: C1 = B2 → B1 → B7 → B4 → B5; C2 = B2 → B8 → B7 → B3;
-C3 = B1 → B6 → B5 → B4; C4 = B2 → B8 → B7 → B9 → B3.
-
-Для каждой пары сопоставляются результаты входящих B-групп и C-задачи. Все B и C
-успешны — совместимо с гипотезой на проверенном наборе. Все B успешны, C падает —
-наблюдаемый контрпример, причину устанавливают по трейсу. Неполные данные дают
-inconclusive, не доказательство. Минимум успешности B-групп — описательная метрика,
-не причинное объяснение. Вероятности независимых БАФ не перемножаются без основания.
-
-## Разбор успехов и неудач — ожидаются полные наблюдения
-
-Будет добавлен после фактического завершения: один успешный и 2–3 характерных
-неудачных/различающихся запуска с task/repeat/session/run/trace, исходными событиями,
-инструментами и последствиями. Файлы наблюдений каждой policy:
-`results/cp3/campaign-20261201-resumed/{baseline,plan-execute,verify-final}.events.jsonl` в основном дереве; исходные frozen-файлы сохранены отдельно.
-
-Отдельно различить ошибку решения, tool/timeout/transport/provider и cleanup.
-Не диагностировать конкретную причину по одному общему сообщению ошибки и не
-восстанавливать отсутствующие аргументы/ответы модели догадкой. Все исходные
-неудачи остаются в статистике даже при последующем отдельном исправлении.
-
-## Выбор пары — решение ещё не принято
-
-Будет добавлен после фактического завершения и аудита сравнимости. Сначала
-оцениваются полнота и качество, затем цена в токенах/времени и характер отказов.
-Победитель фиксируется в отдельном итоговом ADR или обновлении provisional
-решения с сохранением истории. [ADR 0011](adr/0011-harness-comparison.md) фиксирует
-дизайн, а не заранее выбранный алгоритм. Итоговый вывод относится только к этой
-модели, версиям кода, ресурсам и фиксированному набору задач.
-
-## Воспроизведение
-
-Команды выполняются из корня frozen worktree на Fedora с Docker для независимого
-grader, с подготовленной Ubuntu VM, SSH alias `project-a-ubuntu` и настроенными
-секретами в игнорируемых `.env`. Образы/версии должны соответствовать manifest.
-Продолжение 63 ранее never-started слотов выполняется при cap 200 млн;
-его фактические команда и старт сохранены в [start.json](evidence/cp3/authorized-continuation/start.json). Блок ниже
-показывает исторические аргументы исходного frozen-старта с cap 100 млн и аналитику
-его каталога, а не команду нового продолжения. Фактическая команда предыдущего
-продолжения после SIGTERM с resumed output
-сохранена в [resume-unit.json](evidence/cp3/collector-interruption/resume-unit.json).
-Для нового эксперимента нужны новый campaign ID, config/manifests и отдельный
-output-каталог; существующие scored попытки не перезаписываются.
-
-После публикации публичный config будет доступен как
-`docs/evidence/cp3/campaign/config.json`; сейчас actual config находится в
-`results/cp3/config.json` внутри frozen worktree и содержит
-`campaign_id=cp3-20261201-frozen`.
-Его пути/адреса нужно адаптировать только вместе с новым явно зафиксированным
-экспериментом: изменение среды делает попытки несравнимыми со старой кампанией.
-Для архивной аналитики требуются исходные JSONL и manifests, но модель не вызывается.
+Открыть [архив](evidence/cp3/final-campaign/README.md) с исходными JSONL/manifests
+и [audit](evidence/cp3/final-campaign/corrected/audit.json). Analytic freeze/manifest
+проверки не доказывают исполнение на VM; фактические source/image probes сохранены
+отдельно. Для проверки только исправленной parser-оценки используются уже
+сохранённые данные, без повторной генерации или импорта кандидатов.
 
 ```bash
-cd '/home/r9zhenka/Desktop/ai talent hub/agentic_course/.cp3-frozen-2d13990'
-CP3_ARGS=(
-  --ssh-host project-a-ubuntu
-  --ssh-config "$HOME/.ssh/config"
-  --server-repo /home/bebra/itmo-agent-runtime-track-a
-  --config results/cp3/config.json
-  --output results/cp3/campaign-20261201-frozen
-  --token-budget 100000000
-  --initial-charged 255337
-)
-
-# Только если активная кампания завершена и повтор согласован как новый эксперимент.
-python3 -m scripts.cp3_campaign "${CP3_ARGS[@]}" --phase pilot
-python3 -m scripts.cp3_campaign "${CP3_ARGS[@]}" --phase run
-
-# Повторная аналитика сохранённых данных без новых обращений к модели.
-python3 -m scripts.cp3_campaign "${CP3_ARGS[@]}" --phase analyze
+python3 -B -m unittest discover -s tests -v
+python3 -m scripts.cp3_experiment analyze --help
+python3 -m scripts.regrade_cp3_observations --help
 ```
 
-`--initial-charged 255337` учитывает остановленную scored-часть и ручной pilot,
-как описано в reconciliation; controller дополнительно учитывает шесть
-скопированных пилотов из их отдельных файлов. Повторный `pilot` на этих уже
-сохранённых идентичностях не должен создавать новые модельные вызовы.
-Для нового независимого эксперимента нужен новый campaign/output и фактический
-начальный расход, а не механическое копирование этой цифры. Недостающие scored attempts в analyze
-дают неполный отчёт; отсутствие matrix не даёт права заявить завершение.
+Точные пути frozen source и input hashes зафиксированы в archive/audit. Новые
+измерения требуют отдельного output/campaign/config и соответствующего разрешения;
+существующие FAIL/байты не заменяются. Metadata-only deployment и архивирование
+не отправляли generation requests.
 
 ## Ограничения интерпретации и системы
 
@@ -490,14 +330,29 @@ python3 -m scripts.cp3_campaign "${CP3_ARGS[@]}" --phase analyze
   Docker socket доверенные. WebDAV не full POSIX; остаётся окно гонки с локальным
   редактором и границы cleanup при отказе Docker/guard/хоста.
 
-## Условия превращения черновика в итоговый отчёт
+## История эксперимента: остановки и продолжения
 
-- Получены все 351 scored attempt с проверенной live provenance и manifests,
-  анализатор показал `cp3_coverage_complete=true`.
-- Опубликованы исходные данные, config/manifests, события и матрица с учётом
-  failures/unknown usage; числа воспроизводятся указанной командой.
-- Заполнены четыре ожидающих раздела: матрица, базис, разбор, выбор пары;
-  итоговое решение отражено в ADR без переноса результатов исторической ЧП2.
-- Завершение сбора подтверждено только после разрешённого продолжения; в отчёте
-  названы дата и пределы эксперимента. Новый CI упомянут только при наличии
-  реально завершённого run.
+Это история, не текущий статус неполноты. Измеряемая кампания завершена 351/351.
+
+1. Предварительная `cp3-20261201` прервана после 17 строк из-за несовместимого
+   изменения source. Все 17 исключены из новой матрицы; [reconciliation](evidence/cp3/aborted-gui-change/reconciliation.json)
+   и исходные данные сохранены, known usage 248580 учтён, плюс manual pilot 6757.
+2. Шесть отдельных пилотов дали 85660 reported tokens; с предысторией 340997.
+   Они не подменяют scored attempts новой frozen кампании.
+3. Collector SIGTERM оставил 117 baseline, 117 plan и 23 verify. Три уже начатые
+   отменённые попытки восстановлены по существующим полным SSE как FAIL, без
+   новых create/send: [recovery](evidence/cp3/collector-interruption/recovery-applied.json).
+   Известно 137111 tokens, ещё 3 unreturned API calls сохраняют 12M резерв.
+   Для двух B3.3 новые labels 1/2 — bookkeeping, историческая привязка к repeat/workspace
+   неизвестна. Три клиентских timings не выдумывались.
+4. Первое продолжение `23:05:48Z` использовало byte-exact prefixes. При cap 100M
+   guard остановился на 288/351, charge 96415844 и headroom 3584156<4M:
+   [stop audit](evidence/cp3/collector-interruption/budget-stop-audit.json),
+   [исторический архив 288](evidence/cp3/campaign/README.md). Этот snapshot неизменен.
+5. Пользователь ответил «Да» на cap 200M `2026-12-02T05:46:40Z`:
+   [authorization](evidence/cp3/budget-authorization-200m.json). Версионированный
+   [adapter](evidence/cp3/authorized-continuation/prepare.json) перенёс charge и 288
+   записи; [unit started 05:57:43Z](evidence/cp3/authorized-continuation/start.json)
+   запустил только 63 never-started слота в `results/cp3/campaign-20261202-authorized200`.
+   Завершение с exit 1 подтвердило 351 попытку; [cleanup](evidence/cp3/final-campaign/resources.json)
+   предшествовал выбору/deployment. Исторические 100M аудиты не переписывались.
