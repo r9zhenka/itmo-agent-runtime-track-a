@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2440" height="2330" viewBox="0 0 2440 2330" role="img" aria-label="Архитектура Project A">
+<title>Project A — архитектура агентного runtime</title>
+<desc>Клиент, четыре HTTP-сервиса, watchdog, удалённая папка, Docker-сандбоксы, история, агентный цикл и независимая оценка.</desc>
+<rect x="0" y="0" width="2440" height="2330" fill="white"/>
+<defs>
+<marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#2463a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#7652b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#27815b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#b87520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-slate" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#5c7390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs><g font-family="Helvetica, Arial, sans-serif">
+<text x="60" y="86.0" font-size="46" fill="#172b4d">Project A / Agent Runtime</text>
+<text x="60" y="132.0" font-size="24" fill="#52657f">Клиент, свой харнесс и одноразовые сандбоксы — вся система на одной доске.</text>
+<text x="2020" y="83.0" font-size="19" fill="#52657f">СРЕЗ РЕАЛИЗАЦИИ</text>
+<text x="2020" y="107.69999999999999" font-size="19" fill="#52657f">01.12.2026</text>
+<path d="M60 195 L110 195" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="128" y="200.0" font-size="20" fill="#2463a6">Управление</text>
+<path d="M450 195 L500 195" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="518" y="200.0" font-size="20" fill="#27815b">Файлы</text>
+<path d="M790 195 L840 195" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="858" y="200.0" font-size="20" fill="#7652b0">Модель</text>
+<path d="M1140 195 L1190 195" fill="none" stroke="#b87520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+<text x="1208" y="200.0" font-size="20" fill="#b87520">Контроль и очистка</text>
+<path d="M1670 195 L1720 195" fill="none" stroke="#5c7390" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-slate)"/>
+<text x="1738" y="200.0" font-size="20" fill="#5c7390">Хранение</text>
+<rect x="60" y="245" width="360" height="1140" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.5" opacity="0.7" stroke-dasharray="8 7"/>
+<text x="84" y="290.0" font-size="23" fill="#2463a6">КЛИЕНТ · LINUX</text>
+<text x="84" y="320.0" font-size="17" fill="#52657f">Исходная папка остаётся здесь</text>
+<rect x="470" y="245" width="1500" height="1140" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.5" opacity="0.7" stroke-dasharray="8 7"/>
+<text x="494" y="290.0" font-size="23" fill="#5c7390">СЕРВЕР · LINUX / VM</text>
+<text x="494" y="320.0" font-size="17" fill="#52657f">Compose: 4 HTTP-сервиса + watchdog. SSH / FUSE / Docker Engine — на хосте.</text>
+<rect x="2020" y="245" width="360" height="420" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.5" opacity="0.7" stroke-dasharray="8 7"/>
+<text x="2044" y="290.0" font-size="23" fill="#7652b0">ПРОВАЙДЕР</text>
+<text x="2044" y="320.0" font-size="17" fill="#52657f">Внешняя API-модель</text>
+<rect x="495" y="335" width="1435" height="310" rx="16" fill="#ffffff" stroke="#d5ddeb" stroke-width="1.5" opacity="0.75" stroke-dasharray="8 7"/>
+<text x="515" y="363.0" font-size="16" fill="#52657f">КОНТУР ЗАПРОСОВ И МОДЕЛИ  /  JSON RPC v0</text>
+<rect x="90" y="390" width="300" height="190" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="412" width="5" height="28" rx="16" fill="#2463a6" stroke="#2463a6" stroke-width="0" opacity="1.0"/>
+<text x="124" y="434.0" font-size="26" fill="#172b4d">Desktop / CLI</text>
+<text x="112" y="466.0" font-size="15" fill="#2463a6">client/desktop.py · api.py</text>
+<text x="112" y="501.0" font-size="20" fill="#52657f">Чат, события, история</text>
+<text x="112" y="527.0" font-size="20" fill="#52657f">Выбор папки · ro / rw</text>
+<text x="112" y="553.0" font-size="20" fill="#52657f">Cancel · reconnect</text>
+<rect x="520" y="390" width="290" height="190" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.8" opacity="1.0"/>
+<rect x="538" y="412" width="5" height="28" rx="16" fill="#2463a6" stroke="#2463a6" stroke-width="0" opacity="1.0"/>
+<text x="554" y="434.0" font-size="26" fill="#172b4d">Gateway</text>
+<text x="542" y="466.0" font-size="15" fill="#2463a6">runtime/gateway.py</text>
+<text x="542" y="501.0" font-size="20" fill="#52657f">Bearer → principal</text>
+<text x="542" y="527.0" font-size="20" fill="#52657f">Владелец сессии</text>
+<text x="542" y="553.0" font-size="20" fill="#52657f">JSON RPC + SSE</text>
+<rect x="920" y="390" width="420" height="240" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="938" y="412" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="954" y="434.0" font-size="26" fill="#172b4d">Свой harness</text>
+<text x="942" y="466.0" font-size="15" fill="#7652b0">runtime/harness.py</text>
+<text x="942" y="501.0" font-size="20" fill="#52657f">Контекст и цикл модели</text>
+<text x="942" y="527.0" font-size="20" fill="#52657f">Проверка tools и аргументов</text>
+<text x="942" y="553.0" font-size="20" fill="#52657f">Policy · лимиты · один result</text>
+<text x="942" y="579.0" font-size="20" fill="#52657f">История и metadata-трейсы</text>
+<rect x="1530" y="390" width="340" height="190" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="1548" y="412" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="1564" y="434.0" font-size="26" fill="#172b4d">LLM proxy</text>
+<text x="1552" y="466.0" font-size="15" fill="#7652b0">runtime/llm_proxy.py</text>
+<text x="1552" y="501.0" font-size="20" fill="#52657f">Только здесь provider key</text>
+<text x="1552" y="527.0" font-size="20" fill="#52657f">live / replay / recorded</text>
+<text x="1552" y="553.0" font-size="20" fill="#52657f">Адаптер API · usage</text>
+<rect x="2050" y="390" width="300" height="190" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="2068" y="412" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="2084" y="434.0" font-size="26" fill="#172b4d">Модель LLM</text>
+<text x="2072" y="466.0" font-size="15" fill="#7652b0">HTTPS / chat completions</text>
+<text x="2072" y="499.0" font-size="18" fill="#52657f">messages + tools</text>
+<text x="2072" y="522.4" font-size="18" fill="#52657f">Ответ или tool calls</text>
+<text x="2072" y="545.8" font-size="18" fill="#52657f">В эксперименте: DeepSeek</text>
+<path d="M390 475 L520 475" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+<text x="405" y="439.0" font-size="17" fill="#2463a6">SSH -L</text>
+<text x="405" y="461.1" font-size="17" fill="#2463a6">RPC / SSE</text>
+<path d="M810 475 L920 475" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+<text x="824" y="440.0" font-size="17" fill="#2463a6">internal</text>
+<text x="824" y="462.1" font-size="17" fill="#2463a6">RPC</text>
+<path d="M1340 475 L1530 475" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple)"/>
+<text x="1365" y="459.0" font-size="17" fill="#7652b0">complete</text>
+<path d="M1870 475 L2050 475" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)" marker-start="url(#arrow-purple)"/>
+<text x="1900" y="459.0" font-size="17" fill="#7652b0">HTTPS</text>
+<text x="520" y="614.0" font-size="16" fill="#52657f">127.0.0.1:18080</text>
+<text x="520" y="634.8" font-size="16" fill="#52657f">Единственный published port</text>
+<rect x="90" y="760" width="300" height="190" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="782" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="124" y="804.0" font-size="26" fill="#172b4d">Папка клиента</text>
+<text x="112" y="836.0" font-size="15" fill="#27815b">Выбранный workspace</text>
+<text x="112" y="869.0" font-size="18" fill="#52657f">Оригиналы и результаты</text>
+<text x="112" y="892.4" font-size="18" fill="#52657f">Правки видны в обе стороны</text>
+<text x="112" y="915.8" font-size="18" fill="#52657f">Без копии на сервере</text>
+<path d="M240 580 L240 760" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="255" y="667.0" font-size="17" fill="#2463a6">выбор</text>
+<text x="90" y="1012.0" font-size="17" fill="#52657f">Экспорт: 256 MiB · 4096 entries</text>
+<text x="90" y="1034.1" font-size="17" fill="#52657f">.git скрыт · symlink запрещён</text>
+<text x="90" y="1056.2" font-size="17" fill="#52657f">WebDAV-подмножество, не POSIX</text>
+<rect x="90" y="1140" width="300" height="190" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="1162" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="124" y="1184.0" font-size="26" fill="#172b4d">WebDAV export</text>
+<text x="112" y="1216.0" font-size="15" fill="#27815b">client/workspace_server.py</text>
+<text x="112" y="1249.0" font-size="18" fill="#52657f">Loopback · свой credential</text>
+<text x="112" y="1272.4" font-size="18" fill="#52657f">ro / rw · квоты</text>
+<text x="112" y="1295.8" font-size="18" fill="#52657f">PUT → atomic replace</text>
+<path d="M90 855 L75 855 L75 1235 L90 1235" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+<rect x="520" y="760" width="300" height="190" rx="16" fill="#fff5e7" stroke="#e9bd7b" stroke-width="1.8" opacity="1.0"/>
+<rect x="538" y="782" width="5" height="28" rx="16" fill="#b87520" stroke="#b87520" stroke-width="0" opacity="1.0"/>
+<text x="554" y="804.0" font-size="26" fill="#172b4d">SSH / mount guard</text>
+<text x="542" y="836.0" font-size="15" fill="#b87520">Host-процессы вне Compose</text>
+<text x="542" y="869.0" font-size="18" fill="#52657f">Helper владеет сессией</text>
+<text x="542" y="892.4" font-size="18" fill="#52657f">Guard следит за туннелем</text>
+<text x="542" y="915.8" font-size="18" fill="#52657f">EOF → revoke и unmount</text>
+<path d="M390 550 L450 550 L450 705 L670 705 L670 760" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<text x="485" y="690.0" font-size="17" fill="#2463a6">SSH: жизненный цикл</text>
+<rect x="520" y="1140" width="350" height="190" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="538" y="1162" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="554" y="1184.0" font-size="26" fill="#172b4d">rclone / FUSE</text>
+<text x="542" y="1216.0" font-size="15" fill="#27815b">rclone 1.68.2 · mount_guard</text>
+<text x="542" y="1249.0" font-size="18" fill="#52657f">Серверный mount + lease</text>
+<text x="542" y="1272.4" font-size="18" fill="#52657f">Без дискового VFS-кеша</text>
+<text x="542" y="1295.8" font-size="18" fill="#52657f">Исходные данные у клиента</text>
+<path d="M390 1235 L520 1235" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+<text x="407" y="1197.0" font-size="17" fill="#27815b">SSH -R</text>
+<text x="407" y="1219.1" font-size="17" fill="#27815b">WebDAV</text>
+<path d="M670 950 L670 1140" fill="none" stroke="#b87520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)" stroke-dasharray="8 6"/>
+<text x="687" y="1043.0" font-size="17" fill="#b87520">lease</text>
+<text x="687" y="1065.1" font-size="17" fill="#b87520">cleanup</text>
+<rect x="920" y="760" width="350" height="170" rx="16" fill="#fff5e7" stroke="#e9bd7b" stroke-width="1.8" opacity="1.0"/>
+<rect x="938" y="782" width="5" height="28" rx="16" fill="#b87520" stroke="#b87520" stroke-width="0" opacity="1.0"/>
+<text x="954" y="804.0" font-size="26" fill="#172b4d">Sandbox manager</text>
+<text x="942" y="836.0" font-size="15" fill="#b87520">runtime/sandbox_manager.py</text>
+<text x="942" y="869.0" font-size="18" fill="#52657f">Операции и блокировка папки</text>
+<text x="942" y="892.4" font-size="18" fill="#52657f">Deadline · cancel · cleanup</text>
+<text x="942" y="915.8" font-size="18" fill="#52657f">Доступ к Docker socket</text>
+<path d="M1040 630 L1040 760" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+<text x="1060" y="685.0" font-size="17" fill="#2463a6">start / events</text>
+<text x="1060" y="707.1" font-size="17" fill="#2463a6">cancel / release</text>
+<rect x="1050" y="980" width="430" height="110" rx="16" fill="#fff5e7" stroke="#e9bd7b" stroke-width="1.8" opacity="1.0"/>
+<rect x="1068" y="1002" width="5" height="28" rx="16" fill="#b87520" stroke="#b87520" stroke-width="0" opacity="1.0"/>
+<text x="1084" y="1024.0" font-size="26" fill="#172b4d">Docker Engine</text>
+<text x="1072" y="1059.0" font-size="18" fill="#52657f">Создать / остановить / удалить контейнер</text>
+<path d="M1110 930 L1110 980" fill="none" stroke="#b87520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+<text x="1126" y="962.0" font-size="17" fill="#b87520">Docker API</text>
+<rect x="1530" y="980" width="340" height="170" rx="16" fill="#fff5e7" stroke="#e9bd7b" stroke-width="1.8" opacity="1.0"/>
+<rect x="1548" y="1002" width="5" height="28" rx="16" fill="#b87520" stroke="#b87520" stroke-width="0" opacity="1.0"/>
+<text x="1564" y="1024.0" font-size="26" fill="#172b4d">Watchdog</text>
+<text x="1552" y="1056.0" font-size="15" fill="#b87520">runtime/sandbox_watchdog.py</text>
+<text x="1552" y="1089.0" font-size="18" fill="#52657f">Отдельно от manager</text>
+<text x="1552" y="1112.4" font-size="18" fill="#52657f">Проверяет deadline и lease</text>
+<text x="1552" y="1135.8" font-size="18" fill="#52657f">Тоже имеет Docker socket</text>
+<path d="M1530 1035 L1480 1035" fill="none" stroke="#b87520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)" stroke-dasharray="8 6"/>
+<rect x="1050" y="1160" width="430" height="170" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="1068" y="1182" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="1084" y="1204.0" font-size="26" fill="#172b4d">Контейнер инструмента</text>
+<text x="1072" y="1236.0" font-size="15" fill="#27815b">RunCommand / ReadFile / WriteFile</text>
+<text x="1072" y="1269.0" font-size="18" fill="#52657f">Новый на каждую операцию · /work</text>
+<text x="1072" y="1292.4" font-size="18" fill="#52657f">non-root · no network · read-only root</text>
+<text x="1072" y="1315.8" font-size="18" fill="#52657f">1 CPU · 256 MiB · 64 PIDs</text>
+<path d="M1265 1090 L1265 1160" fill="none" stroke="#b87520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
+<text x="1280" y="1127.0" font-size="17" fill="#b87520">create / remove</text>
+<path d="M870 1235 L1050 1235" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)" marker-start="url(#arrow-green)"/>
+<text x="890" y="1217.0" font-size="17" fill="#27815b">bind → /work</text>
+<rect x="1530" y="685" width="340" height="245" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.5" opacity="1.0"/>
+<text x="1552" y="729.0" font-size="25" fill="#172b4d">Хранилища harness</text>
+<text x="1552" y="773.0" font-size="21" fill="#5c7390">SQLite · volume history</text>
+<text x="1552" y="805.0" font-size="18" fill="#52657f">user / final assistant / статусы</text>
+<text x="1552" y="856.0" font-size="21" fill="#5c7390">JSONL · volume traces</text>
+<text x="1552" y="888.0" font-size="18" fill="#52657f">ID · исходы · время · токены</text>
+<text x="1552" y="911.4" font-size="18" fill="#52657f">Без prompts и tool output</text>
+<path d="M1340 595 L1430 595 L1430 805 L1530 805" fill="none" stroke="#5c7390" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-slate)"/>
+<text x="1445" y="682.0" font-size="17" fill="#5c7390">запись</text>
+<rect x="2020" y="715" width="360" height="285" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="2038" y="737" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="2054" y="759.0" font-size="26" fill="#172b4d">Границы доступа</text>
+<text x="2042" y="794.0" font-size="18" fill="#52657f">Клиент: CLIENT_TOKEN</text>
+<text x="2042" y="817.4" font-size="18" fill="#52657f">Внутри: INTERNAL_TOKEN</text>
+<text x="2042" y="840.8" font-size="18" fill="#52657f">Provider key: только proxy</text>
+<text x="2042" y="864.2" font-size="18" fill="#52657f">Socket: manager + watchdog</text>
+<text x="2042" y="887.6" font-size="18" fill="#52657f">Sandbox: ни ключей, ни БД,</text>
+<text x="2042" y="911.0" font-size="18" fill="#52657f">ни Docker socket</text>
+<rect x="2020" y="1030" width="360" height="355" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="2038" y="1052" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="2054" y="1074.0" font-size="26" fill="#172b4d">Важные ограничения</text>
+<text x="2042" y="1109.0" font-size="18" fill="#52657f">SQLite переживает restart,</text>
+<text x="2042" y="1132.4" font-size="18" fill="#52657f">но не возобновляет сессию.</text>
+<text x="2042" y="1155.8" font-size="18" fill="#52657f"></text>
+<text x="2042" y="1179.2" font-size="18" fill="#52657f">Cancel останавливает процесс,</text>
+<text x="2042" y="1202.6" font-size="18" fill="#52657f">а уже записанные файлы остаются.</text>
+<text x="2042" y="1226.0" font-size="18" fill="#52657f"></text>
+<text x="2042" y="1249.4" font-size="18" fill="#52657f">Неясный исход команды:</text>
+<text x="2042" y="1272.8" font-size="18" fill="#52657f">без автоматического повтора.</text>
+<text x="2042" y="1296.2" font-size="18" fill="#52657f">События есть, token-stream нет.</text>
+<text x="60" y="1434.0" font-size="19" fill="#52657f">Основной сценарий: две Linux-машины через SSH. Локальный RW bind — только при ALLOW_LOCAL_RW=1.</text>
+<rect x="60" y="1550" width="1120" height="760" rx="16" fill="#ffffff" stroke="#d6e0ed" stroke-width="1.5" opacity="1.0"/>
+<text x="90" y="1612.0" font-size="32" fill="#172b4d">Как агент выполняет запрос</text>
+<rect x="90" y="1660" width="300" height="130" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="1682" width="5" height="28" rx="16" fill="#2463a6" stroke="#2463a6" stroke-width="0" opacity="1.0"/>
+<text x="124" y="1704.0" font-size="26" fill="#172b4d">Запрос и контекст</text>
+<text x="112" y="1739.0" font-size="18" fill="#52657f">SYSTEM + user + assistant</text>
+<text x="112" y="1762.4" font-size="18" fill="#52657f">Tool results в текущей сессии</text>
+<rect x="450" y="1660" width="300" height="130" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="1682" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="484" y="1704.0" font-size="26" fill="#172b4d">Вызов модели</text>
+<text x="472" y="1739.0" font-size="18" fill="#52657f">Контекст + схемы tools</text>
+<text x="472" y="1762.4" font-size="18" fill="#52657f">Через LLM proxy</text>
+<rect x="810" y="1660" width="300" height="130" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="1682" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="844" y="1704.0" font-size="26" fill="#172b4d">Policy gate</text>
+<text x="832" y="1739.0" font-size="18" fill="#52657f">Разрешён ли финал?</text>
+<text x="832" y="1762.4" font-size="18" fill="#52657f">Зависит от выбранной policy</text>
+<path d="M390 1725 L450 1725" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M750 1725 L810 1725" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<rect x="450" y="1880" width="300" height="135" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="1902" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="484" y="1924.0" font-size="26" fill="#172b4d">Исполнить tool</text>
+<text x="472" y="1959.0" font-size="18" fill="#52657f">Аргументы → manager</text>
+<text x="472" y="1982.4" font-size="18" fill="#52657f">Контейнер → tool result</text>
+<rect x="810" y="1880" width="300" height="135" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="1902" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="844" y="1924.0" font-size="26" fill="#172b4d">Один final result</text>
+<text x="832" y="1959.0" font-size="18" fill="#52657f">Ответ / ошибка → клиент</text>
+<text x="832" y="1982.4" font-size="18" fill="#52657f">Архив + метрики + исход</text>
+<path d="M600 1790 L600 1880" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="614" y="1835.0" font-size="17" fill="#27815b">tool calls</text>
+<path d="M450 1945 L410 1945 L410 1825 L480 1825 L480 1790" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="100" y="1885.0" font-size="17" fill="#27815b">Результат инструмента</text>
+<text x="100" y="1907.1" font-size="17" fill="#27815b">добавляется в контекст.</text>
+<text x="100" y="1929.2" font-size="17" fill="#27815b">Модель выбирает</text>
+<text x="100" y="1951.3" font-size="17" fill="#27815b">следующий шаг.</text>
+<path d="M960 1790 L960 1880" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="976" y="1835.0" font-size="17" fill="#7652b0">финал</text>
+<text x="976" y="1857.1" font-size="17" fill="#7652b0">разрешён</text>
+<rect x="90" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="124" y="2114.0" font-size="26" fill="#172b4d">baseline</text>
+<text x="112" y="2149.0" font-size="18" fill="#52657f">Модель выбирает tools</text>
+<text x="112" y="2172.4" font-size="18" fill="#52657f">или окончательный ответ</text>
+<rect x="450" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="484" y="2114.0" font-size="26" fill="#172b4d">plan-execute</text>
+<text x="472" y="2149.0" font-size="18" fill="#52657f">Сначала план без tools,</text>
+<text x="472" y="2172.4" font-size="18" fill="#52657f">затем исполнение</text>
+<rect x="810" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="844" y="2114.0" font-size="26" fill="#172b4d">verify-final</text>
+<text x="832" y="2149.0" font-size="18" fill="#52657f">Первый финал → успешный</text>
+<text x="832" y="2172.4" font-size="18" fill="#52657f">tool → новый финал</text>
+<text x="90" y="2268.0" font-size="18" fill="#52657f">Общий бюджет: 16 model calls · run 600 s · tool ≤ 30 s · context ≤ 180 000 символов.</text>
+<rect x="1240" y="1550" width="1140" height="760" rx="16" fill="#ffffff" stroke="#d6e0ed" stroke-width="1.5" opacity="1.0"/>
+<text x="1270" y="1612.0" font-size="32" fill="#172b4d">Как проверяется результат</text>
+<rect x="1270" y="1660" width="310" height="180" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.8" opacity="1.0"/>
+<rect x="1288" y="1682" width="5" height="28" rx="16" fill="#2463a6" stroke="#2463a6" stroke-width="0" opacity="1.0"/>
+<text x="1304" y="1704.0" font-size="26" fill="#172b4d">39 задач БАФ</text>
+<text x="1292" y="1736.0" font-size="15" fill="#2463a6">baf/ · fixtures + checkers</text>
+<text x="1292" y="1769.0" font-size="18" fill="#52657f">24 общих задачи B1–B8</text>
+<text x="1292" y="1792.4" font-size="18" fill="#52657f">8 собственных вариантов</text>
+<text x="1292" y="1815.8" font-size="18" fill="#52657f">3 задачи B9 + 4 C1–C4</text>
+<rect x="1630" y="1660" width="310" height="180" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="1648" y="1682" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="1664" y="1704.0" font-size="26" fill="#172b4d">План сравнения</text>
+<text x="1652" y="1736.0" font-size="15" fill="#7652b0">scripts/cp3_campaign.py</text>
+<text x="1652" y="1769.0" font-size="18" fill="#52657f">3 policy × одна модель</text>
+<text x="1652" y="1792.4" font-size="18" fill="#52657f">39 задач × 3 повтора</text>
+<text x="1652" y="1815.8" font-size="18" fill="#52657f">Свежая папка на попытку</text>
+<rect x="1990" y="1660" width="310" height="180" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="2008" y="1682" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="2024" y="1704.0" font-size="26" fill="#172b4d">Независимый grader</text>
+<text x="2012" y="1736.0" font-size="15" fill="#27815b">Checker не доступен агенту</text>
+<text x="2012" y="1768.0" font-size="17" fill="#52657f">Проверяет данные / файлы</text>
+<text x="2012" y="1790.1" font-size="17" fill="#52657f">B6, C1, C3: отдельный Docker</text>
+<text x="2012" y="1812.2" font-size="17" fill="#52657f">53 скрытых входных вектора</text>
+<path d="M1580 1750 L1630 1750" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M1940 1750 L1990 1750" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<rect x="1270" y="1910" width="490" height="165" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="1288" y="1932" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="1304" y="1954.0" font-size="26" fill="#172b4d">CI и инфраструктура</text>
+<text x="1292" y="1989.0" font-size="18" fill="#52657f">GUI / CLI: подключение, отмена, reconnect</text>
+<text x="1292" y="2012.4" font-size="18" fill="#52657f">Изоляция, лимиты, сбои, cleanup, mount</text>
+<text x="1292" y="2035.8" font-size="18" fill="#52657f">Replay проверяет runtime, а не качество LLM</text>
+<rect x="1810" y="1910" width="490" height="165" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="1828" y="1932" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="1844" y="1954.0" font-size="26" fill="#172b4d">Матрица и доказательства</text>
+<text x="1832" y="1989.0" font-size="18" fill="#52657f">Успех по задачам и парам · разброс</text>
+<text x="1832" y="2012.4" font-size="18" fill="#52657f">Токены · время · исходы · сырые события</text>
+<text x="1832" y="2035.8" font-size="18" fill="#52657f">Код и конфигурация связаны manifest</text>
+<path d="M2145 1840 L2145 1910" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="1270" y="2157.0" font-size="22" fill="#52657f">Сравниваются стратегии управления одной моделью.</text>
+<text x="1270" y="2185.6" font-size="22" fill="#52657f">План и verify расходуют тот же общий бюджет.</text>
+<text x="1270" y="2214.2" font-size="22" fill="#52657f">Успешный verify-tool не заменяет независимый checker.</text>
+<text x="1270" y="2268.0" font-size="18" fill="#52657f">Эта доска показывает устройство и метод эксперимента; результаты прогонов здесь не заявлены.</text>
+</g></svg>

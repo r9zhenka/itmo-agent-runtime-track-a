@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="60 1550 1120 760" role="img" aria-label="Архитектура Project A">
+<title>Project A — архитектура агентного runtime</title>
+<desc>Клиент, четыре HTTP-сервиса, watchdog, удалённая папка, Docker-сандбоксы, история, агентный цикл и независимая оценка.</desc>
+<rect x="60" y="1550" width="1120" height="760" fill="white"/>
+<defs>
+<marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#2463a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-purple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#7652b0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#27815b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-orange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#b87520" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arrow-slate" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#5c7390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs><g font-family="Helvetica, Arial, sans-serif">
+<rect x="60" y="1550" width="1120" height="760" rx="16" fill="#ffffff" stroke="#d6e0ed" stroke-width="1.5" opacity="1.0"/>
+<text x="90" y="1612.0" font-size="32" fill="#172b4d">Как агент выполняет запрос</text>
+<rect x="90" y="1660" width="300" height="130" rx="16" fill="#edf5ff" stroke="#9bbfe9" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="1682" width="5" height="28" rx="16" fill="#2463a6" stroke="#2463a6" stroke-width="0" opacity="1.0"/>
+<text x="124" y="1704.0" font-size="26" fill="#172b4d">Запрос и контекст</text>
+<text x="112" y="1739.0" font-size="18" fill="#52657f">SYSTEM + user + assistant</text>
+<text x="112" y="1762.4" font-size="18" fill="#52657f">Tool results в текущей сессии</text>
+<rect x="450" y="1660" width="300" height="130" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="1682" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="484" y="1704.0" font-size="26" fill="#172b4d">Вызов модели</text>
+<text x="472" y="1739.0" font-size="18" fill="#52657f">Контекст + схемы tools</text>
+<text x="472" y="1762.4" font-size="18" fill="#52657f">Через LLM proxy</text>
+<rect x="810" y="1660" width="300" height="130" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="1682" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="844" y="1704.0" font-size="26" fill="#172b4d">Policy gate</text>
+<text x="832" y="1739.0" font-size="18" fill="#52657f">Разрешён ли финал?</text>
+<text x="832" y="1762.4" font-size="18" fill="#52657f">Зависит от выбранной policy</text>
+<path d="M390 1725 L450 1725" fill="none" stroke="#2463a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+<path d="M750 1725 L810 1725" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<rect x="450" y="1880" width="300" height="135" rx="16" fill="#edf9f3" stroke="#94ccb0" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="1902" width="5" height="28" rx="16" fill="#27815b" stroke="#27815b" stroke-width="0" opacity="1.0"/>
+<text x="484" y="1924.0" font-size="26" fill="#172b4d">Исполнить tool</text>
+<text x="472" y="1959.0" font-size="18" fill="#52657f">Аргументы → manager</text>
+<text x="472" y="1982.4" font-size="18" fill="#52657f">Контейнер → tool result</text>
+<rect x="810" y="1880" width="300" height="135" rx="16" fill="#f1f5fa" stroke="#b7c6d8" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="1902" width="5" height="28" rx="16" fill="#5c7390" stroke="#5c7390" stroke-width="0" opacity="1.0"/>
+<text x="844" y="1924.0" font-size="26" fill="#172b4d">Один final result</text>
+<text x="832" y="1959.0" font-size="18" fill="#52657f">Ответ / ошибка → клиент</text>
+<text x="832" y="1982.4" font-size="18" fill="#52657f">Архив + метрики + исход</text>
+<path d="M600 1790 L600 1880" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="614" y="1835.0" font-size="17" fill="#27815b">tool calls</text>
+<path d="M450 1945 L410 1945 L410 1825 L480 1825 L480 1790" fill="none" stroke="#27815b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+<text x="100" y="1885.0" font-size="17" fill="#27815b">Результат инструмента</text>
+<text x="100" y="1907.1" font-size="17" fill="#27815b">добавляется в контекст.</text>
+<text x="100" y="1929.2" font-size="17" fill="#27815b">Модель выбирает</text>
+<text x="100" y="1951.3" font-size="17" fill="#27815b">следующий шаг.</text>
+<path d="M960 1790 L960 1880" fill="none" stroke="#7652b0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="976" y="1835.0" font-size="17" fill="#7652b0">финал</text>
+<text x="976" y="1857.1" font-size="17" fill="#7652b0">разрешён</text>
+<rect x="90" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="108" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="124" y="2114.0" font-size="26" fill="#172b4d">baseline</text>
+<text x="112" y="2149.0" font-size="18" fill="#52657f">Модель выбирает tools</text>
+<text x="112" y="2172.4" font-size="18" fill="#52657f">или окончательный ответ</text>
+<rect x="450" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="468" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="484" y="2114.0" font-size="26" fill="#172b4d">plan-execute</text>
+<text x="472" y="2149.0" font-size="18" fill="#52657f">Сначала план без tools,</text>
+<text x="472" y="2172.4" font-size="18" fill="#52657f">затем исполнение</text>
+<rect x="810" y="2070" width="300" height="150" rx="16" fill="#f3efff" stroke="#b9a5e6" stroke-width="1.8" opacity="1.0"/>
+<rect x="828" y="2092" width="5" height="28" rx="16" fill="#7652b0" stroke="#7652b0" stroke-width="0" opacity="1.0"/>
+<text x="844" y="2114.0" font-size="26" fill="#172b4d">verify-final</text>
+<text x="832" y="2149.0" font-size="18" fill="#52657f">Первый финал → успешный</text>
+<text x="832" y="2172.4" font-size="18" fill="#52657f">tool → новый финал</text>
+<text x="90" y="2268.0" font-size="18" fill="#52657f">Общий бюджет: 16 model calls · run 600 s · tool ≤ 30 s · context ≤ 180 000 символов.</text>
+</g></svg>
