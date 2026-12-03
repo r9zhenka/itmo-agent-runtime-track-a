@@ -30,9 +30,9 @@ def free_port():
 
 
 def copy_source(source, target):
-    for name in ("runtime", "client", "baf", "scripts", "tests", "contracts"):
+    for name in ("runtime", "client", "baf", "scripts", "tests", "contracts", "external_benchmarks"):
         shutil.copytree(source / name, target / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("Dockerfile", "sandbox.Dockerfile", "docker-compose.yml", ".env.example"):
+    for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", ".env.example"):
         shutil.copy2(source / name, target / name)
 
 

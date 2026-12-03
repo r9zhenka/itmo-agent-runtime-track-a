@@ -237,6 +237,14 @@ Use `--request-id` on `connect` or `send` when retrying after a transport failur
 Reuse the same ID and payload; a conflicting payload is rejected. Automatic event
 reconnection never resubmits the user message.
 
+## External HumanEval+ experiment
+
+An optional [HumanEval+ adapter and protocol](docs/humaneval-plus.md) evaluates
+one-shot generation and the actual plan-execute Harness using pinned official
+EvalPlus tests in isolated Docker. The authorized pilot freezes20 tasks/40 solutions
+and a1M-token admission cap; it does not change the completed351-run BAF campaign.
+Published full164 model scores are reference context, not a rank for our subset.
+
 ## Tests and benchmarks
 
 ```bash

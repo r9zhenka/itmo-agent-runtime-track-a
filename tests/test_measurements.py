@@ -108,19 +108,24 @@ class MeasurementTests(unittest.TestCase):
             source, target = Path(tmp) / "source", Path(tmp) / "target"
             source.mkdir()
             target.mkdir()
-            for name in ("runtime", "client", "baf", "scripts", "tests", "contracts"):
+            for name in ("runtime", "client", "baf", "scripts", "tests", "contracts", "external_benchmarks"):
                 (source / name).mkdir()
                 (source / name / "ok.py").write_text("# public source")
                 (source / name / "__pycache__").mkdir()
-            for name in ("Dockerfile", "sandbox.Dockerfile", "docker-compose.yml", ".env.example"):
+            for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", ".env.example"):
                 (source / name).write_text("template")
             (source / ".env").write_text("SECRET")
+            (source / ".runtime").mkdir()
+            (source / ".runtime/private.json").write_text("PRIVATE")
             (source / "workspaces").mkdir()
             (source / ".git").mkdir()
             copy_source(source, target)
             self.assertFalse((target / ".env").exists())
             self.assertFalse((target / "workspaces").exists())
             self.assertFalse((target / ".git").exists())
+            self.assertFalse((target / ".runtime").exists())
+            self.assertTrue((target / "external_benchmarks/ok.py").exists())
+            self.assertTrue((target / "evalplus.Dockerfile").exists())
             self.assertFalse((target / "runtime/__pycache__").exists())
             self.assertTrue((target / "runtime/ok.py").exists())
 
