@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-03T20:30:06.230532+00:00",
+  "repository": "r9zhenka/itmo-agent-runtime-track-a",
+  "visibility": "public",
+  "head_sha": "a31a1d05a3a348e913d4cc7f2f3bb095fc2ea086",
+  "run_id": 46977010493,
+  "run_url": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "name": "offline",
+      "conclusion": "success",
+      "step": "Run make test-ci"
+    },
+    {
+      "name": "docker",
+      "conclusion": "success",
+      "step": "Run all offline acceptance checks in an isolated replay stack"
+    }
+  ],
+  "scope": "Published MAIN a31a1d0 only; not CI evidence for unpushed multiuser/HumanEval feature source8b0a4bb",
+  "source": "GitHub connector fetch_commit_workflow_runs + fetch_workflow_run_jobs"
+}

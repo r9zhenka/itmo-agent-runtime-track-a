@@ -1,0 +1,1580 @@
+{
+  "manifest_fingerprint": "086c3a83b2e690faa3bc82c2e59fd1a64d8112b7a687320005ba9fb4cf0bde10",
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "seed": 42,
+  "settings": {
+    "dataset_version": "v0.1.10",
+    "evalplus_version": "0.3.1",
+    "controller_python": "3.14.10",
+    "controller_system": "Linux",
+    "checker_limits": {
+      "memory_bytes": 1073741824,
+      "cpu": 1.0,
+      "pids": 64,
+      "tmpfs": {
+        "/tmp": "rw,nosuid,nodev,noexec,size=256m,mode=1777"
+      },
+      "ulimits": [
+        {
+          "Name": "nofile",
+          "Soft": 128,
+          "Hard": 128
+        },
+        {
+          "Name": "fsize",
+          "Soft": 268435456,
+          "Hard": 268435456
+        }
+      ],
+      "wall_timeout_s": 120
+    },
+    "template": {
+      "version": "evalplus-v0.3.1-openai-chat",
+      "source_urls": [
+        "https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/codegen.py#L172-L174",
+        "https://github.com/evalplus/evalplus/blob/v0.3.1/evalplus/provider/openai.py#L21"
+      ],
+      "template_sha256": "6071409e017a96211675a4b80400b113de4fb85ce8dbc8e33023cd69d36f6af3",
+      "sanitizer_version": "first-python-fence-ast-entrypoint-v1",
+      "sanitizer_is_official_evalplus": false
+    },
+    "generation": {
+      "temperature": 0,
+      "max_tokens": 4096
+    },
+    "model_proxy": {
+      "container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "compose_project": "project-a-cp1",
+      "service": "llm-proxy",
+      "health": "ok",
+      "mode": "live",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "base_parameters": {
+        "max_tokens": 2048,
+        "temperature": null
+      },
+      "applied_parameters": {
+        "temperature": 0,
+        "max_tokens": 4096
+      },
+      "ephemeral_model_proxy": true,
+      "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+      "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9"
+    },
+    "sandbox_manager": {
+      "container_id": "011a5e5f9e764a2494e996c0e4b5e3f38bc876a2336f5452738c1195b931503f",
+      "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "compose_project": "project-a-cp1",
+      "service": "sandbox-manager",
+      "health": "ok"
+    },
+    "grader_image": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+    "source_sha256": {
+      "scripts/humaneval.py": "5c0fd78e3de3d5a8429694310fd7a8387c875545cb1d460c15083ff471aa9c49",
+      "evalplus.Dockerfile": "3e8e7af2e5639e746f4fb25c3a8bb1ee6c08f52e9bf774af0f61de64c7c3299e",
+      "external_benchmarks/__init__.py": "b499afabb436af8f5d593fb0b928286903136101337e864c8eb0abd6ebbb7326",
+      "external_benchmarks/agent_adapter.py": "d5a73712371a30f35d9e7176f01aa35a6b508e019313bde3dfe5ace1a5a541ef",
+      "external_benchmarks/campaign.py": "45333cbf2f1f6afe0a33a4d6822e2f7869419ada077592b01f9d450cb5d88f04",
+      "external_benchmarks/generation.py": "63fb63bc5df047e7a3a28dd915ee82465c55aa9e7ac4b729490e02a4ffcf590a",
+      "external_benchmarks/humaneval_data.py": "23e7d53b724f12b72ae9f4212ad8fa0824a67ef8c39d659d3f508c1509a3f829",
+      "external_benchmarks/humaneval_grader.py": "b71062104480775992ab58ded7bf9bae2a20c3c807af247d4798009dfdd93cd4",
+      "runtime/__init__.py": "5dd3d76b9854103c8f582a6cb6e13430950b14db1fd74940e66a5da8af1b54d6",
+      "runtime/broker_client.py": "d319703e10b97c5f0a77b53930861ad47355966b2c0922437a3096553ebc7f0c",
+      "runtime/code_worker.py": "53ef8751da17cc35e830962b9e6d8dbf64ac851bfa5b4c4319175e8f05d5ba82",
+      "runtime/common.py": "f7dd3a0614f7c225c1ace11f9014feb8497ffe77c862aad0113f2982974f0696",
+      "runtime/contracts.py": "761bad03a1b737d35dec62d5f9bd699b34aa0f2cba887a9d4a7213af54c303bb",
+      "runtime/docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+      "runtime/file_tool.py": "c6dfe62a00b09b31745460b7c97cf81fe0594467fe531d22ecea1b27cea14f81",
+      "runtime/gateway.py": "b1d05af25d7c052fd99902a468acf4029f8a6a165f12b07916734a4efc32ead8",
+      "runtime/harness.py": "49a3a2a40d2385794032a8b4ef0ab7fbd03b06ca639daba2b461655904f3ece5",
+      "runtime/harness_policy.py": "455cc0504cf77545277c97ee7d9bdcb93fed6ae3ffc03d59cbbe02a24802bebb",
+      "runtime/history.py": "ce9ae3de5a41ce458dbb827fbc11f6406dd1689959553b0965b3072eb093c21b",
+      "runtime/llm_proxy.py": "ab454fe095a816d0e4ce1113aea2f517e5b661010c5f185c5975103b140cf6b8",
+      "runtime/model_recording.py": "47bd8bdcc57bd116dcb12c2576fd5a514849e4cdaa56eca654569c5db50a3002",
+      "runtime/mount_guard.py": "b81dd12652b2dbd599da0a2b3697ae48c7ebf592dc75843a24a86ed5b286318b",
+      "runtime/mount_lease.py": "7b63a63cf54aaf7402d8fd35b24bf50bed719fb98b9f25e06faff194b021dc76",
+      "runtime/provider_transport.py": "68c904caf60f7c1dfc0581915e75fa4a9514c9658a44a88f4e856e1384615488",
+      "runtime/recorded_context.py": "35ffc3e56af218f4cf5428a133ecc39da3100c87a550db28ccbe7151592d7913",
+      "runtime/remote_mount.py": "42d6f8174e02d088e5f2f6889be420da5aef07599b9303c2c2e527c096c7f629",
+      "runtime/sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+      "runtime/sandbox_watchdog.py": "0409f87ac078e8a6fc22f83eb7696d1b8f232c7a1e1e610482950fd0c1f7a0b7",
+      "runtime/tenant_limits.py": "ad644510f4b589e631a6e4873f20155aa40cd3b9dd0535772ab2c6a47e84b2b6",
+      "runtime/workspace_broker.py": "141611a7678ee371a0b7b9b40f56e4134107b6546671e7775afbeafcfb470b84",
+      "client/__init__.py": "e3ce044a601fc692273d31059c53b5f418847ea4e5079fc7da705f8b47114a92",
+      "client/__main__.py": "ff382299062d0e83769fa4a1e51aeebf5cbaeb632beee338c99bd92f7c53116f",
+      "client/api.py": "b0b2460a83103846f71190150ce8e3d56c7a8517a90606a295b3ba5b48eb73a0",
+      "client/desktop.py": "8376e48fc039f1b7b8906c2a1a67b137ebd7c6d0ffd55a9fee26752b5692e8e9",
+      "client/presentation.py": "89fe3521acf68cc35264429e16bb42b453af303c6bf2a5b764be118e847dca06",
+      "client/remote.py": "bd7c43b9654f241d2f050e243ea8969ac91ab4505337bb772bc1ff21605232fe",
+      "client/workspace_server.py": "83f0d81088e8ca34cc36bfb96b1f403d7e7d65bde4c4b6657a77ae9a830a0212",
+      "baf/__init__.py": "321eddc325cd1b1b100d9b92ffc49dd424e60d21726bcce70005fc956f65f43b",
+      "baf/additional_cases.py": "1a9082717efb141248cc0facc955622e3e0c9908e76f13832d9ac78266e7aa6f",
+      "baf/additional_checks.py": "bfb244b6506ccd8d5c522e3ecc083ef0d0106bb6d23faf09ef6bed2f42421ff1",
+      "baf/artifacts.py": "efc82bc92b38eaf1a959aa1baa6bcfe6ef08ae8bb7ec7cfbb170e1f98a246e17",
+      "baf/cases.py": "475b0977d8445ac11746f6c39bbe7eaaa8af8670b5b2db7c79c3cedd058992f9",
+      "baf/code_cases.py": "7efc811ccd3b5a0563db25e32e01a5221fd4f1dc7aaeedf22d4b7354463a7065",
+      "baf/code_checks.py": "3e51e2ee5f88a521d7010d9e8503b6233994f185fab2773c744a4bd5f3858ce9",
+      "baf/code_evaluator.py": "f6eeb916dc3dd67a05c70fa3a9ec1346b4718b69c45a5afd6b286b446f459dac",
+      "baf/json_output.py": "eaa370c817b0a37302b314e4723332758f4b23d831e23335829869b59825f0a1",
+      "baf/observations.py": "7fe811776dd3f92cc993775410673d3f0a8584ed7162b2ee634f12865af94b8b",
+      "baf/reasoning_cases.py": "229f70ae49682e58e784a6ba1e6a2b1da2e97997d5f385b99cdaf1b5310697e2",
+      "baf/reasoning_checks.py": "391fe2090a712dcca10181ccc420817065ccb29a2c8476df0368558293b79005",
+      "baf/synthesis_cases.py": "ef43ba426439e1d3874010151faed3c8704d20f379f4c50d7c5ef8f5e37ec5a3",
+      "baf/synthesis_checks.py": "e2cf4a227aa948fdd65147c8a912e3b7b4281f83935fa66473bdeb958d9cc626"
+    },
+    "max_request_bytes": 100000,
+    "call_reservation": 130000,
+    "reservation_assumption": "conservative UTF-8/serialization+framing headroom; admission cap, not verified provider billing bound",
+    "agent_max_steps": 16,
+    "agent_run_timeout_s": 600,
+    "parallel": 1,
+    "mode_order": "alternate first mode by frozen task index; paired sequential",
+    "agent_controller": "actual runtime.Harness on client; SSH borrowed manager session",
+    "transport": "Fedora client export -> SSH/WebDAV/rclone FUSE -> Ubuntu Docker",
+    "comparison_scope": "pilot subset only; one-shot and agent have different tool/call budgets",
+    "extraction": "first Python fence/full source, AST syntax/entry-point check; no repair"
+  },
+  "budget": {
+    "token_budget": 1000000,
+    "charged_tokens": 600648,
+    "known_tokens": 210648,
+    "held_tokens": 390000,
+    "unknown_calls": 3,
+    "model_calls_started": 123,
+    "within_cap": true
+  },
+  "planned_solutions": 40,
+  "never_started": 0,
+  "modes": {
+    "one-shot": {
+      "planned": 20,
+      "started": 20,
+      "finished": 20,
+      "graded": 20,
+      "passed": 17,
+      "candidate_code_plus_pass": 17,
+      "unresolved": 0,
+      "pass_fraction_planned_lower": 0.85,
+      "pass_fraction_planned_upper": 0.85,
+      "wilson_95": [
+        0.6395811352592431,
+        0.9476312541037835
+      ]
+    },
+    "plan-execute": {
+      "planned": 20,
+      "started": 20,
+      "finished": 20,
+      "graded": 20,
+      "passed": 18,
+      "candidate_code_plus_pass": 18,
+      "unresolved": 0,
+      "pass_fraction_planned_lower": 0.9,
+      "pass_fraction_planned_upper": 0.9,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    }
+  },
+  "performance": {
+    "one-shot": {
+      "median_duration_ms": 15627.68,
+      "reported_tokens": 17285,
+      "model_calls": 20
+    },
+    "plan-execute": {
+      "median_duration_ms": 50028.7365,
+      "reported_tokens": 193363,
+      "model_calls": 103
+    }
+  },
+  "attempts": [
+    {
+      "handle": "041eaab2d234486383098b9677e2e66a",
+      "mode": "one-shot",
+      "task": "HumanEval/0",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 22003.253,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 699,
+        "path": "bcf53547aaab5446c9541586b5c83817ea99f840de9def50db2aedeb84f26ea3.py",
+        "sha256": "bcf53547aaab5446c9541586b5c83817ea99f840de9def50db2aedeb84f26ea3"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4053.678,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "bcf53547aaab5446c9541586b5c83817ea99f840de9def50db2aedeb84f26ea3",
+        "task_id": "HumanEval/0"
+      }
+    },
+    {
+      "handle": "0f54b3b5dbad43faa786d9bf99639a21",
+      "mode": "plan-execute",
+      "task": "HumanEval/0",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 56962.409,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 8577,
+        "tool_calls": 5
+      },
+      "candidate": {
+        "bytes": 493,
+        "path": "87c526a0283a0977e3adb3b17856f3eb227c75e619352b153f7b05f84f595f3b.py",
+        "sha256": "87c526a0283a0977e3adb3b17856f3eb227c75e619352b153f7b05f84f595f3b"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3931.172,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "87c526a0283a0977e3adb3b17856f3eb227c75e619352b153f7b05f84f595f3b",
+        "task_id": "HumanEval/0"
+      }
+    },
+    {
+      "handle": "71a07c332ffc4df39046a89791211e7e",
+      "mode": "plan-execute",
+      "task": "HumanEval/1",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 49838.375,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7871,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 938,
+        "path": "f34c1c63b91b1fa93a1fab7b77d48a8eaf4ab07b3c60eb2cd5a145ea9258d8f3.py",
+        "sha256": "f34c1c63b91b1fa93a1fab7b77d48a8eaf4ab07b3c60eb2cd5a145ea9258d8f3"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4770.319,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 83,
+        "plus_expected": 83,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "f34c1c63b91b1fa93a1fab7b77d48a8eaf4ab07b3c60eb2cd5a145ea9258d8f3",
+        "task_id": "HumanEval/1"
+      }
+    },
+    {
+      "handle": "14c437be7e124a6693425ce2023806d0",
+      "mode": "one-shot",
+      "task": "HumanEval/1",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 20744.161,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 757,
+        "path": "a2e57a5bbb50b64b34a11b222aaddb4bb8874d4ec4afda4f74c18d3f8bc64f05.py",
+        "sha256": "a2e57a5bbb50b64b34a11b222aaddb4bb8874d4ec4afda4f74c18d3f8bc64f05"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 5269.653,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 83,
+        "plus_expected": 83,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "a2e57a5bbb50b64b34a11b222aaddb4bb8874d4ec4afda4f74c18d3f8bc64f05",
+        "task_id": "HumanEval/1"
+      }
+    },
+    {
+      "handle": "218fe82c8b5a4fcbbe3423e939237391",
+      "mode": "one-shot",
+      "task": "HumanEval/3",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 10022.302,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 498,
+        "path": "3d523ae02e7c0aa7dc0deebdc8ad34e33bdea7f833b184fb0238d7135c43da58.py",
+        "sha256": "3d523ae02e7c0aa7dc0deebdc8ad34e33bdea7f833b184fb0238d7135c43da58"
+      },
+      "grade": {
+        "base_checked": 6,
+        "base_expected": 6,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4075.267,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 898,
+        "plus_expected": 898,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "3d523ae02e7c0aa7dc0deebdc8ad34e33bdea7f833b184fb0238d7135c43da58",
+        "task_id": "HumanEval/3"
+      }
+    },
+    {
+      "handle": "3f19396ef0cc443ebcfae2d68d6b56e2",
+      "mode": "plan-execute",
+      "task": "HumanEval/3",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 49781.335,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7766,
+        "tool_calls": 5
+      },
+      "candidate": {
+        "bytes": 591,
+        "path": "7546bf95230f4fd61e72b48933c4a3a8c52ede9119d5fbea1aced81ccfabfc55.py",
+        "sha256": "7546bf95230f4fd61e72b48933c4a3a8c52ede9119d5fbea1aced81ccfabfc55"
+      },
+      "grade": {
+        "base_checked": 6,
+        "base_expected": 6,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4123.67,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 898,
+        "plus_expected": 898,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "7546bf95230f4fd61e72b48933c4a3a8c52ede9119d5fbea1aced81ccfabfc55",
+        "task_id": "HumanEval/3"
+      }
+    },
+    {
+      "handle": "5acb7ef90beb420e982efc4edb1bef6a",
+      "mode": "plan-execute",
+      "task": "HumanEval/14",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 48115.915,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7189,
+        "tool_calls": 6
+      },
+      "candidate": {
+        "bytes": 269,
+        "path": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea.py",
+        "sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3723.92,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 903,
+        "plus_expected": 903,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "4e41f2db9d39ed81cafc8a6b0f24d336a74f551203b112c9490251549ace10ea",
+        "task_id": "HumanEval/14"
+      }
+    },
+    {
+      "handle": "8897a5dac69545ae8c37c1cf2e9363d3",
+      "mode": "one-shot",
+      "task": "HumanEval/14",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 6865.269,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 375,
+        "path": "744ce05f2b013e29333e7441d74b425dc97f3a80718ccc3ea3f1f8385327fece.py",
+        "sha256": "744ce05f2b013e29333e7441d74b425dc97f3a80718ccc3ea3f1f8385327fece"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4068.565,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 903,
+        "plus_expected": 903,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "744ce05f2b013e29333e7441d74b425dc97f3a80718ccc3ea3f1f8385327fece",
+        "task_id": "HumanEval/14"
+      }
+    },
+    {
+      "handle": "a22e02a9c5ed4a54b74206042d019662",
+      "mode": "one-shot",
+      "task": "HumanEval/15",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 9306.505,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 267,
+        "path": "014c7c34ba428f5cc1de9fccaf26cdd898f09bd4b98bb640e7e3e926679df74b.py",
+        "sha256": "014c7c34ba428f5cc1de9fccaf26cdd898f09bd4b98bb640e7e3e926679df74b"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 16037.185,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 134,
+        "plus_expected": 134,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "014c7c34ba428f5cc1de9fccaf26cdd898f09bd4b98bb640e7e3e926679df74b",
+        "task_id": "HumanEval/15"
+      }
+    },
+    {
+      "handle": "0c469210b769488dbe35bbabbe6275fb",
+      "mode": "plan-execute",
+      "task": "HumanEval/15",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 43812.47,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7247,
+        "tool_calls": 5
+      },
+      "candidate": {
+        "bytes": 277,
+        "path": "56a5bf265fc66555c332c232ca38eb82625f1ccaf3df709dfcd0837f6ea9969a.py",
+        "sha256": "56a5bf265fc66555c332c232ca38eb82625f1ccaf3df709dfcd0837f6ea9969a"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 16173.738,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 134,
+        "plus_expected": 134,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "56a5bf265fc66555c332c232ca38eb82625f1ccaf3df709dfcd0837f6ea9969a",
+        "task_id": "HumanEval/15"
+      }
+    },
+    {
+      "handle": "26f2138a3a5a44f1aed9125b986d5457",
+      "mode": "plan-execute",
+      "task": "HumanEval/21",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 41427.956,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 8504,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 552,
+        "path": "b7b3390f112557548da180dae65acfe2d213054a0e797e034b05d11f23d7e7dd.py",
+        "sha256": "b7b3390f112557548da180dae65acfe2d213054a0e797e034b05d11f23d7e7dd"
+      },
+      "grade": {
+        "base_checked": 5,
+        "base_expected": 5,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4110.087,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "b7b3390f112557548da180dae65acfe2d213054a0e797e034b05d11f23d7e7dd",
+        "task_id": "HumanEval/21"
+      }
+    },
+    {
+      "handle": "e4abe1f07b4a4a1691b6993c674bd409",
+      "mode": "one-shot",
+      "task": "HumanEval/21",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 17664.009,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 638,
+        "path": "4823242819c135a9a12ff7894605adc9f4e6cbb7b2e26b69c7a2fd1e7e246792.py",
+        "sha256": "4823242819c135a9a12ff7894605adc9f4e6cbb7b2e26b69c7a2fd1e7e246792"
+      },
+      "grade": {
+        "base_checked": 5,
+        "base_expected": 5,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4074.16,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "4823242819c135a9a12ff7894605adc9f4e6cbb7b2e26b69c7a2fd1e7e246792",
+        "task_id": "HumanEval/21"
+      }
+    },
+    {
+      "handle": "0240d74fef3a4061a571c903bf657c16",
+      "mode": "one-shot",
+      "task": "HumanEval/26",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 7866.157,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 482,
+        "path": "07e9c992ae09f2614f18ec4147f3a354692dfe6a66fef83109d629d2c2be526a.py",
+        "sha256": "07e9c992ae09f2614f18ec4147f3a354692dfe6a66fef83109d629d2c2be526a"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4249.596,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 862,
+        "plus_expected": 862,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "07e9c992ae09f2614f18ec4147f3a354692dfe6a66fef83109d629d2c2be526a",
+        "task_id": "HumanEval/26"
+      }
+    },
+    {
+      "handle": "33064c41a5d8474dbf729f4e7c0ae397",
+      "mode": "plan-execute",
+      "task": "HumanEval/26",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 45334.695,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7484,
+        "tool_calls": 4
+      },
+      "candidate": {
+        "bytes": 412,
+        "path": "e04f911b765e6a6ac5c2e13b417e1bebffbc32ebed9149f303542b185cf56aff.py",
+        "sha256": "e04f911b765e6a6ac5c2e13b417e1bebffbc32ebed9149f303542b185cf56aff"
+      },
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4835.388,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 862,
+        "plus_expected": 862,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "e04f911b765e6a6ac5c2e13b417e1bebffbc32ebed9149f303542b185cf56aff",
+        "task_id": "HumanEval/26"
+      }
+    },
+    {
+      "handle": "04c6e02b600146c9b148adb10252cbfd",
+      "mode": "plan-execute",
+      "task": "HumanEval/30",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 36926.021,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7470,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 265,
+        "path": "b16a2e629e5451781fa9a33bdaa69cf3fbb3a4d32abbf7986bad1c1a405d0ec8.py",
+        "sha256": "b16a2e629e5451781fa9a33bdaa69cf3fbb3a4d32abbf7986bad1c1a405d0ec8"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 2940.179,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "b16a2e629e5451781fa9a33bdaa69cf3fbb3a4d32abbf7986bad1c1a405d0ec8",
+        "task_id": "HumanEval/30"
+      }
+    },
+    {
+      "handle": "6eaeacac49694fd7894fa8d3be8c4f04",
+      "mode": "one-shot",
+      "task": "HumanEval/30",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 7858.538,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 333,
+        "path": "1ba3d0faa9ab2987c49220325a2d3469328db2c287e125686b15b2bab434c5d5.py",
+        "sha256": "1ba3d0faa9ab2987c49220325a2d3469328db2c287e125686b15b2bab434c5d5"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3313.227,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 999,
+        "plus_expected": 999,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "1ba3d0faa9ab2987c49220325a2d3469328db2c287e125686b15b2bab434c5d5",
+        "task_id": "HumanEval/30"
+      }
+    },
+    {
+      "handle": "7fc60790102f4f9aa0a69c569830a6b7",
+      "mode": "one-shot",
+      "task": "HumanEval/53",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 9639.021,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 207,
+        "path": "c7b0dade5aad4e10c1703aaf434591993384bdc62fc61a95cc2398338664846f.py",
+        "sha256": "c7b0dade5aad4e10c1703aaf434591993384bdc62fc61a95cc2398338664846f"
+      },
+      "grade": {
+        "base_checked": 105,
+        "base_expected": 105,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3925.149,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 866,
+        "plus_expected": 866,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "c7b0dade5aad4e10c1703aaf434591993384bdc62fc61a95cc2398338664846f",
+        "task_id": "HumanEval/53"
+      }
+    },
+    {
+      "handle": "74cb48d98a964c69a768bd3d789a9d29",
+      "mode": "plan-execute",
+      "task": "HumanEval/53",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 50450.255,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7122,
+        "tool_calls": 6
+      },
+      "candidate": {
+        "bytes": 130,
+        "path": "2c5bce8b989da9381db9cb0e83ed276e43c2625a1575e7597fd8559d61baa86a.py",
+        "sha256": "2c5bce8b989da9381db9cb0e83ed276e43c2625a1575e7597fd8559d61baa86a"
+      },
+      "grade": {
+        "base_checked": 105,
+        "base_expected": 105,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3705.397,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 866,
+        "plus_expected": 866,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "2c5bce8b989da9381db9cb0e83ed276e43c2625a1575e7597fd8559d61baa86a",
+        "task_id": "HumanEval/53"
+      }
+    },
+    {
+      "handle": "710b657ad857446fa2db76dfd025c48e",
+      "mode": "plan-execute",
+      "task": "HumanEval/55",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 44041.471,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7568,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 322,
+        "path": "33e472c857a1f1b2c4491a569f11f90222544735ca18c382767738d21e35ffe1.py",
+        "sha256": "33e472c857a1f1b2c4491a569f11f90222544735ca18c382767738d21e35ffe1"
+      },
+      "grade": {
+        "base_checked": 5,
+        "base_expected": 5,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3929.951,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 45,
+        "plus_expected": 45,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "33e472c857a1f1b2c4491a569f11f90222544735ca18c382767738d21e35ffe1",
+        "task_id": "HumanEval/55"
+      }
+    },
+    {
+      "handle": "d1ea95190a52451992fe6c3d8c3c6424",
+      "mode": "one-shot",
+      "task": "HumanEval/55",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 9663.439,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 347,
+        "path": "f5049d740a26370aba4ea98e05ed86686e64ff481e28e8d2d12356616503e0bb.py",
+        "sha256": "f5049d740a26370aba4ea98e05ed86686e64ff481e28e8d2d12356616503e0bb"
+      },
+      "grade": {
+        "base_checked": 5,
+        "base_expected": 5,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3776.442,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 45,
+        "plus_expected": 45,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "f5049d740a26370aba4ea98e05ed86686e64ff481e28e8d2d12356616503e0bb",
+        "task_id": "HumanEval/55"
+      }
+    },
+    {
+      "handle": "5d61f8eea5444800a4eb8904e203f1d9",
+      "mode": "one-shot",
+      "task": "HumanEval/67",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 14036.311,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 687,
+        "path": "8ff3643ef9293db42f423e0dbbef1c5675782a1ab4c07a18b50ab64b677da7aa.py",
+        "sha256": "8ff3643ef9293db42f423e0dbbef1c5675782a1ab4c07a18b50ab64b677da7aa"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3843.193,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 341,
+        "plus_expected": 341,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "8ff3643ef9293db42f423e0dbbef1c5675782a1ab4c07a18b50ab64b677da7aa",
+        "task_id": "HumanEval/67"
+      }
+    },
+    {
+      "handle": "6798221859294dcaa82c47261659c1fb",
+      "mode": "plan-execute",
+      "task": "HumanEval/67",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 52309.966,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 8757,
+        "tool_calls": 4
+      },
+      "candidate": {
+        "bytes": 864,
+        "path": "7e6e4eda2f0d86365c1b8bb3c7dfc01d8ce53559ec39418c3c4488ad2bb3795c.py",
+        "sha256": "7e6e4eda2f0d86365c1b8bb3c7dfc01d8ce53559ec39418c3c4488ad2bb3795c"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3908.534,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 341,
+        "plus_expected": 341,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "7e6e4eda2f0d86365c1b8bb3c7dfc01d8ce53559ec39418c3c4488ad2bb3795c",
+        "task_id": "HumanEval/67"
+      }
+    },
+    {
+      "handle": "01ffbdcaddba49a89ea3a190cf4835da",
+      "mode": "plan-execute",
+      "task": "HumanEval/75",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 50219.098,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7706,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 580,
+        "path": "836f6c6ebc4b836612917373c95e1c4b8a3640e871b0b4bbce4b53a187c683b4.py",
+        "sha256": "836f6c6ebc4b836612917373c95e1c4b8a3640e871b0b4bbce4b53a187c683b4"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3804.758,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 93,
+        "plus_expected": 93,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "836f6c6ebc4b836612917373c95e1c4b8a3640e871b0b4bbce4b53a187c683b4",
+        "task_id": "HumanEval/75"
+      }
+    },
+    {
+      "handle": "63502cf57f164e3392e3fb2a9b47766f",
+      "mode": "one-shot",
+      "task": "HumanEval/75",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 23125.72,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 425,
+        "path": "87057402131ff810a85a4b28dda3e52066a605b2db81ef8d2658f58a72c4390d.py",
+        "sha256": "87057402131ff810a85a4b28dda3e52066a605b2db81ef8d2658f58a72c4390d"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3895.062,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 93,
+        "plus_expected": 93,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "87057402131ff810a85a4b28dda3e52066a605b2db81ef8d2658f58a72c4390d",
+        "task_id": "HumanEval/75"
+      }
+    },
+    {
+      "handle": "0a24da0f4f794769b3f674c8e5c77045",
+      "mode": "one-shot",
+      "task": "HumanEval/85",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 7711.264,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 236,
+        "path": "4f3b03e55c3b6ece9332d7259f9f1776bc34087909a4876e2af4134e9fabbeac.py",
+        "sha256": "4f3b03e55c3b6ece9332d7259f9f1776bc34087909a4876e2af4134e9fabbeac"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3940.509,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 994,
+        "plus_expected": 994,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "4f3b03e55c3b6ece9332d7259f9f1776bc34087909a4876e2af4134e9fabbeac",
+        "task_id": "HumanEval/85"
+      }
+    },
+    {
+      "handle": "fb9905987a9741939f2e26096c714c71",
+      "mode": "plan-execute",
+      "task": "HumanEval/85",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 46831.069,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 7361,
+        "tool_calls": 4
+      },
+      "candidate": {
+        "bytes": 239,
+        "path": "7034b352862a4fa5f96d976700bca920ea9af38d7baa0d8a01b6d9a6833d158e.py",
+        "sha256": "7034b352862a4fa5f96d976700bca920ea9af38d7baa0d8a01b6d9a6833d158e"
+      },
+      "grade": {
+        "base_checked": 4,
+        "base_expected": 4,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4304.546,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 994,
+        "plus_expected": 994,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "7034b352862a4fa5f96d976700bca920ea9af38d7baa0d8a01b6d9a6833d158e",
+        "task_id": "HumanEval/85"
+      }
+    },
+    {
+      "handle": "61af4a6874b64bdc98f790446fe819aa",
+      "mode": "plan-execute",
+      "task": "HumanEval/111",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 49686.099,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 8722,
+        "tool_calls": 4
+      },
+      "candidate": {
+        "bytes": 796,
+        "path": "90487698238c5c1a3a23128ddaef158df1e3eec0a5272b5233acf573d23efe8a.py",
+        "sha256": "90487698238c5c1a3a23128ddaef158df1e3eec0a5272b5233acf573d23efe8a"
+      },
+      "grade": {
+        "base_checked": 8,
+        "base_expected": 8,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4222.412,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 655,
+        "plus_expected": 655,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "90487698238c5c1a3a23128ddaef158df1e3eec0a5272b5233acf573d23efe8a",
+        "task_id": "HumanEval/111"
+      }
+    },
+    {
+      "handle": "53a75a330c30433aa30f4ad140e8cd31",
+      "mode": "one-shot",
+      "task": "HumanEval/111",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 21278.213,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 864,
+        "path": "9134d676ea81b8550ac7d21e3eec794b53e59ec1cfd14fda7eff7045aa954c7f.py",
+        "sha256": "9134d676ea81b8550ac7d21e3eec794b53e59ec1cfd14fda7eff7045aa954c7f"
+      },
+      "grade": {
+        "base_checked": 8,
+        "base_expected": 8,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3884.258,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 655,
+        "plus_expected": 655,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "9134d676ea81b8550ac7d21e3eec794b53e59ec1cfd14fda7eff7045aa954c7f",
+        "task_id": "HumanEval/111"
+      }
+    },
+    {
+      "handle": "673d92000a9b478ebdeaf2c62307c679",
+      "mode": "one-shot",
+      "task": "HumanEval/127",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 15627.68,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 591,
+        "path": "e8b4fe3c15a8a14b9e431ce6ffca9776d5dd4386e1eda0118ca6555040ebd95a.py",
+        "sha256": "e8b4fe3c15a8a14b9e431ce6ffca9776d5dd4386e1eda0118ca6555040ebd95a"
+      },
+      "grade": {
+        "base_checked": 8,
+        "base_expected": 8,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 3422.425,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 580,
+        "plus_expected": 580,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "e8b4fe3c15a8a14b9e431ce6ffca9776d5dd4386e1eda0118ca6555040ebd95a",
+        "task_id": "HumanEval/127"
+      }
+    },
+    {
+      "handle": "db95f40c466c46d981333047704c0e5d",
+      "mode": "plan-execute",
+      "task": "HumanEval/127",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 65648.791,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 6,
+        "outcome": "success",
+        "tokens": 15720,
+        "tool_calls": 4
+      },
+      "candidate": {
+        "bytes": 1270,
+        "path": "b1f1ad666e79b65cd0fa61e1b550ae1671756685daa2511318beba7363183c29.py",
+        "sha256": "b1f1ad666e79b65cd0fa61e1b550ae1671756685daa2511318beba7363183c29"
+      },
+      "grade": {
+        "base_checked": 8,
+        "base_expected": 8,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 2990.266,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 580,
+        "plus_expected": 580,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "b1f1ad666e79b65cd0fa61e1b550ae1671756685daa2511318beba7363183c29",
+        "task_id": "HumanEval/127"
+      }
+    },
+    {
+      "handle": "3a2af07118794466a74ec6a15a91793b",
+      "mode": "plan-execute",
+      "task": "HumanEval/129",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 67555.51,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 13312,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 2361,
+        "path": "e041fef9f1814f962b684a1dda441b3a2d9494faca98367572ec865372dc0625.py",
+        "sha256": "e041fef9f1814f962b684a1dda441b3a2d9494faca98367572ec865372dc0625"
+      },
+      "grade": {
+        "base_checked": 10,
+        "base_expected": 10,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4705.395,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 189,
+        "plus_expected": 189,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "e041fef9f1814f962b684a1dda441b3a2d9494faca98367572ec865372dc0625",
+        "task_id": "HumanEval/129"
+      }
+    },
+    {
+      "handle": "c0f5da8afe4c4298a784f2f701d5061b",
+      "mode": "one-shot",
+      "task": "HumanEval/129",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 93109.152,
+        "error_kind": "model",
+        "generation_success": false,
+        "model_calls": 1,
+        "outcome": "error",
+        "tool_calls": 0
+      },
+      "candidate": null,
+      "grade": {
+        "base_pass": false,
+        "error": "missing_candidate",
+        "passed": false,
+        "plus_pass": false
+      }
+    },
+    {
+      "handle": "1ed8072c88fb4877a4d18e73f9bde98d",
+      "mode": "one-shot",
+      "task": "HumanEval/132",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 83373.718,
+        "error_kind": "model",
+        "generation_success": false,
+        "model_calls": 1,
+        "outcome": "error",
+        "tool_calls": 0
+      },
+      "candidate": null,
+      "grade": {
+        "base_pass": false,
+        "error": "missing_candidate",
+        "passed": false,
+        "plus_pass": false
+      }
+    },
+    {
+      "handle": "0daa647190e34a018afb19b3727bb940",
+      "mode": "plan-execute",
+      "task": "HumanEval/132",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 171997.978,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 7,
+        "outcome": "success",
+        "tokens": 29049,
+        "tool_calls": 5
+      },
+      "candidate": {
+        "bytes": 1046,
+        "path": "67b0562d9475e141c36f02b9138b40a0753f53b38332852326e912775a7362fe.py",
+        "sha256": "67b0562d9475e141c36f02b9138b40a0753f53b38332852326e912775a7362fe"
+      },
+      "grade": {
+        "base_checked": 14,
+        "base_expected": 14,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4348.757,
+        "error": null,
+        "pass": false,
+        "passed": false,
+        "plus_checked": 1000,
+        "plus_expected": 1000,
+        "plus_pass": false,
+        "plus_status": "fail",
+        "source_sha256": "67b0562d9475e141c36f02b9138b40a0753f53b38332852326e912775a7362fe",
+        "task_id": "HumanEval/132"
+      }
+    },
+    {
+      "handle": "88ed861cd3104ae2b8b91911713f831b",
+      "mode": "plan-execute",
+      "task": "HumanEval/143",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 109673.757,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 7,
+        "outcome": "success",
+        "tokens": 16029,
+        "tool_calls": 5
+      },
+      "candidate": {
+        "bytes": 1051,
+        "path": "86450df510aaf14dcf78575713b27c6d0a0ff9ce4ff6af41e4baa114b205b221.py",
+        "sha256": "86450df510aaf14dcf78575713b27c6d0a0ff9ce4ff6af41e4baa114b205b221"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4414.213,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 1000,
+        "plus_expected": 1000,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "86450df510aaf14dcf78575713b27c6d0a0ff9ce4ff6af41e4baa114b205b221",
+        "task_id": "HumanEval/143"
+      }
+    },
+    {
+      "handle": "f308793bd8964808aed46ddc354ee89e",
+      "mode": "one-shot",
+      "task": "HumanEval/143",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 25263.429,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 1,
+        "outcome": "success",
+        "tool_calls": 0
+      },
+      "candidate": {
+        "bytes": 580,
+        "path": "08e7b86718481d14b036d406706ad80f67563a0b2c0b0a6c0e71a250f2d55663.py",
+        "sha256": "08e7b86718481d14b036d406706ad80f67563a0b2c0b0a6c0e71a250f2d55663"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 5079.484,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 1000,
+        "plus_expected": 1000,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "08e7b86718481d14b036d406706ad80f67563a0b2c0b0a6c0e71a250f2d55663",
+        "task_id": "HumanEval/143"
+      }
+    },
+    {
+      "handle": "92417de9cb344792ac205573dce37b13",
+      "mode": "one-shot",
+      "task": "HumanEval/145",
+      "result": {
+        "administrative_reconciliation": true,
+        "cleanup_ok": true,
+        "duration_unknown": true,
+        "error_kind": "controller_interrupted",
+        "generation_success": false,
+        "model_calls": 1,
+        "outcome": "error",
+        "provider_outcome_unknown": true,
+        "tool_calls": 0,
+        "usage_complete": false
+      },
+      "candidate": null,
+      "grade": {
+        "base_pass": false,
+        "error": "controller_interrupted",
+        "not_evaluated": true,
+        "passed": false,
+        "plus_pass": false
+      }
+    },
+    {
+      "handle": "9ee6029340254d979ae6d48fc04d8250",
+      "mode": "plan-execute",
+      "task": "HumanEval/145",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 111262.305,
+        "error_kind": "model",
+        "generation_success": false,
+        "model_calls": 3,
+        "outcome": "error",
+        "tokens": 1517,
+        "tool_calls": 1
+      },
+      "candidate": {
+        "bytes": 414,
+        "path": "7a5c9e6cb4cbac4500da147421870d0aaac0c5e8f98d646aca7a6349fa239c3e.py",
+        "sha256": "7a5c9e6cb4cbac4500da147421870d0aaac0c5e8f98d646aca7a6349fa239c3e"
+      },
+      "grade": {
+        "base_checked": 6,
+        "base_expected": 6,
+        "base_pass": false,
+        "base_status": "fail",
+        "duration_ms": 4260.015,
+        "error": null,
+        "pass": false,
+        "passed": false,
+        "plus_checked": 1000,
+        "plus_expected": 1000,
+        "plus_pass": false,
+        "plus_status": "fail",
+        "source_sha256": "7a5c9e6cb4cbac4500da147421870d0aaac0c5e8f98d646aca7a6349fa239c3e",
+        "task_id": "HumanEval/145"
+      }
+    },
+    {
+      "handle": "13f1472cc5d9430aae1fd620167a3c03",
+      "mode": "plan-execute",
+      "task": "HumanEval/149",
+      "result": {
+        "cleanup_ok": true,
+        "duration_ms": 54017.324,
+        "error_kind": null,
+        "generation_success": true,
+        "model_calls": 5,
+        "outcome": "success",
+        "tokens": 8392,
+        "tool_calls": 3
+      },
+      "candidate": {
+        "bytes": 898,
+        "path": "4b029a2df8aa02e4e6c8e262d6a41be7da597a6e02ea5179e5ac9bd88ff650c7.py",
+        "sha256": "4b029a2df8aa02e4e6c8e262d6a41be7da597a6e02ea5179e5ac9bd88ff650c7"
+      },
+      "grade": {
+        "base_checked": 7,
+        "base_expected": 7,
+        "base_pass": true,
+        "base_status": "pass",
+        "duration_ms": 4122.429,
+        "error": null,
+        "pass": true,
+        "passed": true,
+        "plus_checked": 979,
+        "plus_expected": 979,
+        "plus_pass": true,
+        "plus_status": "pass",
+        "source_sha256": "4b029a2df8aa02e4e6c8e262d6a41be7da597a6e02ea5179e5ac9bd88ff650c7",
+        "task_id": "HumanEval/149"
+      }
+    },
+    {
+      "handle": "257fc790aa5c44f284064b16de01d9b0",
+      "mode": "one-shot",
+      "task": "HumanEval/149",
+      "result": {
+        "outcome": "success",
+        "generation_success": true,
+        "cleanup_ok": true,
+        "error_kind": null,
+        "duration_ms": 19624.066,
+        "model_calls": 1,
+        "tool_calls": 0
+      },
+      "candidate": {
+        "path": "5614176ccf494cadd2adea4f7d60e84a0c2b1e76f9ff91c093d2c3796d8af8e7.py",
+        "sha256": "5614176ccf494cadd2adea4f7d60e84a0c2b1e76f9ff91c093d2c3796d8af8e7",
+        "bytes": 579
+      },
+      "grade": {
+        "task_id": "HumanEval/149",
+        "pass": true,
+        "base_pass": true,
+        "plus_pass": true,
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_expected": 7,
+        "plus_expected": 979,
+        "base_checked": 7,
+        "plus_checked": 979,
+        "source_sha256": "5614176ccf494cadd2adea4f7d60e84a0c2b1e76f9ff91c093d2c3796d8af8e7",
+        "error": null,
+        "duration_ms": 4044.285,
+        "passed": true
+      }
+    }
+  ],
+  "complete": true,
+  "scope": "20 frozen pilot tasks; no full-dataset or leaderboard rank claim"
+}

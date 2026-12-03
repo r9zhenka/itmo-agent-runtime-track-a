@@ -1,0 +1,64 @@
+{
+  "checked_at": "2026-12-03T19:18:27.470728+00:00",
+  "report": {
+    "checker": "evalplus",
+    "evalplus_version": "0.3.1",
+    "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "dataset_total": 164,
+    "selected_task_ids": [
+      "HumanEval/15"
+    ],
+    "grader_profile": "evalplus-container-v2-fsize256m",
+    "scope": "subset",
+    "image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+    "base_passed": 1,
+    "plus_passed": 1,
+    "passed": 1,
+    "results": [
+      {
+        "task_id": "HumanEval/15",
+        "pass": true,
+        "base_pass": true,
+        "plus_pass": true,
+        "base_status": "pass",
+        "plus_status": "pass",
+        "base_expected": 3,
+        "plus_expected": 134,
+        "base_checked": 3,
+        "plus_checked": 134,
+        "source_sha256": "ee7292b0dc09c04d6f18da62a7904c68861ec37e380f524092b33e1de40037ad",
+        "error": null,
+        "duration_ms": 17155.832
+      }
+    ],
+    "oracle_boundary": "Official oracle and candidate share checker container; not tamper-proof",
+    "limits": {
+      "wall_timeout_s": 120,
+      "memory_bytes": 1073741824,
+      "cpu_nano": 1000000000,
+      "pids": 64,
+      "tmpfs_bytes": 268435456,
+      "file_bytes": 268435456,
+      "network": "none"
+    }
+  },
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-03T19:18:10.421276291Z",
+    "FinishedAt": "2026-12-03T19:18:26.677146779Z"
+  },
+  "logs": {
+    "stdout": "{\"task_id\": \"HumanEval/15\", \"nonce\": \"febfcec73dd042189e8b240004c6c5b6\", \"evalplus_version\": \"0.3.1\", \"source_sha256\": \"ee7292b0dc09c04d6f18da62a7904c68861ec37e380f524092b33e1de40037ad\", \"base_status\": \"pass\", \"base_checked\": 3, \"base_expected\": 3, \"base_pass\": true, \"plus_status\": \"pass\", \"plus_checked\": 134, \"plus_expected\": 134, \"plus_pass\": true}\n",
+    "stderr": "",
+    "truncated": false
+  },
+  "model_calls": 0
+}

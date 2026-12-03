@@ -2,6 +2,36 @@
 
 ## Current checkpoint 3 implementation and evaluation
 
+Current feature base `ffd80e3` includes the installed **strict multiuser profile**
+on the existing Ubuntu host, alongside supported legacy mode. Strict SSH 2222 /
+loopback gateway 18081 belongs to a separate replay-only Compose project; legacy
+SSH 22/gateway 18080 retains the selected live plan-execute deployment. The current
+HumanEval branch `8b0a4bb` passed **493/493 offline tests in 81.625 s**:
+[report](evidence/humaneval-plus/offline.json). This is separate from the historical
+frozen `2d13990` live-quality campaign below.
+
+Strict evidence: **37/37 SSH/FUSE checks**, **16/16 real Docker checks**, plus
+[host configuration](evidence/multiuser/host-verification.json) and
+[actual worker/cgroup properties](evidence/multiuser/host-resources.json).
+[SSH report](evidence/multiuser/remote.json), [Docker report](evidence/multiuser/tenant-docker.json).
+Root broker maps SO_PEERCRED to trusted owner/UID 20001/20002 profiles, systemd
+workers and authoritative leases; workers never write root leases. Strict manager/
+watchdog enforce lease owner/UID/mode/expiry, and a separate SQLite tenant ledger
+controls admissions. See [multiuser](multiuser.md) and [ADR 0013](adr/0013-multiuser-isolation.md).
+
+The separate [HumanEval+ pilot](humaneval-report.md) is complete: **40/40 attempts**
+on the same 20 selected tasks, **one-shot 17/20 (85%)**, **plan-execute 18/20 (90%)**.
+[Independent audit](evidence/humaneval-plus/audit-pilot-final.json),
+[archive](evidence/humaneval-plus/pilot/README.md), [method](humaneval-plus.md).
+Known usage is **210648 tokens**, with **390000 held** for three unknown calls;
+conservative charge **600648/1000000** is not actual provider consumption.
+This small workflow comparison is not a full164 result or leaderboard rank;
+a one-task difference with different budgets does not establish causal superiority.
+Published MAIN `a31a1d0` has [green GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493)
+for offline and Docker jobs ([snapshot](evidence/cp3/current-main-ci.json)); that
+is separate from this unpushed493-test feature branch. Actual user GUI demo,
+reboot and root-broker/guard SIGKILL remain unverified by these reports.
+
 The [final report](cp3-report.md) records **351/351 live attempts**: one eligible
 `deepseek-ai/DeepSeek-V4.1-Flash-1017` model and three implemented harness policies.
 The selected pair is **plan-execute + that model**, accepted in [ADR 0012](adr/0012-final-harness-selection.md).
@@ -20,14 +50,14 @@ concurrency and budget confounds prevent a causal superiority claim.
   and [metrics](evidence/cp3/final-campaign/final-metrics.md) explain basis/composites,
   cost, failures and limits. Archived candidate bytes/hashes have their
   [own scope](evidence/cp3/final-campaign/candidate-artifacts.md).
-- Latest MAIN offline suite: **341/341 PASS, 66.072 s**, [report](evidence/cp3/ci-fix-20261202/validation.json).
-  [Post-campaign fixes](ci-oom-fix.md) add bounded OOM-state reconciliation and fresh
-  directory descriptions for quota scans; real hardening passed 9/9. New GitHub CI
-  for this patch is still pending. Historical campaign-stage 336 remains separate.
-  Earlier 330 client-fix and 326 UI/checker stages remain separate evidence.
+- Latest branch offline suite is 493/493 above. Earlier [435 multiuser tests](evidence/multiuser/offline.json),
+  [341 post-campaign fixes](evidence/cp3/ci-fix-20261202/validation.json),
+  [336 campaign-controller stage](evidence/cp3/current-validation/authorized200-offline.json),
+  330 client-fix and 326 UI/checker stages retain separate source scopes.
+  [OOM/quota-scan fixes](ci-oom-fix.md) are not retroactive score changes.
   Ubuntu acceptance is a different snapshot: **291 tests, 15/15 integration steps,
-  cleanup PASS**, including Docker/SSH/FUSE, history restart, synthetic39/39 and
-  recorded9/9: [summary](evidence/cp3/ubuntu/summary.json).
+  cleanup PASS**, including history restart and synthetic39/39/recorded9/9:
+  [summary](evidence/cp3/ubuntu/summary.json). None of these is a new CI result.
 - The historical cap 100-million stop preserved 288 observations. Explicit
   [200-million authorization](evidence/cp3/budget-authorization-200m.json) allowed
   only 63 never-started slots; the versioned external adapter retained previous
@@ -41,13 +71,14 @@ concurrency and budget confounds prevent a causal superiority claim.
 - MAIN includes owner-scoped SQLite history and GUI/API viewing. Its later
   `RemoteClient.event_batch()` dead-helper guard is separately tested; the live
   matrix measured the older frozen CLI and does not measure that fix or new UI.
-- There are **12 ADR records**. [0008](adr/0008-evaluation.md)'s deferred selection
+- There are **13 ADR records**, including the strict isolation decision 0013. [0008](adr/0008-evaluation.md)'s deferred selection
   is superseded by 0012; [0011](adr/0011-harness-comparison.md)'s design completed.
   [Selected-policy deployment](evidence/cp3/final-campaign/selected-policy-deployment.json)
   is confirmed after the campaign: only harness was recreated, source/images/model/
   limits match the frozen manifest, with zero generation requests.
 
-No new GitHub CI run, oral rehearsal or actual user GUI demo is claimed here.
+The green MAIN CI above validates its own snapshot, not the current feature branch.
+No personal oral rehearsal or actual current user GUI demo is claimed here.
 
 ## Historical checkpoint 2 implementation and acceptance
 
@@ -179,14 +210,15 @@ These are separately versioned checks, not new live quality evidence; the
 Frozen-manifest validation, resumable benchmark scheduling, event archives and
 basis/composite analysis are implemented. The [completion plan](cp3-plan.md),
 [defense guide](cp3-defense.md) and [self-check](cp3-self-check.md) distinguish these
-preparations from the outstanding measured comparison. No winning pair is declared.
+implementation checks from the already completed frozen quality comparison.
+That campaign selected plan-execute; strict replay acceptance is not a new ranking.
 
 ## Checkpoint 3 closeout
 
 The planned runtime/history implementation, three-policy comparison, uniform
 checker audit and [selection ADR 0012](adr/0012-final-harness-selection.md) are complete.
 Use the [final report](cp3-report.md), [defense guide](cp3-defense.md) and
-[35-question self-check](cp3-self-check.md) to prepare the explanation.
+[40-question self-check](cp3-self-check.md) to prepare the explanation.
 
 - Preserve the separate [selected-policy deployment proof](evidence/cp3/final-campaign/selected-policy-deployment.json);
   deployment was confirmed without new generation calls.

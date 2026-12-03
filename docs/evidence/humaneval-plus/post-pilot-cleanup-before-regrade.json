@@ -1,0 +1,151 @@
+{
+  "captured_at": "2026-12-03T20:46:42.061597+00:00",
+  "purpose": "Post-pilot read-only resource snapshot; no lifecycle changes or paid calls",
+  "method": {
+    "local": "docker ps -a filtered exact external-grader label; ps argv parsed internally",
+    "ubuntu": "SSH public alias; docker ps -a metadata; docker top PID/comm only; exact python -m worker matching; /proc/self/mountinfo fuse.rclone count",
+    "scope": "Point-in-time evidence, not proof of absence over the entire study; full process commands, secrets and environment are not archived"
+  },
+  "local": {
+    "external_grader_container_count": 1,
+    "external_grader_container_ids": [
+      "2589d60065bb"
+    ],
+    "worker_counts": {
+      "rclone": 0,
+      "mount_guard": 0,
+      "remote_mount": 0,
+      "humaneval_paid_controller": 0,
+      "regrade_saved": 1
+    }
+  },
+  "ubuntu": {
+    "captured_at": "2026-12-03T20:46:44.566803+00:00",
+    "containers": [
+      {
+        "id": "1425d62bb398",
+        "name": "project-a-multiuser-gateway-1",
+        "image": "project-a-multiuser:dev",
+        "compose_service": "gateway",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "7d9d649ce433",
+        "name": "project-a-multiuser-harness-1",
+        "image": "project-a-multiuser:dev",
+        "compose_service": "harness",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "4ff765dd09b8",
+        "name": "project-a-multiuser-sandbox-manager-1",
+        "image": "project-a-multiuser:dev",
+        "compose_service": "sandbox-manager",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "109e909467c0",
+        "name": "project-a-multiuser-llm-proxy-1",
+        "image": "project-a-multiuser:dev",
+        "compose_service": "llm-proxy",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "184805fb7b0e",
+        "name": "project-a-multiuser-sandbox-watchdog-1",
+        "image": "project-a-multiuser:dev",
+        "compose_service": "sandbox-watchdog",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "4ef9a82f451e",
+        "name": "project-a-multiuser-sandbox-image-1",
+        "image": "project-a-multiuser-sandbox:dev",
+        "compose_service": "sandbox-image",
+        "compose_project": "project-a-multiuser",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "17c0283ddc7b",
+        "name": "project-a-cp1-llm-proxy-1",
+        "image": "project-a-service:cp1",
+        "compose_service": "llm-proxy",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "a5efc688f4f5",
+        "name": "project-a-cp1-harness-1",
+        "image": "project-a-service:cp1",
+        "compose_service": "harness",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "74dd3c864414",
+        "name": "project-a-cp1-gateway-1",
+        "image": "project-a-service:cp1",
+        "compose_service": "gateway",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "011a5e5f9e76",
+        "name": "project-a-cp1-sandbox-manager-1",
+        "image": "project-a-service:cp1",
+        "compose_service": "sandbox-manager",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "07fd5bfceafb",
+        "name": "project-a-cp1-sandbox-watchdog-1",
+        "image": "project-a-service:cp1",
+        "compose_service": "sandbox-watchdog",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      },
+      {
+        "id": "0d9dd1580078",
+        "name": "project-a-cp1-sandbox-image-1",
+        "image": "e896f6c31da4",
+        "compose_service": "sandbox-image",
+        "compose_project": "project-a-cp1",
+        "sandbox_guard": ""
+      }
+    ],
+    "command_container_count": 0,
+    "command_containers": [],
+    "non_compose_container_count": 0,
+    "llm_proxy_pid_comm": [
+      {
+        "pid": 1296620,
+        "comm": "docker-init"
+      },
+      {
+        "pid": 1296740,
+        "comm": "python"
+      },
+      {
+        "pid": 2482087,
+        "comm": "python"
+      }
+    ],
+    "worker_counts": {
+      "rclone": 0,
+      "mount_guard": 0,
+      "remote_mount": 0
+    },
+    "rclone_mount_count": 0
+  },
+  "model_calls": 0,
+  "candidate_execution": false,
+  "killed_processes": 0,
+  "restarted_services": 0,
+  "pass": false
+}

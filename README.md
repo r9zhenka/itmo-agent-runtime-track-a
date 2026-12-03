@@ -16,9 +16,12 @@ service restarts; it does not resume commands or restore active sessions. See
 [history, identities and backup](docs/history.md). `make down` / Compose `down -v`
 deletes the history volume as well as traces.
 
-Preparation materials: [current architecture with SQLite](docs/cp3-architecture.md),
+Presentation: [9-slide PDF](docs/cp3-slides.pdf) / [offline HTML with notes](docs/cp3-slides.html).
+Use ←/→ to navigate and N for speaker notes.
+
+Preparation materials: [current architecture and profiles](docs/cp3-architecture.md),
 [10–15 minute defense guide](docs/cp3-defense.md),
-[35-question self-check](docs/cp3-self-check.md), and
+[40-question self-check](docs/cp3-self-check.md), and
 [local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
 
 The [checkpoint-3 comparison](docs/cp3-report.md) is **complete: 351/351 live attempts**,
@@ -56,7 +59,9 @@ scopes: [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
 Synthetic39/39 and recorded9/9 validate infrastructure, not live-model quality.
 The measured frozen `2d13990` CLI retains the old watch behavior; the later MAIN
 client guard and UI were tested separately and are not measured by this matrix.
-No new GitHub CI run or actual user GUI demonstration is claimed.
+Published MAIN `a31a1d0` passed [GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493): offline and isolated Docker acceptance.
+The current feature source has493 local offline tests and separate host evidence;
+it is not yet published/validated by GitHub CI. Actual user GUI rehearsal remains separate.
 
 ## Historical checkpoint 1 and 2 evidence
 
@@ -239,11 +244,19 @@ reconnection never resubmits the user message.
 
 ## External HumanEval+ experiment
 
-An optional [HumanEval+ adapter and protocol](docs/humaneval-plus.md) evaluates
-one-shot generation and the actual plan-execute Harness using pinned official
-EvalPlus tests in isolated Docker. The authorized pilot freezes20 tasks/40 solutions
-and a1M-token admission cap; it does not change the completed351-run BAF campaign.
-Published full164 model scores are reference context, not a rank for our subset.
+The completed [HumanEval+ pilot](docs/humaneval-report.md) evaluates 20 frozen
+tasks in two workflows with the same DeepSeek model: **one-shot 17/20 (85%)**,
+**plan-execute Harness 18/20 (90%)**. Official EvalPlus 0.3.1 tests run in isolated
+Docker. Known usage was 210,648 tokens; 390,000 remain reserved for unknown usage
+(admission charge 600,648 of 1,000,000). Failures stay in the denominator.
+
+Open the [raw archive and traces](docs/evidence/humaneval-plus/pilot/README.md),
+[independent audit](docs/evidence/humaneval-plus/audit-pilot-final.json), or
+[method and reproduction commands](docs/humaneval-plus.md). Archive audit needs
+no model access; saved candidates can be regraded with Docker without model calls.
+This optional pilot leaves the completed 351-run BAF campaign unchanged.
+The sample, call/tool budgets and infrastructure errors prevent a claim of agent
+superiority or a rank against published full-164 model scores.
 
 ## Tests and benchmarks
 
@@ -363,7 +376,8 @@ python3 -m scripts.benchmark --ssh-host YOUR_SSH_ALIAS \
 
 Choose a model permitted by the course and record its exact version, Intelligence
 Index and verification date before collecting quality results. The first pair's
-campaign is complete; comparative pair selection remains pending. Summarize raw
+campaign is complete; the three-policy comparison and plan-execute selection
+are documented in [the final CP3 report](docs/cp3-report.md). Summarize raw
 results with `python3 -m scripts.summarize_benchmark`; see
 [repeats, completeness and statistics](docs/performance.md#summarize-a-model-campaign).
 

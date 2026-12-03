@@ -1,0 +1,13 @@
+{
+  "generation_success": true,
+  "cleanup_ok": true,
+  "outcome": "success",
+  "error_kind": null,
+  "model_calls": 3,
+  "tool_calls": 1,
+  "tokens": 0,
+  "duration_ms": 7276.752,
+  "scope": "Actual Harness/SSH/FUSE/Docker tools with fixed fixture model; no generated code executed on host; not a quality score",
+  "live_model_calls": 0,
+  "fixture_calls": 3
+}

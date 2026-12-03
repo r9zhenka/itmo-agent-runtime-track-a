@@ -1,0 +1,63 @@
+{
+  "report": {
+    "checker": "evalplus",
+    "evalplus_version": "0.3.1",
+    "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "dataset_total": 164,
+    "selected_task_ids": [
+      "HumanEval/15"
+    ],
+    "scope": "subset",
+    "image_id": "sha256:d9ba072ee46b634be1b17e018799aa483eeedbea26ae3deb2fbf15faef5942d7",
+    "base_passed": 0,
+    "plus_passed": 0,
+    "passed": 0,
+    "results": [
+      {
+        "task_id": "HumanEval/15",
+        "pass": false,
+        "base_pass": false,
+        "plus_pass": false,
+        "base_status": "not_evaluated",
+        "plus_status": "not_evaluated",
+        "base_expected": 3,
+        "plus_expected": 134,
+        "base_checked": null,
+        "plus_checked": null,
+        "source_sha256": "ee7292b0dc09c04d6f18da62a7904c68861ec37e380f524092b33e1de40037ad",
+        "error": {
+          "kind": "grader",
+          "message": "EvalPlus checker process failed or exceeded memory"
+        },
+        "duration_ms": 9990.276
+      }
+    ],
+    "oracle_boundary": "Official oracle and candidate share checker container; not tamper-proof",
+    "limits": {
+      "wall_timeout_s": 120,
+      "memory_bytes": 1073741824,
+      "cpu_nano": 1000000000,
+      "pids": 64,
+      "tmpfs_bytes": 268435456,
+      "network": "none"
+    }
+  },
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 1,
+    "Error": "",
+    "StartedAt": "2026-12-03T19:15:41.065442368Z",
+    "FinishedAt": "2026-12-03T19:15:50.67178752Z"
+  },
+  "logs": {
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/opt/external_benchmarks/humaneval_grader.py\", line 216, in <module>\n    worker()\n  File \"/opt/external_benchmarks/humaneval_grader.py\", line 47, in worker\n    oracle = get_groundtruth({task[\"task_id\"]: task},\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/evalplus/evaluate.py\", line 74, in get_groundtruth\n    pickle.dump(expected_output, f)\nOSError: [Errno 27] File too large\n",
+    "truncated": false
+  }
+}

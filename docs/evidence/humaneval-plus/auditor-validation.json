@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic data-only auditor regressions, not model evaluation",
+  "completed_at_utc": "2026-12-03T19:53:21.824017+00:00",
+  "command": "python3 -B docs/evidence/humaneval-plus/test_audit_pilot.py -v",
+  "tests": 9,
+  "status": "PASS",
+  "candidate_execution": false,
+  "paid_calls": 0,
+  "auditor_sha256": "0c217680722a9a56be7e74601856a0841cfbc5eed75970a6d39e88d385896291",
+  "test_sha256": "9ee6f90faf8e314a534ea6ca240b6ea3b1bba86c20b782194e48668cbc8af5c6",
+  "frozen_source_files_checked": 51,
+  "frozen_source_unchanged": true,
+  "negative_cases": [
+    "duplicate/parallel start",
+    "settlement without intent",
+    "grade before result",
+    "next RPC after unknown",
+    "all unknown calls counted against cap",
+    "candidate hash/unsafe path",
+    "raw partial usage mismatch",
+    "incomplete tail",
+    "final summary disagreement"
+  ]
+}

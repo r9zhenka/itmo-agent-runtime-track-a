@@ -1,0 +1,91 @@
+{
+  "revision": "completed-humanEval-pilot-footer",
+  "checked_at_utc": "2026-12-03T20:44:17.009338+00:00",
+  "html_sha256": "f560b36ea9159a3ad9838a90066a27a02c42c771e36da101020b019c6b4f95f3",
+  "pdf_sha256": "2f2b7bfddb979dc87343543491a5e6d8a3ab54e1f9cba06a343fbe324fcb4261",
+  "slides": 9,
+  "pdf_pages": 9,
+  "pdf_page_points": [
+    960,
+    540
+  ],
+  "matrix_rows": 39,
+  "matrix_cells": 117,
+  "matrix_data_unchanged": true,
+  "corrected_BAF_totals": [
+    106,
+    114,
+    102
+  ],
+  "relative_links": 20,
+  "missing_links": [],
+  "browser_layout": [
+    {
+      "slide": 1,
+      "overflow": [],
+      "content_client": 555,
+      "content_scroll": 555
+    },
+    {
+      "slide": 2,
+      "overflow": [],
+      "content_client": 484,
+      "content_scroll": 484
+    },
+    {
+      "slide": 3,
+      "overflow": [],
+      "content_client": 471,
+      "content_scroll": 471
+    },
+    {
+      "slide": 4,
+      "overflow": [],
+      "content_client": 516,
+      "content_scroll": 516
+    },
+    {
+      "slide": 5,
+      "overflow": [],
+      "content_client": 510,
+      "content_scroll": 510
+    },
+    {
+      "slide": 6,
+      "overflow": []
+    },
+    {
+      "slide": 7,
+      "overflow": [],
+      "content_client": 511,
+      "content_scroll": 511
+    },
+    {
+      "slide": 8,
+      "overflow": [],
+      "content_client": 511,
+      "content_scroll": 511
+    },
+    {
+      "slide": 9,
+      "overflow": []
+    }
+  ],
+  "humaneval": {
+    "planned": 40,
+    "strict_passed": {
+      "one-shot": 17,
+      "plan-execute": 18
+    },
+    "known_tokens": 210648,
+    "held_tokens": 390000,
+    "unknown_calls": 3,
+    "controller_lost_failures_retained": 1,
+    "no_superiority_or_full164_claim": true,
+    "summary_sha256": "84b3ba43ade7ad9b36114cb59b5197ecd642468809a99fa35845e5aab0fa852c",
+    "independent_audit": "docs/evidence/humaneval-plus/audit-pilot-final.json"
+  },
+  "frozen_source_files_checked": 51,
+  "frozen_source_unchanged": true,
+  "paid_calls": 0
+}

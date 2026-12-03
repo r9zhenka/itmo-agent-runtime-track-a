@@ -1,0 +1,229 @@
+{
+  "auditor": "independent-stdlib-humanEvalPlus-pilot-v1",
+  "valid_journal_prefix": true,
+  "captured_at_utc": "2026-12-03T19:50:25.651086+00:00",
+  "scope": "20 deterministic HumanEval+ tasks x 2 modes; not full164, no leaderboard-rank claim",
+  "manifest_fingerprint": "086c3a83b2e690faa3bc82c2e59fd1a64d8112b7a687320005ba9fb4cf0bde10",
+  "manifest_file_sha256": "1ce59dbfc7005a65b8400f324ad0cdf83b4cfce9adc3e009166da08311d6f424",
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "seed": 42,
+  "snapshot": {
+    "bytes": 44702,
+    "sha256": "7b5c4e0784aba81a3dbe714ba7646dbfd2d68b465a2a633fb24552a950fe8a71",
+    "complete_prefix_sha256": "7b5c4e0784aba81a3dbe714ba7646dbfd2d68b465a2a633fb24552a950fe8a71",
+    "events": 89,
+    "last_event_fingerprint": "c088287c3cd0bf441bcd23552b1377442b5fdf7e2f3f5139cfbbc08ce5770215",
+    "incomplete_tail_bytes": 0
+  },
+  "planned_solutions": 40,
+  "started": 10,
+  "finished": 10,
+  "graded": 9,
+  "complete": false,
+  "budget": {
+    "token_budget": 1000000,
+    "charged_tokens": 41943,
+    "known_tokens": 41943,
+    "held_tokens": 0,
+    "unknown_calls": 0,
+    "model_calls_started": 30,
+    "within_cap": true
+  },
+  "modes": {
+    "one-shot": {
+      "planned": 20,
+      "started": 5,
+      "finished": 5,
+      "graded": 5,
+      "passed": 5,
+      "candidate_code_plus_pass": 5,
+      "unresolved": 15,
+      "pass_fraction_planned_lower": 0.25,
+      "pass_fraction_planned_upper": 1.0,
+      "duration_N": 5,
+      "median_duration_ms": 10022.302,
+      "p95_duration_ms_nearest_rank": 22003.253,
+      "charged_tokens": 3293,
+      "known_tokens": 3293,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls_started": 5,
+      "wilson_95": null
+    },
+    "plan-execute": {
+      "planned": 20,
+      "started": 5,
+      "finished": 5,
+      "graded": 4,
+      "passed": 4,
+      "candidate_code_plus_pass": 4,
+      "unresolved": 16,
+      "pass_fraction_planned_lower": 0.2,
+      "pass_fraction_planned_upper": 1.0,
+      "duration_N": 5,
+      "median_duration_ms": 49781.335,
+      "p95_duration_ms_nearest_rank": 56962.409,
+      "charged_tokens": 38650,
+      "known_tokens": 38650,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls_started": 25,
+      "wilson_95": null
+    }
+  },
+  "source": {
+    "manifest_files": 51,
+    "checked": true
+  },
+  "transcripts": {
+    "requests_checked": 30,
+    "responses_checked": 30,
+    "missing_request_tickets": [],
+    "complete_usage_without_response_tickets": [],
+    "response_usage_differences": []
+  },
+  "summary": {
+    "present": true,
+    "sha256": "e2bdea726f842bbe2d486ad3efb6ca013144937f085e26ea4a24632121c1a297",
+    "aligned_with_snapshot": false,
+    "differences": [
+      "budget.charged_tokens",
+      "budget.known_tokens",
+      "budget.model_calls_started",
+      "modes.plan-execute.started",
+      "modes.plan-execute.finished",
+      "performance.plan-execute.reported_tokens",
+      "performance.plan-execute.model_calls",
+      "performance.plan-execute.median_duration_ms",
+      "never_started"
+    ]
+  },
+  "never_started": [
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/21"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/21"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/26"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/26"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/30"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/30"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/53"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/53"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/55"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/55"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/67"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/67"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/75"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/75"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/85"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/85"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/111"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/111"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/127"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/127"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/129"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/129"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/132"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/132"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/143"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/143"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/145"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/145"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/149"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/149"
+    }
+  ],
+  "unfinished_handles": [],
+  "unsettled_tickets": [],
+  "resume_evidence": "Unique solution keys and no next RPC after pending/unknown usage are verified. Process restart boundaries are not recorded in this journal; independent process-level no-resume attestation is unavailable.",
+  "candidate_execution": false,
+  "paid_calls_by_auditor": 0
+}

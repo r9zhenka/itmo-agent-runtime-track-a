@@ -1,0 +1,150 @@
+{
+  "checked_at": "2026-12-03T19:11:00.800261+00:00",
+  "model_calls": 0,
+  "cases": {
+    "canonical": {
+      "report": {
+        "checker": "evalplus",
+        "evalplus_version": "0.3.1",
+        "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "dataset_total": 164,
+        "selected_task_ids": [
+          "HumanEval/0"
+        ],
+        "scope": "subset",
+        "image_id": "sha256:d9ba072ee46b634be1b17e018799aa483eeedbea26ae3deb2fbf15faef5942d7",
+        "base_passed": 1,
+        "plus_passed": 1,
+        "passed": 1,
+        "results": [
+          {
+            "task_id": "HumanEval/0",
+            "pass": true,
+            "base_pass": true,
+            "plus_pass": true,
+            "base_status": "pass",
+            "plus_status": "pass",
+            "base_expected": 7,
+            "plus_expected": 999,
+            "base_checked": 7,
+            "plus_checked": 999,
+            "source_sha256": "8a5ef48dad7efb1cebfec51b05941aa78eab9c3c8cd4377b6b2903b1f92793c6",
+            "error": null,
+            "duration_ms": 4250.375
+          }
+        ],
+        "oracle_boundary": "Official oracle and candidate share checker container; not tamper-proof",
+        "limits": {
+          "wall_timeout_s": 120,
+          "memory_bytes": 1073741824,
+          "cpu_nano": 1000000000,
+          "pids": 64,
+          "tmpfs_bytes": 268435456,
+          "network": "none"
+        }
+      },
+      "logs": {
+        "stdout": "{\"task_id\": \"HumanEval/0\", \"nonce\": \"0e3948ba356346a78c85ab1934da67bc\", \"evalplus_version\": \"0.3.1\", \"source_sha256\": \"8a5ef48dad7efb1cebfec51b05941aa78eab9c3c8cd4377b6b2903b1f92793c6\", \"base_status\": \"pass\", \"base_checked\": 7, \"base_expected\": 7, \"base_pass\": true, \"plus_status\": \"pass\", \"plus_checked\": 999, \"plus_expected\": 999, \"plus_pass\": true}\n",
+        "stderr": "",
+        "truncated": false
+      }
+    },
+    "wrong": {
+      "report": {
+        "checker": "evalplus",
+        "evalplus_version": "0.3.1",
+        "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "dataset_total": 164,
+        "selected_task_ids": [
+          "HumanEval/0"
+        ],
+        "scope": "subset",
+        "image_id": "sha256:d9ba072ee46b634be1b17e018799aa483eeedbea26ae3deb2fbf15faef5942d7",
+        "base_passed": 0,
+        "plus_passed": 0,
+        "passed": 0,
+        "results": [
+          {
+            "task_id": "HumanEval/0",
+            "pass": false,
+            "base_pass": false,
+            "plus_pass": false,
+            "base_status": "fail",
+            "plus_status": "fail",
+            "base_expected": 7,
+            "plus_expected": 999,
+            "base_checked": 7,
+            "plus_checked": 999,
+            "source_sha256": "d31206a92cabad250940a2d1af3d5835a788a68340d5ef6418b090b22a036346",
+            "error": null,
+            "duration_ms": 3800.111
+          }
+        ],
+        "oracle_boundary": "Official oracle and candidate share checker container; not tamper-proof",
+        "limits": {
+          "wall_timeout_s": 120,
+          "memory_bytes": 1073741824,
+          "cpu_nano": 1000000000,
+          "pids": 64,
+          "tmpfs_bytes": 268435456,
+          "network": "none"
+        }
+      },
+      "logs": {
+        "stdout": "{\"task_id\": \"HumanEval/0\", \"nonce\": \"917b844583d04321ac6b73cd1baabd7b\", \"evalplus_version\": \"0.3.1\", \"source_sha256\": \"d31206a92cabad250940a2d1af3d5835a788a68340d5ef6418b090b22a036346\", \"base_status\": \"fail\", \"base_checked\": 7, \"base_expected\": 7, \"base_pass\": false, \"plus_status\": \"fail\", \"plus_checked\": 999, \"plus_expected\": 999, \"plus_pass\": false}\n",
+        "stderr": "",
+        "truncated": false
+      }
+    },
+    "timeout": {
+      "report": {
+        "checker": "evalplus",
+        "evalplus_version": "0.3.1",
+        "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "dataset_total": 164,
+        "selected_task_ids": [
+          "HumanEval/0"
+        ],
+        "scope": "subset",
+        "image_id": "sha256:d9ba072ee46b634be1b17e018799aa483eeedbea26ae3deb2fbf15faef5942d7",
+        "base_passed": 0,
+        "plus_passed": 0,
+        "passed": 0,
+        "results": [
+          {
+            "task_id": "HumanEval/0",
+            "pass": false,
+            "base_pass": false,
+            "plus_pass": false,
+            "base_status": "not_evaluated",
+            "plus_status": "not_evaluated",
+            "base_expected": 7,
+            "plus_expected": 999,
+            "base_checked": null,
+            "plus_checked": null,
+            "source_sha256": "eee39d7ace1da0a9408f29be0740420012249539f0ea6a7e6860aa340cf0a060",
+            "error": {
+              "kind": "timeout",
+              "message": "EvalPlus container exceeded wall timeout"
+            },
+            "duration_ms": 5200.091
+          }
+        ],
+        "oracle_boundary": "Official oracle and candidate share checker container; not tamper-proof",
+        "limits": {
+          "wall_timeout_s": 5,
+          "memory_bytes": 1073741824,
+          "cpu_nano": 1000000000,
+          "pids": 64,
+          "tmpfs_bytes": 268435456,
+          "network": "none"
+        }
+      },
+      "logs": {
+        "stdout": "{\"task_id\": \"HumanEval/0\", \"nonce\": \"917b844583d04321ac6b73cd1baabd7b\", \"evalplus_version\": \"0.3.1\", \"source_sha256\": \"d31206a92cabad250940a2d1af3d5835a788a68340d5ef6418b090b22a036346\", \"base_status\": \"fail\", \"base_checked\": 7, \"base_expected\": 7, \"base_pass\": false, \"plus_status\": \"fail\", \"plus_checked\": 999, \"plus_expected\": 999, \"plus_pass\": false}\n",
+        "stderr": "",
+        "truncated": false
+      }
+    }
+  }
+}

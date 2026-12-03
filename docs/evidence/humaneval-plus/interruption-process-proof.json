@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-03T20:21:11.537859+00:00",
+  "campaign_root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.humaneval-plus/results/humaneval-plus/pilot-seed42",
+  "manifest_fingerprint": "086c3a83b2e690faa3bc82c2e59fd1a64d8112b7a687320005ba9fb4cf0bde10",
+  "journal_sha256": "ead4f0511c2fa0f889e7700f3c2b753e9217cae0a142ad032db658cc23057913",
+  "source_fingerprint": "f4ec1185a47c8755a80f7a7f60e557e5ed8f45bebf440920cf442b13eeea9b85",
+  "controller_processes": 0,
+  "bridge_exec_processes": 0,
+  "grader_containers": 0,
+  "controller_exit_code": 143,
+  "termination_cause": "unknown",
+  "provider_outcome": "unknown; reservation retained",
+  "lost_task": "HumanEval/145",
+  "lost_mode": "one-shot"
+}

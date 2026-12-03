@@ -1,5 +1,7 @@
 # ЧП3: рассказ и демонстрация на 10–15 минут
 
+Срок фиксации версии по объявлению: **4 декабря 2026, 15:00 МСК (12:00 UTC)**.
+
 **Эксперимент завершён 351/351 live attempts.** Выбрана **plan-execute +
 `deepseek-ai/DeepSeek-V4.1-Flash-1017`**: 114/117 после аудита; baseline 106/117,
 verify-final 102/117. [ADR 0012](adr/0012-final-harness-selection.md) объясняет выбор
@@ -19,13 +21,45 @@ baseline. Это наблюдаемое сравнение фиксирован�
 на Ubuntu plan-execute, пересоздан только harness, frozen source/images/точный model
 ID/лимиты сохранены, generation requests 0. [Resources](evidence/cp3/final-campaign/resources.json):
 117 final-cohort sessions closed, helpers/guards/rclone/FUSE/command containers 0.
-Последняя MAIN [offline suite](evidence/cp3/current-validation/authorized200-offline.json)
-**336/336 PASS, 73.695 s**. Ubuntu 291/15 steps — [отдельная приёмка](evidence/cp3/ubuntu/summary.json).
+Текущий feature `ffd80e3` добавляет установленный strict multiuser профиль:
+**37/37 SSH/FUSE**, **16/16 Docker**, реальные UID/groups/cgroups подтверждены
+[host evidence](evidence/multiuser/host-verification.json). Текущая HumanEval branch
+`8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
+Исторические 336 controller-stage, 341 post-campaign fixes и Ubuntu 291/15 steps
+[своего снимка](evidence/cp3/ubuntu/summary.json) сохранены отдельно; они не latest 493.
+Frozen 2d13990 quality 351 и corrected 106/114/102 не переоценены новым feature.
 Новый client guard/GUI не измерялись frozen CLI этой кампании. Новая CI, личная
 устная репетиция и фактический пользовательский GUI-показ здесь не заявляются.
 
-Рядом: [самопроверка 35 вопросов](cp3-self-check.md), [отчёт](cp3-report.md),
+Слайды: [PDF](cp3-slides.pdf), [HTML](cp3-slides.html); ←/→ и N для заметок.
+
+Рядом: [самопроверка 40 вопросов](cp3-self-check.md), [отчёт](cp3-report.md),
 [архитектура ЧП3](cp3-architecture.md), [SQLite](history.md), [ADR index](adr/README.md).
+
+## Два профиля: назвать до показа
+
+| Что | Legacy/live quality | Strict multiuser acceptance |
+|---|---|---|
+| SSH/gateway | Admin 22 /18080 | Отдельный 2222 /loopback 18081 |
+| Запуск mount | Прежний remote_mount helper/guard | ForceCommand broker_client → root broker → systemd guard |
+| Lease/UID | Legacy guard пишет lease, default UID 1000 | Broker пишет authoritative owner/UID lease; Alice 20001, Bob 20002 |
+| Модель | Выбранный plan-execute + live DeepSeek | Отдельный `project-a-multiuser`, replay, provider calls 0 |
+
+Старая поддержка остаётся; quality-результаты принадлежат только frozen
+legacy 351, а не strict replay. Ссылки: [multiuser](multiuser.md),
+[37 SSH checks](evidence/multiuser/remote.json), [16 Docker](evidence/multiuser/tenant-docker.json),
+[ADR 0013](adr/0013-multiuser-isolation.md). Всего 13 ADR records.
+
+Отдельный HumanEval+ пилот завершён: **40/40 попыток на тех же 20 выбранных задачах**,
+one-shot **17/20 (85%)**, plan-execute **18/20 (90%)**. [Отчёт](humaneval-report.md),
+[независимый аудит](evidence/humaneval-plus/audit-pilot-final.json),
+[архив](evidence/humaneval-plus/pilot/README.md). Known usage — 210648 токенов;
+390000 удержаны за 3 unknown calls; charge 600648/1000000 — консервативный учёт,
+не измеренный расход провайдера. Это малый пилот разных workflow и бюджетов,
+не полный HumanEval+ 164 и не leaderboard rank; перевес одной задачи не доказывает
+причинного превосходства plan-execute. [Методика](humaneval-plus.md).
+Новый CI/push, личная GUI-демонстрация, reboot и root-broker/guard SIGKILL
+этими проверками не подтверждаются.
 
 ## Первая минута
 
@@ -91,6 +125,19 @@ baseline принимает сразу, plan-execute сначала требуе
 означает нормальное завершение этого цикла; соответствие заданию проверяет
 отдельный чекер.
 
+### Короткий реальный strict сценарий
+
+Alice подключает Fedora-папку с `src/alice_dates.py`/`parse_date` как `pa_u20001`
+через 2222 и reverse port 22001. Root broker получает UID 20001 из SO_PEERCRED,
+находит owner `alice` в серверном profile, создаёт opaque workspace и запускает
+systemd guard под выделенным UID/GID с очищенными supplementary groups.
+Worker после FUSE/probe шлёт heartbeat; только root broker выдаёт/продлевает lease.
+Gateway получает owner из HTTP token, manager сверяет его с lease и запускает
+настоящий RunCommand под UID 20001. Bundled B2.1 replay находит файл и пишет
+`answer.txt` в исходную Fedora-папку. Bob UID 20002 не получает чужие session,
+workspace/history; helper EOF отзывает lease и приводит к cleanup. Это
+[автоматизированная приёмка](evidence/multiuser/remote.json), не личный GUI-показ.
+
 ## Монтирование, права и сбои
 
 Путь данных: папка Fedora → локальный WebDAV exporter → обратный SSH-туннель →
@@ -105,14 +152,18 @@ rclone и Docker. `.git`, traversal, символические и жёстки�
 WebDAV не поддерживает всю POSIX-семантику, например произвольную дозапись и chmod.
 Подробнее: [remote mount](remote-mount.md), [hardening](hardening.md).
 
-Контейнер инструмента по умолчанию UID/GID 1000:1000, без capabilities, без сети,
+В legacy контейнер инструмента по умолчанию UID/GID 1000:1000; в strict UID/GID
+20001/20002 берётся из root lease, а не публичного запроса. В обоих profiles нет capabilities/сети,
 с read-only корнем и ограниченным tmpfs. Manager и watchdog имеют Docker socket
 и входят в доверенную часть системы. Контейнер разделяет ядро Ubuntu; отдельное
 ядро от Fedora обеспечивает VM. Нельзя выдавать контейнер за полноценную VM.
 
-`runtime.remote_mount` — SSH-helper на Ubuntu. Он запускает отдельный host-процесс
-`mount_guard`, который владеет rclone/FUSE. Guard примерно раз в секунду проверяет
-доступность exporter через `.agent-health` и обновляет локальный lease на 10 секунд.
+В legacy `runtime.remote_mount` — SSH-helper на Ubuntu; он запускает host
+mount_guard/rclone. Guard примерно раз в секунду проверяет `.agent-health` и
+сам обновляет legacy lease на 10 s. В strict эту роль разделяют broker_client,
+root workspace_broker и systemd guard: worker проверяет mount/exporter и сообщает
+heartbeat, но root lease пишет только broker. Per-user slice ограничивает worker
+aggregate CPU/RAM/PIDs, Docker-команды имеют свои отдельные limits и run admissions.
 Manager читает lease перед/во время операции, отдельный Compose watchdog удаляет
 контейнеры с истёкшим deadline или недействующим lease. Guard очищает монтирование
 при закрытии управляющего pipe, даже если helper погиб от SIGKILL.
@@ -138,6 +189,13 @@ Manager читает lease перед/во время операции, отде
    транзакции защищают согласованность записи. WAL не является резервной копией.
 4. **Рестарт:** бывшие `running` помечаются `interrupted`. Старую переписку можно
    читать по владельцу, но команды, монтирование, SSE-буфер и контекст не оживают.
+
+В strict есть ещё две отдельные БД: harness tenant-limits SQLite для session/run/
+model admissions и host broker registry для mount lifecycle/UID binding. Это не
+архив сообщений. Tenant defaults 2 sessions/1 run на owner, global 4 runs; полный
+usage уточняет charge, unknown сохраняет резерв. Broker default 1000 lifetime
+mount rows и tenant lifetime counts — логические caps, не filesystem quota SQLite.
+Worker не имеет доступа к root registry или provider key. Подробнее: [лимиты](multiuser.md).
 
 Архив и SSE имеют разные `seq`. Активные/закрытые сессии ограничены в оперативном
 кеше; удаление из него не удаляет архив. Автоматического срока хранения и удаления
@@ -310,7 +368,7 @@ Ubuntu. Не запускать его против основной live-сис
 
 ## Критерии готовности
 
-- [x] Frozen source зафиксирован; MAIN 336 и Ubuntu 291/15steps имеют отдельные scopes.
+- [x] Historical frozen 2d/351, current 493 offline и strict 37/Docker 16 имеют отдельные scopes.
 - [x] Одна разрешённая модель, три реальных policy, 351/351 live attempts и manifests.
 - [x] Полная original/corrected matrix, единообразный B5.4 audit, сохранены FAIL/unknown usage.
 - [x] Разобраны C1–C4, реальные трассы, ограничения и принятый ADR 0012; deployment подтверждён отдельно.
@@ -326,3 +384,10 @@ Ubuntu. Не запускать его против основной live-сис
 Три collector interruptions восстановили по SSE как FAIL без новых create/send.
 [История в отчёте](cp3-report.md) и [архив 288](evidence/cp3/campaign/README.md)
 сохранены неизменно. Текущий итог 351 и выбор не заменяют эти исторические данные.
+
+## Опубликованный CI
+
+MAIN `a31a1d0` прошёл [GitHub Actions46977010493](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493):
+`offline` и `docker`, включая `make test-ci` и изолированный `make check-all`.
+[Снимок проверки](evidence/cp3/current-main-ci.json) относится только к этому SHA;
+feature с493 локальными тестами ещё требует публикации и отдельного CI.

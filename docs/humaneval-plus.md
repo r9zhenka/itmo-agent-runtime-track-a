@@ -1,9 +1,10 @@
 # HumanEval+: внешний пилот one-shot и нашего агента
 
-Подготовлен метод и CLI для **20 заранее выбранных задач × 2 режима = 40 кандидатов**.
-Этот документ пока не утверждает завершённый пилот или локальные PASS: фактические
-результаты добавляются из campaign `summary.json` и `report.md` после выполнения.
-Полный прогон 164 × 2 здесь не выполнен и текущим pilot-controller не разрешается.
+Завершён пилот **20 заранее выбранных задач × 2 режима = 40 попыток**: one-shot
+**17/20**, plan-execute **18/20**. [Итоговый отчёт](humaneval-report.md),
+[архив с кодом и трейсами](evidence/humaneval-plus/pilot/README.md),
+[независимый аудит](evidence/humaneval-plus/audit-pilot-final.json).
+Полный прогон 164 × 2 не выполнен и текущим pilot-controller не разрешается.
 
 ## Данные и фиксированный поднабор
 
@@ -111,9 +112,40 @@ Cap 1M не гарантирует завершение всех 40 кандид
 reported/unknown usage; полный 164 × 2 требует отдельного разрешения, нового
 manifest и расширения controller, а не повышения числа в текущем journal.
 
-## Команды
+## Проверить опубликованный архив без LLM
 
-Из корня `.humaneval-plus` на Fedora. Нужны Docker для checker, существующий
+Аудит журнала, immutable артефактов, бюджетного учёта и frozen source hashes не требует Docker, SSH или доступа к модели. Выходной файл должен быть новым:
+
+```bash
+python3 -B docs/evidence/humaneval-plus/audit_pilot.py \
+  --campaign docs/evidence/humaneval-plus/pilot --source-root . \
+  --require-complete --output /tmp/humaneval-audit.json
+```
+
+Для свежего прогона **сохранённых** кандидатов официальным checker нужны только локальный Docker и публичный dataset. Никаких model RPC этот helper не делает; сначала он проверяет архив независимым аудитором. Исходный journal/оценки не меняются. Кандидаты запускаются только в изолированном checker-контейнере.
+
+```bash
+python3 -B -m scripts.humaneval prepare --directory results/humaneval-plus/data
+docker build -t project-a-evalplus:0.3.1 -f evalplus.Dockerfile external_benchmarks
+
+python3 -B docs/evidence/humaneval-plus/regrade_saved.py \
+  --campaign docs/evidence/humaneval-plus/pilot \
+  --dataset results/humaneval-plus/data/HumanEvalPlus-v0.1.10.jsonl \
+  --mode one-shot --output /tmp/humaneval-regrade-one-shot.json
+
+python3 -B docs/evidence/humaneval-plus/regrade_saved.py \
+  --campaign docs/evidence/humaneval-plus/pilot \
+  --dataset results/humaneval-plus/data/HumanEvalPlus-v0.1.10.jsonl \
+  --mode plan-execute --output /tmp/humaneval-regrade-agent.json
+```
+
+Фактический повтор сохранённых кандидатов подтвердил17/20 и18/20 без новых LLM-вызовов: [one-shot](evidence/humaneval-plus/regrade-one-shot.json), [agent](evidence/humaneval-plus/regrade-plan-execute.json).
+
+При пересборке transitive dependencies и image ID могут отличаться; фактические versions и исходный image ID сохранены в [preflight](evidence/humaneval-plus/grader-preflight-v2.json), основные зависимости pinned в `evalplus.Dockerfile`. Новый regrade сохраняет image ID и profile в отдельном отчёте. Он воспроизводит code-only проверку, но не может восстановить отсутствующий ответ провайдера или повторить инфраструктурную ошибку генерации.
+
+## Новый оплачиваемый пилот
+
+Из корня репозитория на Fedora (эксперимент выполнялся в worktree `.humaneval-plus`). Нужны Docker для checker, существующий
 admin SSH alias с pinned known_hosts и собственный HTTP client token в приватном
 игнорируемом env-файле. Этот token используется только для create/release
 заимствованной сессии; provider API key локально не требуется.
@@ -125,7 +157,7 @@ python3 -B -m scripts.humaneval prepare --directory results/humaneval-plus/data
 docker build -t project-a-evalplus:0.3.1 -f evalplus.Dockerfile external_benchmarks
 
 HE_DATA=results/humaneval-plus/data/HumanEvalPlus-v0.1.10.jsonl
-HE_CAMPAIGN=results/humaneval-plus/pilot-seed42
+HE_CAMPAIGN=results/humaneval-plus/pilot-new
 
 python3 -B -m scripts.humaneval plan \
   --dataset "$HE_DATA" --campaign "$HE_CAMPAIGN" --seed 42 --token-budget 1000000 \
@@ -138,7 +170,7 @@ read-only SSH probes, проверяет локальный grader image и фи
 модель не вызывается. HTTP token-файл должен содержать ваш `CLIENT_TOKEN`;
 его значения не добавляются в команды/manifest/документацию.
 
-Только для уже разрешённого платного пилота:
+Команда ниже делает реальные платные вызовы. Используйте новый каталог кампании и явно выбранный бюджет; опубликованный архив повторно не генерируется:
 
 ```bash
 python3 -B -m scripts.humaneval run --execute-live \
@@ -177,7 +209,7 @@ request/response transcripts, agent traces, grades, `summary.json` и `report.md
 | Qwen2.5-Coder-32B-Instruct |92.1|87.2|
 | DeepSeek-V3 (Nov 2024) |91.5|86.6|
 
-Это полные 164 model-level оценки; у нас предстоящий 20-task workflow pilot,
+Это полные 164 model-level оценки; у нас завершённый 20-task workflow pilot,
 разные бюджеты/инструменты, environment и extraction. **По этой таблице нельзя
 присвоить нашему агенту место или утверждать превосходство над этими моделями.**
 DeepSeek-V3 — другая модель, не наш DeepSeek-V4.1-Flash-1017. Публичность задач
@@ -185,7 +217,6 @@ DeepSeek-V3 — другая модель, не наш DeepSeek-V4.1-Flash-1017.
 
 ## Локальные результаты
 
-Будут добавлены после запуска по фактическим `summary.json`/`report.md`: сколько
-из 20 выполнено в каждом режиме, strict/code-only passes, ошибки и пропуски,
-reported tokens, unknown usage, число model/tool calls и время. До этого в данном
-документе локальный PASS/лидер не заявлен.
+Все 40 попыток учтены; one-shot strict/code-only PLUS PASS **17/20**, plan-execute **18/20**. Известный usage **210 648**, held unknown usage **390 000**, admission charge **600 648 / 1 000 000**. Три ошибки генерации и одно прерывание контроллера не исключались из знаменателя. Один агентный кандидат прошёл base, но провалил plus tests.
+
+Медиана генерации: **15.628 s** one-shot (N=19; одна duration неизвестна) и **50.029 s** agent (N=20). Это сравнение workflow с разными бюджетами; разница качества составляет одну задачу и не доказывает преимущество агента. Полная матрица, разбор ошибок, интервалы, расход и прогноз полного164×2 — в [итоговом отчёте](humaneval-report.md).

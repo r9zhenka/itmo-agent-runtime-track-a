@@ -1,0 +1,14 @@
+{
+  "task_id": "HumanEval/132",
+  "source_sha256": "67b0562d9475e141c36f02b9138b40a0753f53b38332852326e912775a7362fe",
+  "base_status": "pass",
+  "plus_status": "fail",
+  "plus_failed": 30,
+  "plus_checked": 1000,
+  "shortest_failing_input": [
+    "[][][]"
+  ],
+  "reference_expected": false,
+  "candidate_observed": true,
+  "scope": "Post-hoc diagnosis of archived fixed candidate; no generation or score changes"
+}
