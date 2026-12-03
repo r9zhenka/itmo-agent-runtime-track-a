@@ -32,29 +32,36 @@
    Docker test 16/16 PASS проверил UID 20001/20002/kernel DAC/cancel/reaper на
    одноразовых bind fixtures без создания host accounts и без LLM.
 
-Установщик по умолчанию dry-run; наличие кода не означает применения root
-настроек. Конкретная команда установки предоставляется отдельно после review.
-Общий технический статус — **готово к host-приёмке, не production-ready**.
+Установщик по умолчанию dry-run. После явного согласия на передачу пользователь
+выполнил root-установку на существующей Ubuntu; отдельный replay runtime,
+SSH2222 и gateway18081 работают. Исторический legacy gateway18080 также здоров.
 
-## Осталось подтвердить на реальном установленном профиле
+## Выполненная приёмка
 
-Итог локально: 435/435 offline и16/16 реальный Docker; отчёты в
-`docs/evidence/multiuser/`. Загрузка исходников и новых test HTTP identities
-на Ubuntu требует явного согласия после отказа автоматической проверки;
-установка требует sudo. [Конкретный план](multiuser-deployment.md).
+- Offline435/435 и реальный Docker16/16.
+- Установленный SSH/FUSE профиль:37/37 checks, `complete=true`, `passed=true`,
+  live model calls0. Два настоящих пользователя работают со своими папками,
+  чужие workspace/session/history/events/cancel запрещены; RO escalation и
+  реальные записи при RO отклоняются, quotas разделены.
+- Проверены ForceCommand и назначенные forwarding scopes; дополнительные
+  SFTP-пробы отклонены самим sshd до запуска helper.
+- Реальные UID/GID20001/20002; root-owned installed runtime hashes; mount worker
+  без supplementary groups/эффективных capabilities. Два аккаунта без Docker,
+  sudo/wheel/root group membership.
+- Фактические worker/per-user/SSH slices и пять control containers имеют
+  заданные CPU/RAM/PID limits. Это inspection, без отдельного worker OOM-теста.
+- Потеря клиентского SSH процесса удаляет его lease/mount/command containers;
+  другой пользователь продолжает работу. Лишних worker/rclone не осталось.
 
-- Применение root-owned account/key/wrapper/broker/sshd/unit/FUSE настроек
-  и запуск отдельного replay runtime. Пока не выполнено: требуется sudo.
-- Два настоящих Unix/SSH peer: отказ shell/SFTP/чужих ports/чужого workspace,
-  разделённые history/quotas, правильный UID/GID реального FUSE mount.
-- Фактические aggregate user slice/worker/control-service cgroups и отсутствие
-  дополнительной группы Docker у выделенных пользователей.
-- SIGKILL/EOF реального helper/worker/broker: lease revoke, отсутствие leaked
-  command containers, FUSE mounts, rclone и worker units. Результат записать
-  отдельно; offline stubs и обычные bind mounts этой проверки не заменяют.
+Публичные отчёты: [docs/evidence/multiuser/](evidence/multiuser/).
+[Установка](multiuser-deployment.md) выполнена; новые платные model calls не нужны.
 
-Для этого не нужны новые платные model calls. Не следует расширять Docker 16/16
-на неподтверждённые SSH/FUSE/systemd свойства.
+## Дополнительные сценарии, ещё не проверенные на установленном профиле
+
+Отдельные принудительные SIGKILL root-broker/guard, Docker daemon failure,
+перезагрузка хоста и нагрузочное исчерпание ресурсов mount worker в этом прогоне
+не выполнялись. Source/fixture tests не считаются доказательством этих host-сбоев.
+Production-ready статус не заявляется.
 
 ## Явные ограничения
 

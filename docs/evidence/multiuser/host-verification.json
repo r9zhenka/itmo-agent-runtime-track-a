@@ -1,0 +1,76 @@
+{
+  "installed_source_files_verified": 22,
+  "root_owned_code": true,
+  "accounts": [
+    {
+      "uid": 20001,
+      "gid": 20001,
+      "groups": [
+        "pa_u20001",
+        "project-a-mount"
+      ]
+    },
+    {
+      "uid": 20002,
+      "gid": 20002,
+      "groups": [
+        "pa_u20002",
+        "project-a-mount"
+      ]
+    }
+  ],
+  "no_worker_or_rclone_leftovers": true,
+  "gateways": {
+    "18080": {
+      "status": "ok",
+      "service": "gateway",
+      "v": 0
+    },
+    "18081": {
+      "status": "ok",
+      "service": "gateway",
+      "v": 0
+    }
+  },
+  "sftp_denials": [
+    {
+      "owner": "alice",
+      "exit_code": 255,
+      "reason": "subsystem request failed before helper"
+    },
+    {
+      "owner": "bob",
+      "exit_code": 255,
+      "reason": "subsystem request failed before helper"
+    }
+  ],
+  "passed": true,
+  "created_at": "2026-12-03T06:43:06.169484+00:00",
+  "source_sha256": {
+    "__init__.py": "5dd3d76b9854103c8f582a6cb6e13430950b14db1fd74940e66a5da8af1b54d6",
+    "code_worker.py": "53ef8751da17cc35e830962b9e6d8dbf64ac851bfa5b4c4319175e8f05d5ba82",
+    "common.py": "f7dd3a0614f7c225c1ace11f9014feb8497ffe77c862aad0113f2982974f0696",
+    "contracts.py": "761bad03a1b737d35dec62d5f9bd699b34aa0f2cba887a9d4a7213af54c303bb",
+    "docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+    "file_tool.py": "c6dfe62a00b09b31745460b7c97cf81fe0594467fe531d22ecea1b27cea14f81",
+    "gateway.py": "b1d05af25d7c052fd99902a468acf4029f8a6a165f12b07916734a4efc32ead8",
+    "harness.py": "49a3a2a40d2385794032a8b4ef0ab7fbd03b06ca639daba2b461655904f3ece5",
+    "harness_policy.py": "455cc0504cf77545277c97ee7d9bdcb93fed6ae3ffc03d59cbbe02a24802bebb",
+    "history.py": "ce9ae3de5a41ce458dbb827fbc11f6406dd1689959553b0965b3072eb093c21b",
+    "llm_proxy.py": "ab454fe095a816d0e4ce1113aea2f517e5b661010c5f185c5975103b140cf6b8",
+    "model_recording.py": "47bd8bdcc57bd116dcb12c2576fd5a514849e4cdaa56eca654569c5db50a3002",
+    "mount_guard.py": "b81dd12652b2dbd599da0a2b3697ae48c7ebf592dc75843a24a86ed5b286318b",
+    "mount_lease.py": "7b63a63cf54aaf7402d8fd35b24bf50bed719fb98b9f25e06faff194b021dc76",
+    "provider_transport.py": "68c904caf60f7c1dfc0581915e75fa4a9514c9658a44a88f4e856e1384615488",
+    "recorded_context.py": "35ffc3e56af218f4cf5428a133ecc39da3100c87a550db28ccbe7151592d7913",
+    "remote_mount.py": "42d6f8174e02d088e5f2f6889be420da5aef07599b9303c2c2e527c096c7f629",
+    "sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+    "sandbox_watchdog.py": "0409f87ac078e8a6fc22f83eb7696d1b8f232c7a1e1e610482950fd0c1f7a0b7",
+    "tenant_limits.py": "ad644510f4b589e631a6e4873f20155aa40cd3b9dd0535772ab2c6a47e84b2b6",
+    "workspace_broker.py": "141611a7678ee371a0b7b9b40f56e4134107b6546671e7775afbeafcfb470b84",
+    "broker_client.py": "d319703e10b97c5f0a77b53930861ad47355966b2c0922437a3096553ebc7f0c"
+  },
+  "live_model_calls": 0,
+  "recorded_at": "2026-12-03T06:44:19.660742+00:00",
+  "implementation_commit": "febeeef"
+}

@@ -1,8 +1,9 @@
 # Multiuser: отдельные владельцы на одном Linux-хосте
 
-Статус: реализация строгого профиля и локальные проверки готовы; установка
-root-сервисов и сквозная SSH/FUSE/systemd-приёмка **ещё не выполнены**.
-Это не заявление о полной изоляции или готовности к production.
+Статус: строгий профиль установлен на существующей Ubuntu; **37/37 сквозных
+SSH/FUSE проверок прошли**, реальные UID/GID и systemd/container limits
+подтверждены. Offline435/435 и Docker16/16 также прошли. Это не заявление
+о полной изоляции от общего kernel или готовности к production.
 [Решение ADR0013](adr/0013-multiuser-isolation.md) фиксирует границы модели.
 
 ## Профили и путь запроса
@@ -104,8 +105,9 @@ socket timeout 45 s, а не отдельная пользовательская
 Systemd ограничивает worker и aggregate per-user slice. В примере на worker/slice
 CPUQuota 100%, MemoryMax 256 MiB, TasksMax 64; SSH user slice дополнительно ограничен
 50% CPU/192 MiB/32 tasks. Установщик готовит отдельный Compose override для control
-services: 0.5 CPU / 256 MiB / 128 PIDs на сервис. Эти host-настройки должны быть проверены
-при фактической установке. Command-песочницы сохраняют network none, read-only
+services: 0.5 CPU / 256 MiB / 128 PIDs на сервис. Фактические значения и размещение процессов
+в cgroups подтверждены на Ubuntu в `host-resources.json`; это read-only inspection,
+а не нагрузочная проверка OOM/CPU-throttling mount worker. Command-песочницы сохраняют network none, read-only
 root, dropped capabilities и собственные CPU/RAM/PID/tmpfs ограничения.
 
 ## Установка и использование
@@ -123,8 +125,8 @@ root, dropped capabilities и собственные CPU/RAM/PID/tmpfs огра�
    account/slice/unit/FUSE-настроек. Существующий admin sshd и legacy stack не
    должны использоваться вместо отдельного профиля.
 3. Просмотреть [конкретный план для текущей Ubuntu](multiuser-deployment.md).
-   Загрузка требует согласия, применение — sudo; `--apply` и запуск служб ещё
-   не выполнялись.
+   Загрузка требует согласия, применение — sudo. В текущем развёртывании
+   пользователь выполнил `--apply --start-runtime`, службы активны.
 4. Проверить broker/SSH/systemd и реальные два клиента: запрет чужих ID/forward,
    EOF/SIGKILL, lease expiry, unmount/worker/container cleanup, cgroup limits.
    Нужны реальные результаты этой приёмки, а не только наличие unit-файлов.
@@ -156,8 +158,8 @@ root, dropped capabilities и собственные CPU/RAM/PID/tmpfs огра�
 даже при дополнительном bind Alice, запрет чужого ID/mode/expired lease,
 отмена Alice без остановки Bob и cleanup/reaper только своего instance.
 Commands не получают Docker CLI/socket, source, секреты или token env.
-Host accounts не создавались, реальные сервисы не менялись, temporary fixtures
-и контейнеры удалены. Скрипт: [check_tenant_docker.py](../scripts/check_tenant_docker.py).
+Сам Docker-test не создавал host accounts и не менял сервисы; temporary fixtures
+и контейнеры удалены. Отдельная Ubuntu-установка создала два выделенных профиля. Скрипт: [check_tenant_docker.py](../scripts/check_tenant_docker.py).
 Отчёт и отдельная data-only validation: `results/multiuser/tenant-docker.json`
 и `tenant-docker.validation.json`; JSON содержит время, image ID и source SHA.
 
@@ -166,13 +168,24 @@ Host accounts не создавались, реальные сервисы не 
 SSH-ключа, запрет shell/посторонних forwards, собственные записи с UID/GID,
 чужие сессии/история/leases, quota, RO и потеря SSH с отдельной read-only проверкой
 очистки через административный SSH. До задач она проверяет replay mode отдельного
-LLM proxy. Скрипт ещё не запускался на установленном профиле.
+LLM proxy. На установленном профиле скрипт прошёл **37/37 checks** с `complete=true`,
+`passed=true` и без live model calls. [Отчёт](evidence/multiuser/remote.json).
 
 Offline tests также покрывают broker peer/profile/lease, tenant quotas/history,
 restricted client, installer dry-run и HTTP slow-body admission. Они не доказывают
 работу установленного SSH/FUSE/systemd или сбои реального mount worker.
-Эта сквозная host-приёмка остаётся **pending: требуется sudo**; новых платных
-LLM-запросов для неё не требуется.
+Отдельные [host-resources](evidence/multiuser/host-resources.json) и
+[host-verification](evidence/multiuser/host-verification.json) подтверждают
+реальные worker UID/GID20001, пустые supplementary groups, CapEff0, host-visible
+FUSE, cgroup limits worker/slice/SSH user и пяти control containers; обе Unix
+учётки без docker/sudo/wheel/root groups. Проверены root-owned22 runtime source
+files и hashes, запрет SFTP для обеих учёток, отсутствие worker/rclone leftovers
+и здоровье gateway18080/18081. Bob UID/GID20002 проверен самим SSH/FUSE сценарием.
+
+Потеря реального клиентского SSH процесса проверена: её lease/mount/command
+containers удалены, Bob продолжил работу. Принудительные SIGKILL отдельно
+root-broker/guard, отказ Docker daemon и reboot хоста **в этом прогоне не
+проверялись**. Нельзя приписывать эти свойства отчёту37 checks.
 
 Остаётся общий kernel и доверенная root/Docker control plane. Нет отдельного
 ядра на пользователя, защиты от root/kernel/Docker escape или полной

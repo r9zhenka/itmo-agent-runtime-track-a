@@ -1,10 +1,13 @@
 # Подготовленное развёртывание на существующую Ubuntu
 
-Статус: **загружено, установка ещё не выполнена**. После явного согласия
+Статус: **установлено пользователем и проверено на Ubuntu**. После явного согласия
 пользователя исходники и новые тестовые HTTP-токены переданы по существующему
 проверенному SSH. Hashes всех98 публичных файлов совпали, private JSON имеет
 права0600, UID/GID20001–20002 и выделенные порты свободны. Dry-run установщика
-на Ubuntu прошёл. Рабочий runtime и административный SSH не менялись.
+на Ubuntu прошёл. Пользователь выполнил `--apply --start-runtime`; все три
+новых systemd services активны. 37/37 SSH/FUSE checks, реальные UID/cgroups и
+очистка после потери SSH подтверждены в `docs/evidence/multiuser/`. Рабочий
+legacy runtime и административный SSH не менялись.
 
 Используется отдельный staging-каталог
 `/home/bebra/project-a-multiuser-20261202`. Передаются runtime/baf/client/scripts,
@@ -48,4 +51,6 @@ mount pool в `/srv/project-a/workspaces`, broker/SSH/runtime systemd units и
 [`check_multiuser_remote.py`](../scripts/check_multiuser_remote.py) проверяет двух
 пользователей, реальные операции в их папках, UID/GID, запрет чужих ресурсов,
 ограничение SSH forwarding, RO, квоту и очистку после потери соединения.
-Его успешный отчёт пока отсутствует: офлайн- и Docker-проверки не заменяют этот шаг.
+Успешный отчёт сохранён в [remote.json](evidence/multiuser/remote.json):37/37,
+без live model calls. Отдельные root-broker/guard SIGKILL и reboot в этом прогоне
+не проверялись. Офлайн- и Docker-отчёты остаются отдельными от host-приёмки.

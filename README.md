@@ -138,8 +138,8 @@ See [hardening and failure boundaries](docs/hardening.md) and [ADRs](docs/adr/RE
 The opt-in [strict multiuser profile](docs/multiuser.md) adds dedicated Unix users,
 restricted SSH, a root mount broker and persistent tenant admission limits on the
 same Linux host. It requires a separate administrator installation; the legacy
-startup below does not enable it. Real Docker checks pass; installed SSH/FUSE
-acceptance is still pending. See [ADR0013](docs/adr/0013-multiuser-isolation.md).
+startup below does not enable it. The installed Ubuntu profile passed 37 SSH/FUSE acceptance checks; actual
+UIDs and systemd/container resource limits were also inspected. See [ADR0013](docs/adr/0013-multiuser-isolation.md).
 
 ## Start the server
 

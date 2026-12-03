@@ -1,7 +1,7 @@
 # 0013 — Владельцы, выделенные UID и контролируемое монтирование
 
-Статус: решение принято; реализация профиля присутствует, root deployment и
-сквозная SSH/FUSE/systemd-приёмка ожидают sudo. Это дополнение к
+Статус: решение принято; профиль установлен пользователем на Ubuntu,
+37/37 SSH/FUSE checks и фактические UID/cgroup properties подтверждены. Это дополнение к
 [0002](0002-sandbox.md), [0005](0005-mounting.md), [0006](0006-sessions.md) и
 [0010](0010-conversation-history.md); исторические результаты ЧП3 не изменяются.
 
@@ -61,8 +61,10 @@ CPU/RAM/PIDs после установки.
 owner/mode/lease rejection, отсутствие секретов/socket в command containers,
 раздельную отмену и ограниченный cleanup. Offline scenarios покрывают broker,
 квоты, историю, HTTP admission, restricted client и installer dry-run.
-Они не подтверждают установленный SSH 2222, FUSE, systemd slices и потерю реального
-worker: сквозная host-приёмка остаётся pending sudo. Production-ready статус
-или выполненная установка этим ADR не объявляются.
+Отдельная установленная host-приёмка37/37 подтверждает SSH2222/FUSE, разделение
+двух пользователей, RO/quotas/history и очистку после потери клиентского SSH.
+Фактические UID/cgroup properties записаны отдельными read-only reports.
+Root-broker/guard SIGKILL, отказ Docker daemon и reboot в этом прогоне не проверены;
+production-ready статус не заявляется. Отчёты: `docs/evidence/multiuser/`.
 
 Подробности и актуальные настройки: [docs/multiuser.md](../multiuser.md).

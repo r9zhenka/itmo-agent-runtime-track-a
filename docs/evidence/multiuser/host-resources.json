@@ -1,0 +1,89 @@
+{
+  "worker": {
+    "MainPID": "2092351",
+    "ControlGroup": "/project.slice/project-a.slice/project-a-user.slice/project-a-user-20001.slice/project-a-mount-8f8da2501fd1447392da1f1aee1dd953.service",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "268435456",
+    "TasksMax": "64",
+    "PrivateMounts": "no",
+    "NoNewPrivileges": "no",
+    "ActiveState": "active",
+    "process": {
+      "Uid": "20001\t20001\t20001\t20001",
+      "Gid": "20001\t20001\t20001\t20001",
+      "Groups": "",
+      "CapEff": "0000000000000000",
+      "NoNewPrivs": "0",
+      "cgroup": "0::/project.slice/project-a.slice/project-a-user.slice/project-a-user-20001.slice/project-a-mount-8f8da2501fd1447392da1f1aee1dd953.service"
+    }
+  },
+  "mount_slice": {
+    "ControlGroup": "/project.slice/project-a.slice/project-a-user.slice/project-a-user-20001.slice",
+    "CPUQuotaPerSecUSec": "1s",
+    "MemoryMax": "268435456",
+    "TasksMax": "64",
+    "ActiveState": "active"
+  },
+  "ssh_user_slice": {
+    "ControlGroup": "/user.slice/user-20001.slice",
+    "CPUQuotaPerSecUSec": "500ms",
+    "MemoryMax": "201326592",
+    "TasksMax": "32",
+    "ActiveState": "active"
+  },
+  "ssh_helpers": [
+    {
+      "Uid": "20001\t20001\t20001\t20001",
+      "Gid": "20001\t20001\t20001\t20001",
+      "Groups": "987 20001",
+      "CapEff": "0000000000000000",
+      "NoNewPrivs": "0",
+      "cgroup": "0::/user.slice/user-20001.slice/session-708.scope"
+    },
+    {
+      "Uid": "20001\t20001\t20001\t20001",
+      "Gid": "20001\t20001\t20001\t20001",
+      "Groups": "987 20001",
+      "CapEff": "0000000000000000",
+      "NoNewPrivs": "0",
+      "cgroup": "0::/user.slice/user-20001.slice/session-708.scope"
+    }
+  ],
+  "services": [
+    {
+      "service": "gateway",
+      "memory": 268435456,
+      "nano_cpus": 500000000,
+      "pids_limit": 128
+    },
+    {
+      "service": "harness",
+      "memory": 268435456,
+      "nano_cpus": 500000000,
+      "pids_limit": 128
+    },
+    {
+      "service": "sandbox-manager",
+      "memory": 268435456,
+      "nano_cpus": 500000000,
+      "pids_limit": 128
+    },
+    {
+      "service": "llm-proxy",
+      "memory": 268435456,
+      "nano_cpus": 500000000,
+      "pids_limit": 128
+    },
+    {
+      "service": "sandbox-watchdog",
+      "memory": 268435456,
+      "nano_cpus": 500000000,
+      "pids_limit": 128
+    }
+  ],
+  "passed": true,
+  "scope": "Read-only actual process status and active systemd/Docker resource properties on installed Ubuntu; no root fault injection",
+  "live_model_calls": 0,
+  "recorded_at": "2026-12-03T06:44:19.660742+00:00",
+  "implementation_commit": "febeeef"
+}
