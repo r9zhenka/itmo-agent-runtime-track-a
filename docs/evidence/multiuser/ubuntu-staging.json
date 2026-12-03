@@ -1,0 +1,12 @@
+{
+  "source_files_verified": 98,
+  "credentials_validated": true,
+  "private_file_mode": "0600",
+  "uids_gids_free": [
+    20001,
+    20002
+  ],
+  "ports_free": true,
+  "installer_dry_run_passed": true,
+  "root_applied": false
+}
