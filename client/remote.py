@@ -132,6 +132,10 @@ class RemoteClient(Client):
         self.ensure_connected()
         return super().history_get(*args, **kwargs)
 
+    def plan_get(self, *args, **kwargs):
+        self.ensure_connected()
+        return super().plan_get(*args, **kwargs)
+
     def release(self, session_id):
         try:
             return super().release(session_id)

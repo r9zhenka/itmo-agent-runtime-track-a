@@ -1,6 +1,6 @@
 # ЧП3: рассказ и демонстрация на 10–15 минут
 
-Срок фиксации версии по объявлению: **4 декабря 2026, 15:00 МСК (12:00 UTC)**.
+Срок подготовки продлён пользователем; новая дата фиксации в этих материалах не установлена.
 
 **Эксперимент завершён 351/351 live attempts.** Выбрана **plan-execute +
 `deepseek-ai/DeepSeek-V4.1-Flash-1017`**: 114/117 после аудита; baseline 106/117,
@@ -21,12 +21,18 @@ baseline. Это наблюдаемое сравнение фиксирован�
 на Ubuntu plan-execute, пересоздан только harness, frozen source/images/точный model
 ID/лимиты сохранены, generation requests 0. [Resources](evidence/cp3/final-campaign/resources.json):
 117 final-cohort sessions closed, helpers/guards/rclone/FUSE/command containers 0.
-Текущий feature `ffd80e3` добавляет установленный strict multiuser профиль:
+Снимок `ffd80e3` добавил установленный strict multiuser профиль:
 **37/37 SSH/FUSE**, **16/16 Docker**, реальные UID/groups/cgroups подтверждены
-[host evidence](evidence/multiuser/host-verification.json). Текущая HumanEval branch
-`8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
+[host evidence](evidence/multiuser/host-verification.json). Исторический HumanEval
+source `8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
+Новый opt-in [structured planning](structured-planning.md) имеет отдельный
+[619 offline PASS](evidence/planning-v2/offline.json) и
+[22/22 Docker checks](evidence/planning-v2/docker.json) с synthetic model;
+предыдущий core-stage прогон имел 573 теста. Улучшение live качества не заявлено. Новые A/B результаты
+пока не представлены как итог защиты.
 Исторические 336 controller-stage, 341 post-campaign fixes и Ubuntu 291/15 steps
-[своего снимка](evidence/cp3/ubuntu/summary.json) сохранены отдельно; они не latest 493.
+[своего снимка](evidence/cp3/ubuntu/summary.json) сохранены отдельно; эти числа
+относятся к разным исходникам и не складываются в одну проверку текущей версии.
 Frozen 2d13990 quality 351 и corrected 106/114/102 не переоценены новым feature.
 Новый client guard/GUI не измерялись frozen CLI этой кампании. Новая CI, личная
 устная репетиция и фактический пользовательский GUI-показ здесь не заявляются.
@@ -368,7 +374,7 @@ Ubuntu. Не запускать его против основной live-сис
 
 ## Критерии готовности
 
-- [x] Historical frozen 2d/351, current 493 offline и strict 37/Docker 16 имеют отдельные scopes.
+- [x] Frozen 2d/351, HumanEval 8b/493, strict 37/Docker 16 и planning 619/Docker 22 (ранее core 573) имеют отдельные scopes.
 - [x] Одна разрешённая модель, три реальных policy, 351/351 live attempts и manifests.
 - [x] Полная original/corrected matrix, единообразный B5.4 audit, сохранены FAIL/unknown usage.
 - [x] Разобраны C1–C4, реальные трассы, ограничения и принятый ADR 0012; deployment подтверждён отдельно.
@@ -390,4 +396,4 @@ Ubuntu. Не запускать его против основной live-сис
 MAIN `a31a1d0` прошёл [GitHub Actions46977010493](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493):
 `offline` и `docker`, включая `make test-ci` и изолированный `make check-all`.
 [Снимок проверки](evidence/cp3/current-main-ci.json) относится только к этому SHA;
-feature с493 локальными тестами ещё требует публикации и отдельного CI.
+Новые planning-v2 проверки локальные; отдельная GitHub CI для этих изменений здесь не заявляется.

@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from runtime.contracts import CLIENT, HARNESS, SANDBOX, TOOLS, obj
+from runtime.contracts import CLIENT, HARNESS, SANDBOX, TOOLS, PLAN_WRITE, PLAN_SNAPSHOT, obj
 
 
 def schemas():
@@ -16,8 +16,10 @@ def schemas():
     event = {**envelope, "title": "Client event v0", "required": ["v", "seq", "session_id", "trace_id", "run_id", "type"],
         "properties": {"v": {"const": 0}, "seq": {"type": "integer", "minimum": 1},
             "session_id": {"type": "string"}, "trace_id": {"type": "string"}, "run_id": {"type": "string"},
-            "type": {"enum": ["started", "model", "tool_start", "tool_progress", "tool_result", "result"]}},
-        "allOf": [{"if": {"properties": {"type": {"const": "result"}}},
+            "type": {"enum": ["started", "model", "tool_start", "tool_progress", "tool_result", "plan", "result"]}},
+        "allOf": [{"if": {"properties": {"type": {"const": "plan"}}},
+                   "then": {"required": ["plan"], "properties": {"plan": PLAN_SNAPSHOT}}},
+                  {"if": {"properties": {"type": {"const": "result"}}},
                    "then": {"required": ["outcome", "duration_ms", "tokens"], "properties": {
                        "outcome": {"enum": ["success", "error", "cancelled"]}}}}]}
     sandbox_requests = []
@@ -43,7 +45,7 @@ def schemas():
     history_message = obj({"seq": {"type": "integer", "minimum": 1},
         "role": {"enum": ["user", "assistant"]}, "text": {"type": "string"},
         "created_at": {"type": "number"}, "run_id": sid, "status": {"type": "string"}})
-    replies = [obj({"v": {"const": 0}, "conversations": {"type": "array", "items": conversation},
+    replies = [obj({"v": {"const": 0}, "plan": PLAN_SNAPSHOT}), obj({"v": {"const": 0}, "conversations": {"type": "array", "items": conversation},
                     "next_before": {"type": ["integer", "null"]}}),
                obj({"v": {"const": 0}, "conversation": conversation,
                     "messages": {"type": "array", "items": history_message},
@@ -59,6 +61,7 @@ def schemas():
                     "message": {"type": "string"}, "retryable": {"type": "boolean"},
                     "details": {"type": "object"}}, required=["kind", "message", "retryable"])})]
     return {
+        "planning.v0.schema.json": {"$schema": envelope["$schema"], "title": "Harness-local write_plan arguments v0", **PLAN_WRITE},
         "client-server.v0.schema.json": {**envelope, "title": "Client requests v0", "oneOf": list(CLIENT.values())},
         "gateway-harness.v0.schema.json": {**envelope, "title": "Internal gateway requests v0", "oneOf": list(HARNESS.values())},
         "harness-sandbox.v0.schema.json": {**envelope, "title": "Sandbox requests v0", "oneOf": sandbox_requests},

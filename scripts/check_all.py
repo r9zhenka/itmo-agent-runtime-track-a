@@ -131,6 +131,7 @@ def commands(python, rclone):
         ("offline-unit-cli-http", [python, "-m", "scripts.validate"]),
         ("docker-isolation", [python, "-m", "scripts.docker_check"]),
         ("isolated-code-grader", [python, "-m", "scripts.check_b6"]),
+        ("structured-planning", [python, "-m", "scripts.check_planning"]),
         ("adversarial-hardening", [python, "-m", "scripts.hardening_check"]),
         ("full-synthetic-baf", [python, "-m", "scripts.benchmark", "--repeats", "1", "--parallel", "3", "--pair", "custom+replay"]),
         ("real-webdav", [python, "-m", "scripts.check_webdav", "--rclone", rclone]),

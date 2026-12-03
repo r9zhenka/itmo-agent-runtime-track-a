@@ -142,8 +142,11 @@ def _regular(fd):
 
 
 class Campaign:
+    validate_manifest = staticmethod(validate_manifest)
+    candidate_suffix = ".py"
+
     def __init__(self, root, manifest):
-        self.manifest = validate_manifest(manifest)
+        self.manifest = self.validate_manifest(manifest)
         self.root = Path(root)
         self.lock = threading.RLock()
         self.lock_fd = self.journal_fd = None
@@ -190,7 +193,7 @@ class Campaign:
                 _regular(fd)
                 with os.fdopen(fd, 'rb', closefd=False) as stream:
                     raw = stream.read(MAX_CODE_BYTES + 1)
-                if len(raw) > MAX_CODE_BYTES or validate_manifest(json.loads(raw, object_pairs_hook=unique_object)) != self.manifest:
+                if len(raw) > MAX_CODE_BYTES or self.validate_manifest(json.loads(raw, object_pairs_hook=unique_object)) != self.manifest:
                     raise CampaignError('Frozen manifest differs; use a new campaign directory')
             finally:
                 os.close(fd)
@@ -337,7 +340,7 @@ class Campaign:
     def _read_candidate(self, value):
         if (not isinstance(value, dict) or set(value) != {'path', 'sha256', 'bytes'}
                 or not isinstance(value['sha256'], str) or not re.fullmatch(r'[0-9a-f]{64}', value['sha256'])
-                or value['path'] != value['sha256'] + '.py'
+                or value['path'] != value['sha256'] + self.candidate_suffix
                 or type(value['bytes']) is not int or not 0 <= value['bytes'] <= MAX_CODE_BYTES):
             raise CampaignError('Invalid candidate artifact descriptor')
         fd = os.open(self.artifacts / value['path'], os.O_RDONLY | os.O_NOFOLLOW)
@@ -366,7 +369,7 @@ class Campaign:
                 if len(raw) > MAX_CODE_BYTES:
                     raise CampaignError('Candidate exceeds artifact byte limit')
                 digest = hashlib.sha256(raw).hexdigest()
-                descriptor = {'path': digest + '.py', 'sha256': digest, 'bytes': len(raw)}
+                descriptor = {'path': digest + self.candidate_suffix, 'sha256': digest, 'bytes': len(raw)}
                 try:
                     fd = os.open(self.artifacts / descriptor['path'], os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
                 except FileExistsError:

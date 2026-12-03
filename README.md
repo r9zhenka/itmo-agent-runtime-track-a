@@ -60,8 +60,11 @@ Synthetic39/39 and recorded9/9 validate infrastructure, not live-model quality.
 The measured frozen `2d13990` CLI retains the old watch behavior; the later MAIN
 client guard and UI were tested separately and are not measured by this matrix.
 Published MAIN `a31a1d0` passed [GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493): offline and isolated Docker acceptance.
-The current feature source has493 local offline tests and separate host evidence;
-it is not yet published/validated by GitHub CI. Actual user GUI rehearsal remains separate.
+Historical HumanEval source `8b0a4bb` passed [493 local offline tests](docs/evidence/humaneval-plus/offline.json).
+Current structured-planning source passed [619 local offline tests in 88.787 s](docs/evidence/planning-v2/offline.json),
+with 102 source hashes recorded. The earlier core stage passed 573 tests; Docker
+and quality experiments have separate scopes below. Local checks do not establish
+a new GitHub CI result. Actual user GUI rehearsal remains separate.
 
 ## Historical checkpoint 1 and 2 evidence
 
@@ -257,6 +260,32 @@ no model access; saved candidates can be regraded with Docker without model call
 This optional pilot leaves the completed 351-run BAF campaign unchanged.
 The sample, call/tool budgets and infrastructure errors prevent a claim of agent
 superiority or a rank against published full-164 model scores.
+
+## Structured planning (opt-in)
+
+`HARNESS_POLICY=plan-execute-v2` adds a structured per-run plan: inspect the
+workspace, replace the plan with revision checks, execute, then close its steps
+before finalizing. Plan and conversation admission/completion are atomic in
+SQLite; restart archives interrupted work without executing it again. The
+existing policies remain available. See [behavior and limits](docs/structured-planning.md)
+and [ADR 0014](docs/adr/0014-structured-planning.md).
+
+The current [offline snapshot](docs/evidence/planning-v2/offline.json) passed
+**619 tests** in 88.787 s; the earlier core-stage run passed 573 tests. Separate
+[real Docker acceptance](docs/evidence/planning-v2/docker.json) passed **22/22**
+with fixed synthetic responses and zero live model calls. The
+[10-check guard/grader preflight](docs/evidence/planning-v2/guard-and-grader-final-preflight.json)
+additionally checks SIGKILL cleanup, delayed container creation and both policies
+with actual Docker grading. These checks establish implementation behavior;
+they do not measure model quality or replace the historical BAF/HumanEval results.
+
+Two separately frozen A/B experiments are planned for `plan-execute` versus v2:
+**12 targeted BAF tasks × 3 repeats × 2 policies = 72 slots**, admission cap
+**3 million tokens**, and **20 HumanEval+ tasks × 2 policies = 40 slots**, cap
+**2 million tokens**. Their combined allocation is at most the user-authorized
+**5 million tokens**. Unknown usage retains reservations; failures and unstarted
+slots remain in denominators. Results are not established by these plans or
+preflights, and no quality improvement is claimed here.
 
 ## Tests and benchmarks
 

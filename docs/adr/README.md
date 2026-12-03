@@ -15,5 +15,6 @@
 | [0011](0011-harness-comparison.md) | Accepted design; completed 351/351 | Three actual policies on one eligible model |
 | [0012](0012-final-harness-selection.md) | Accepted selection | Plan-execute + exact DeepSeek ID; complete comparison and explicit confounds |
 | [0013](0013-multiuser-isolation.md) | Accepted design; host acceptance pending sudo | Strict owner/UID/broker/resource profile on one trusted host |
+| [0014](0014-structured-planning.md) | Accepted opt-in design; quality unmeasured | Structured per-run plans, SQLite CAS and inspection/final gates |
 
 Keep superseded decisions in the repository and link their replacement.

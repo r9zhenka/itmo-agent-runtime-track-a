@@ -13,14 +13,26 @@
 
 Прерванный контроллером one-shot `HumanEval/145` учтён как FAIL без повторной генерации. [Исходный префикс журнала](../interrupted-journal-prefix.jsonl), [proof](../interruption-process-proof.json) и [receipt reconciliation](../reconcile-interruption-intent.json.applied.json) сохранены отдельно. Три административных события завершили учёт попытки, не вернули резерв и не создали модельный ответ.
 
-Проверить архив из корня репозитория без Docker, сети и LLM:
+Проверить архив из корня свежего клона без Docker и LLM. Manifest фиксирует
+исторический source **`8b0a4bb`**; hashes нового structured-planning кода намеренно
+отличаются. Подготовьте отдельный checkout, сохранив текущие файлы и оригинальный
+`.humaneval-plus`:
 
 ```bash
+git worktree add --detach ../project-a-humaneval-source 8b0a4bb
+
 python3 -B docs/evidence/humaneval-plus/audit_pilot.py \
-  --campaign docs/evidence/humaneval-plus/pilot --source-root . \
+  --campaign docs/evidence/humaneval-plus/pilot \
+  --source-root ../project-a-humaneval-source \
   --require-complete --output /tmp/humaneval-archive-audit.json
 ```
 
-Выходной файл должен быть новым. Аудитор читает код кандидатов только как данные. Для нового Docker-прогона уже сохранённого кода без LLM см. [методику и команды](../../../humaneval-plus.md). Не запускайте archived candidate через Python на хосте.
+Commit должен присутствовать в истории клона, каталог worktree и output JSON
+должны быть новыми. Сам аудит не обращается в сеть и читает кандидатов только
+как данные. Не заменяйте frozen hashes текущими. Для нового Docker-прогона
+сохранённого кода без LLM см. [методику и команды](../../../humaneval-plus.md):
+`regrade_saved.py` также получает `--source-root ../project-a-humaneval-source`,
+а Dockerfile и build context берутся из этого checkout. Не запускайте archived
+candidate через Python на хосте.
 
 Атрибуция: публичные условия задач происходят из OpenAI HumanEval и EvalPlus. Сохранены исходные [MIT notice](../licenses/HumanEval-MIT.txt) и [EvalPlus license](../licenses/EvalPlus-Apache-2.0.txt); это атрибуция включённых benchmark-материалов, не смена лицензии всего проекта.

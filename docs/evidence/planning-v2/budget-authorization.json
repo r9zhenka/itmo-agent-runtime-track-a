@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-03T22:50:49.327172+00:00",
+  "user_instruction": "окей. как доделаешь, запускай тесты, бенчмарки и тп. Бюджет - до 5М на эксперимент",
+  "user_upper_bound_per_experiment": 5000000,
+  "controller_allocations": {
+    "baf": 3000000,
+    "humaneval": 2000000
+  },
+  "total_allocated_upper_bound": 5000000,
+  "accounting": "Durable per-RPC admission reserve130000; complete reported usage settles it, unknown usage stays held. Admission invariant, not a provider invoice.",
+  "scope": "Two newly frozen plan-execute versus plan-execute-v2 cohorts; no old campaign retries or changes",
+  "live_model_calls_at_recording": 0
+}

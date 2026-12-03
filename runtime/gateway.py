@@ -59,7 +59,7 @@ class Gateway:
     def dispatch_authenticated(self, body, principal):
         op = validate_request(body, CLIENT)
         args = {k: v for k, v in body.items() if k not in ("v", "op")}
-        if op in ("history_list", "history_get"):
+        if op in ("history_list", "history_get", "plan_get"):
             return self.harness(op, owner=principal, **args)
         if op == "create":
             # Request-id replay is scoped to identity, not to the shared gateway.

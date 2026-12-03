@@ -1,0 +1,20 @@
+{
+  "container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+  "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+  "compose_project": "project-a-cp1",
+  "service": "llm-proxy",
+  "health": "ok",
+  "mode": "live",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "base_parameters": {
+    "max_tokens": 2048,
+    "temperature": null
+  },
+  "applied_parameters": {
+    "temperature": 0,
+    "max_tokens": 4096
+  },
+  "ephemeral_model_proxy": true,
+  "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+  "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9"
+}
