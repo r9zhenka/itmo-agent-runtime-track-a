@@ -1,6 +1,6 @@
 # 0014 — Структурированный план как состояние run
 
-Статус: принято как opt-in `plan-execute-v2`; live качество не измерено.
+Статус: принято как opt-in `plan-execute-v2`; [BAF 72/72 и HumanEval+ 40/40 завершены](../planning-v2-report.md).
 Дополняет [0001](0001-harness.md) и [0010](0010-conversation-history.md).
 Не заменяет исторический выбор policy в [0012](0012-final-harness-selection.md).
 
@@ -71,7 +71,10 @@ Borrowed connection закрывает HistoryStore, а не PlanStore.
 
 Старые BAF/HumanEval+ raw и frozen manifests сохраняются. Hash-аудиты старых
 измерений используют OLD source, включая checkout `.humaneval-plus`, а не v2.
-Offline проверки не обосновывают улучшение качества; новое сравнение пока не
-проводилось. Deployment и платные вызовы этим ADR не выполняются.
+Offline проверки не обосновывают улучшение качества. Новое BAF A/B завершено:
+оба checker36/36, strict35/36 vs36/36 из-за timeout v1 после корректного кода.
+HumanEval+ также завершён: base 19/20, plus/strict 18/20 у обеих policy.
+Нового качества кода не показано; дополнительные tokens/calls/time делают
+v2 опцией для наблюдаемого workflow, без переключения прежнего выбранного plan-execute. VM deployment не менялся; платные измерения и ограничения описаны в отчёте.
 
 Подробности, payload и границы: [structured-planning.md](../structured-planning.md).

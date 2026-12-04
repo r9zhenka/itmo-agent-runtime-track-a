@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-04T01:35:50.740215+00:00",
+  "benchmark": "humaneval",
+  "manifest_fingerprint": "b9e9eb0d8d7fff9bb61a0f407d59f4f657f6027d49f74dd2bb596a8842f87175",
+  "owned_containers_all_states": [],
+  "guard_ready_records": 20,
+  "owned_guard_processes_alive": [],
+  "recorded_guard_pids_absent": 20,
+  "recorded_pids_other_process_or_empty": 0,
+  "cleanup_receipts": 20,
+  "all_guard_contexts_completed": true,
+  "workspaces": 40,
+  "all_workspace_removals_reported": true,
+  "workspace_paths_still_present": 0,
+  "foreign_experiments_untouched": true,
+  "model_calls": 0
+}

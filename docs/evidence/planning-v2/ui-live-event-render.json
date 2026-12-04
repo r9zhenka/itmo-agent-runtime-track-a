@@ -1,0 +1,44 @@
+{
+  "check": "withdrawn Tk ChatView replay of finished live v2 events",
+  "captured_at_utc": "2026-12-03T23:08:33.331883+00:00",
+  "source_commit": "fe8b4689a7fd971c894c5f42349c20f8250a499b",
+  "network_calls": 0,
+  "provider_calls": 0,
+  "screenshots": 0,
+  "user_desktop_interactions": 0,
+  "scope": "Automated hidden-window rendering only; not a personal GUI rehearsal or live client connection",
+  "status": "passed",
+  "checks": {
+    "window_withdrawn": true,
+    "persisted_snapshot_exact_match": true,
+    "terminal_state_match": true,
+    "terminal_revision_match": true,
+    "session_run_match": true,
+    "literal_widget_text_match": true,
+    "widget_read_only": true,
+    "old_sequences_cannot_regress_snapshot": true,
+    "old_sequences_cannot_regress_render": true,
+    "foreign_run_cannot_override": true,
+    "still_read_only_after_replays": true
+  },
+  "input_events": {
+    "path": "results/planning-ab/baf-v1-v2-seed42/runs/6d54829cbd334bb5b9d3fdd8dc0973d5/events.json",
+    "sha256": "ef8a06d9e82efd61cef2ac70e3ad3aec70013fabeec0a9369cbe5a1b80863924",
+    "count": 57
+  },
+  "input_plan": {
+    "path": "results/planning-ab/baf-v1-v2-seed42/runs/6d54829cbd334bb5b9d3fdd8dc0973d5/plan.json",
+    "sha256": "c5e704615d1c6fc52094f33c08f0c907d322f1a0ddd89594ac1692459ce92df2"
+  },
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "source_files_verified": 102,
+  "source_hash_drift": [],
+  "session_id": "f05b15bb3d9f47b7bbf2635d9821ee1d",
+  "run_id": "26645f1f7a6c4bccacf5deefc19f28d2",
+  "plan_state": "success",
+  "plan_revision": 3,
+  "plan_item_count": 4,
+  "final_outcome": "success",
+  "provider": "live",
+  "policy": "plan-execute-v2"
+}

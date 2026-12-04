@@ -273,7 +273,7 @@ policy plan-execute, source/images/точный model ID/параметры/ли
 - [Подготовка Fedora](evidence/cp3-preparation/fedora-validation.json): 301 tests.
   Позже сохранены [326 UI/checker-stage](evidence/cp3/current-validation/fedora-validation.json),
   [330 client-fix-stage](evidence/cp3/current-validation/client-fix-validation.json).
-- Последняя MAIN [offline suite](evidence/cp3/current-validation/authorized200-offline.json):
+- Историческая MAIN [offline suite на этапе завершения кампании](evidence/cp3/current-validation/authorized200-offline.json):
   **336/336 PASS, 73.695 s**, без failures/errors/skips. Включены 6 regressions
   authorization adapter. Эта suite не выполняла Docker integration или live generation.
 - [Fake-client Tk smoke](evidence/cp3/ui/validation.json) проверил callbacks/потоки/

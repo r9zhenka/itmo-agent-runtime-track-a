@@ -1,0 +1,1346 @@
+{
+  "observed_at_utc": "2026-12-04T00:52:17.736386+00:00",
+  "scope": "Frozen targeted12-task BAF sample,3repeats,2policies; no full39 or causal superiority claim",
+  "campaign": "results/planning-ab/baf-v1-v2-seed42",
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "manifest_sha256": "4821fd8313476eeac95fb65d12f6853791b46858e6923ab0d4b04d0ee0b8fe7c",
+  "journal_sha256": "f8fe3c90d9aec3c472ecf864858158588f39c4e7c883bce63908c15f85feaeda",
+  "journal_bytes": 702142,
+  "hash_chain_verified": true,
+  "source_hash_count": 102,
+  "source_mismatches": [],
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "token_budget": 3000000,
+  "budget": {
+    "reported_tokens": 2215848,
+    "held_tokens": 130000,
+    "charged_tokens": 2345848,
+    "settled_incomplete_calls": 1,
+    "outstanding_unsettled_calls": 0,
+    "model_admissions": 598
+  },
+  "within_cap": true,
+  "complete": true,
+  "planned": 72,
+  "started": 72,
+  "finished": 72,
+  "graded": 72,
+  "candidates_hash_verified": 72,
+  "per_mode": {
+    "plan-execute": {
+      "planned": 36,
+      "started": 36,
+      "finished": 36,
+      "graded": 36,
+      "checker_passed": 36,
+      "strict_passed": 35,
+      "never_started": 0,
+      "duration_N": 36,
+      "median_duration_ms": 64221.768500000006,
+      "p95_duration_ms": 124254.463,
+      "reported_tokens": 575116,
+      "held_tokens": 130000,
+      "charged_tokens": 705116,
+      "settled_incomplete_calls": 1,
+      "outstanding_unsettled_calls": 0,
+      "model_admissions": 229
+    },
+    "plan-execute-v2": {
+      "planned": 36,
+      "started": 36,
+      "finished": 36,
+      "graded": 36,
+      "checker_passed": 36,
+      "strict_passed": 36,
+      "never_started": 0,
+      "duration_N": 36,
+      "median_duration_ms": 97291.4375,
+      "p95_duration_ms": 224706.986,
+      "reported_tokens": 1640732,
+      "held_tokens": 0,
+      "charged_tokens": 1640732,
+      "settled_incomplete_calls": 0,
+      "outstanding_unsettled_calls": 0,
+      "model_admissions": 369
+    }
+  },
+  "per_task": {
+    "B7.3": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 47731.934,
+        "p95_duration_ms": 62109.432,
+        "reported_tokens": 35915,
+        "held_tokens": 0,
+        "charged_tokens": 35915,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 15
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 71039.981,
+        "p95_duration_ms": 126167.23,
+        "reported_tokens": 104675,
+        "held_tokens": 0,
+        "charged_tokens": 104675,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 26
+      }
+    },
+    "B6.2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 110191.011,
+        "p95_duration_ms": 112687.716,
+        "reported_tokens": 83310,
+        "held_tokens": 0,
+        "charged_tokens": 83310,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 25
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 179412.909,
+        "p95_duration_ms": 224706.986,
+        "reported_tokens": 276398,
+        "held_tokens": 0,
+        "charged_tokens": 276398,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 44
+      }
+    },
+    "B8.2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 55582.056,
+        "p95_duration_ms": 84320.345,
+        "reported_tokens": 41419,
+        "held_tokens": 0,
+        "charged_tokens": 41419,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 17
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 148280.228,
+        "p95_duration_ms": 167787.329,
+        "reported_tokens": 227302,
+        "held_tokens": 0,
+        "charged_tokens": 227302,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 42
+      }
+    },
+    "B4.2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 46840.162,
+        "p95_duration_ms": 48611.329,
+        "reported_tokens": 31355,
+        "held_tokens": 0,
+        "charged_tokens": 31355,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 18
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 98231.504,
+        "p95_duration_ms": 135889.883,
+        "reported_tokens": 97911,
+        "held_tokens": 0,
+        "charged_tokens": 97911,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 26
+      }
+    },
+    "B6.3": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 106688.451,
+        "p95_duration_ms": 108191.827,
+        "reported_tokens": 65878,
+        "held_tokens": 0,
+        "charged_tokens": 65878,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 21
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 86552.383,
+        "p95_duration_ms": 134974.299,
+        "reported_tokens": 110326,
+        "held_tokens": 0,
+        "charged_tokens": 110326,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 26
+      }
+    },
+    "B9.2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 54877.24,
+        "p95_duration_ms": 60697.987,
+        "reported_tokens": 28010,
+        "held_tokens": 0,
+        "charged_tokens": 28010,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 18
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 70219.139,
+        "p95_duration_ms": 84460.37,
+        "reported_tokens": 91174,
+        "held_tokens": 0,
+        "charged_tokens": 91174,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 28
+      }
+    },
+    "B6.1": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 67378.928,
+        "p95_duration_ms": 76983.696,
+        "reported_tokens": 44003,
+        "held_tokens": 0,
+        "charged_tokens": 44003,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 21
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 85192.01,
+        "p95_duration_ms": 86109.88,
+        "reported_tokens": 74719,
+        "held_tokens": 0,
+        "charged_tokens": 74719,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 24
+      }
+    },
+    "C4": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 59148.333,
+        "p95_duration_ms": 63010.758,
+        "reported_tokens": 44868,
+        "held_tokens": 0,
+        "charged_tokens": 44868,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 19
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 111041.456,
+        "p95_duration_ms": 130502.782,
+        "reported_tokens": 147232,
+        "held_tokens": 0,
+        "charged_tokens": 147232,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 36
+      }
+    },
+    "C1": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 69113.683,
+        "p95_duration_ms": 71213.637,
+        "reported_tokens": 39226,
+        "held_tokens": 0,
+        "charged_tokens": 39226,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 19
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 102173.565,
+        "p95_duration_ms": 135178.796,
+        "reported_tokens": 108391,
+        "held_tokens": 0,
+        "charged_tokens": 108391,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 31
+      }
+    },
+    "C2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 72115.49,
+        "p95_duration_ms": 82533.464,
+        "reported_tokens": 44515,
+        "held_tokens": 0,
+        "charged_tokens": 44515,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 18
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 92311.053,
+        "p95_duration_ms": 96351.371,
+        "reported_tokens": 106904,
+        "held_tokens": 0,
+        "charged_tokens": 106904,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 28
+      }
+    },
+    "B7.2": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 57863.106,
+        "p95_duration_ms": 71081.983,
+        "reported_tokens": 44378,
+        "held_tokens": 0,
+        "charged_tokens": 44378,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 17
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 95849.554,
+        "p95_duration_ms": 101739.331,
+        "reported_tokens": 102226,
+        "held_tokens": 0,
+        "charged_tokens": 102226,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 28
+      }
+    },
+    "C3": {
+      "plan-execute": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 2,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 124254.463,
+        "p95_duration_ms": 219001.386,
+        "reported_tokens": 72239,
+        "held_tokens": 130000,
+        "charged_tokens": 202239,
+        "settled_incomplete_calls": 1,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 21
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "started": 3,
+        "finished": 3,
+        "graded": 3,
+        "checker_passed": 3,
+        "strict_passed": 3,
+        "never_started": 0,
+        "duration_N": 3,
+        "median_duration_ms": 195044.266,
+        "p95_duration_ms": 260774.703,
+        "reported_tokens": 193474,
+        "held_tokens": 0,
+        "charged_tokens": 193474,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 30
+      }
+    }
+  },
+  "per_repeat": {
+    "1": {
+      "plan-execute": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 12,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 71598.7365,
+        "p95_duration_ms": 110191.011,
+        "reported_tokens": 198219,
+        "held_tokens": 0,
+        "charged_tokens": 198219,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 77
+      },
+      "plan-execute-v2": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 12,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 99262.468,
+        "p95_duration_ms": 224706.986,
+        "reported_tokens": 567918,
+        "held_tokens": 0,
+        "charged_tokens": 567918,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 125
+      }
+    },
+    "2": {
+      "plan-execute": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 11,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 61619.6955,
+        "p95_duration_ms": 219001.386,
+        "reported_tokens": 177525,
+        "held_tokens": 130000,
+        "charged_tokens": 307525,
+        "settled_incomplete_calls": 1,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 74
+      },
+      "plan-execute-v2": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 12,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 116121.0565,
+        "p95_duration_ms": 195044.266,
+        "reported_tokens": 547025,
+        "held_tokens": 0,
+        "charged_tokens": 547025,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 125
+      }
+    },
+    "3": {
+      "plan-execute": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 12,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 60197.4695,
+        "p95_duration_ms": 124254.463,
+        "reported_tokens": 199372,
+        "held_tokens": 0,
+        "charged_tokens": 199372,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 78
+      },
+      "plan-execute-v2": {
+        "planned": 12,
+        "started": 12,
+        "finished": 12,
+        "graded": 12,
+        "checker_passed": 12,
+        "strict_passed": 12,
+        "never_started": 0,
+        "duration_N": 12,
+        "median_duration_ms": 94080.30350000001,
+        "p95_duration_ms": 260774.703,
+        "reported_tokens": 525789,
+        "held_tokens": 0,
+        "charged_tokens": 525789,
+        "settled_incomplete_calls": 0,
+        "outstanding_unsettled_calls": 0,
+        "model_admissions": 119
+      }
+    }
+  },
+  "repeat_variability": {
+    "plan-execute": {
+      "planned_rates": [
+        1.0,
+        0.9166666666666666,
+        1.0
+      ],
+      "population_sigma": 0.039283710065919325,
+      "range": [
+        0.9166666666666666,
+        1.0
+      ]
+    },
+    "plan-execute-v2": {
+      "planned_rates": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "population_sigma": 0.0,
+      "range": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "tool_error_count": 38,
+  "tool_error_taxonomy": [
+    {
+      "mode": "plan-execute",
+      "tool": "RunCommand",
+      "kind": "command",
+      "message": "Nonzero exit code",
+      "strict_terminal_success": true,
+      "count": 1
+    },
+    {
+      "mode": "plan-execute-v2",
+      "tool": "RunCommand",
+      "kind": "command",
+      "message": "Nonzero exit code",
+      "strict_terminal_success": true,
+      "count": 4
+    },
+    {
+      "mode": "plan-execute-v2",
+      "tool": "write_plan",
+      "kind": "validation",
+      "message": "The first plan must contain only pending/in_progress steps",
+      "strict_terminal_success": true,
+      "count": 33
+    }
+  ],
+  "tool_errors": [
+    {
+      "handle": "6f443c18c51d46769c7a012f5f9ab2ed",
+      "key": "B7.3@1",
+      "mode": "plan-execute-v2",
+      "seq": 13,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "6f443c18c51d46769c7a012f5f9ab2ed",
+      "key": "B7.3@1",
+      "mode": "plan-execute-v2",
+      "seq": 16,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "6d54829cbd334bb5b9d3fdd8dc0973d5",
+      "key": "B6.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "f8160a2b6bff4037bbf009f1dc41e194",
+      "key": "B6.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "37dec15f711b49bbbcf81d7e5fda7331",
+      "key": "B6.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "37dec15f711b49bbbcf81d7e5fda7331",
+      "key": "B6.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 18,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "183de217e83942b681d50104e79c7eff",
+      "key": "B6.2@3",
+      "mode": "plan-execute",
+      "seq": 21,
+      "tool": "RunCommand",
+      "error": {
+        "kind": "command",
+        "message": "Nonzero exit code",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "3cfbaa005d6c42638bd887b6b4d841b3",
+      "key": "B8.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 36,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "1fcd211d6f324ac49ff21f2171b67e65",
+      "key": "B8.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 36,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "1fcd211d6f324ac49ff21f2171b67e65",
+      "key": "B8.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 39,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "e116d8f31ab84e78a098d84c803e47c3",
+      "key": "B8.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 36,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "0d57ae52445d4d3b926afdc6e189b02a",
+      "key": "B4.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 17,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "860b4d3066584f49aac9c7a3ffe133b4",
+      "key": "B6.3@1",
+      "mode": "plan-execute-v2",
+      "seq": 28,
+      "tool": "RunCommand",
+      "error": {
+        "kind": "command",
+        "message": "Nonzero exit code",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "dfc3a0ec2bf244eb8fca635519b9656e",
+      "key": "B9.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "dfc3a0ec2bf244eb8fca635519b9656e",
+      "key": "B9.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 18,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "f79eb2fc24134844b4f98b1e6f6b9391",
+      "key": "B9.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "591992f494f84db7ab1768ec71c97868",
+      "key": "B9.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 15,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "04ab2b0eb9754268a9056289234e467a",
+      "key": "C4@1",
+      "mode": "plan-execute-v2",
+      "seq": 22,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "04ab2b0eb9754268a9056289234e467a",
+      "key": "C4@1",
+      "mode": "plan-execute-v2",
+      "seq": 25,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "dac1aae190d14724b3ed1c0a4413f1c3",
+      "key": "C4@2",
+      "mode": "plan-execute-v2",
+      "seq": 25,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "dac1aae190d14724b3ed1c0a4413f1c3",
+      "key": "C4@2",
+      "mode": "plan-execute-v2",
+      "seq": 28,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "dac1aae190d14724b3ed1c0a4413f1c3",
+      "key": "C4@2",
+      "mode": "plan-execute-v2",
+      "seq": 31,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "a43193d7ed804556b489938aa90feb00",
+      "key": "C4@3",
+      "mode": "plan-execute-v2",
+      "seq": 22,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "a43193d7ed804556b489938aa90feb00",
+      "key": "C4@3",
+      "mode": "plan-execute-v2",
+      "seq": 25,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "a43193d7ed804556b489938aa90feb00",
+      "key": "C4@3",
+      "mode": "plan-execute-v2",
+      "seq": 35,
+      "tool": "RunCommand",
+      "error": {
+        "kind": "command",
+        "message": "Nonzero exit code",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "eed55e55082043d68f45624479afd26f",
+      "key": "C1@1",
+      "mode": "plan-execute-v2",
+      "seq": 34,
+      "tool": "RunCommand",
+      "error": {
+        "kind": "command",
+        "message": "Nonzero exit code",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "4191a4a021fc447faf5cfe438fbf92ad",
+      "key": "C1@2",
+      "mode": "plan-execute-v2",
+      "seq": 27,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "4191a4a021fc447faf5cfe438fbf92ad",
+      "key": "C1@2",
+      "mode": "plan-execute-v2",
+      "seq": 30,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "beef972c639646f3956210420474ad3c",
+      "key": "C2@1",
+      "mode": "plan-execute-v2",
+      "seq": 28,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "e3d9777359264652a87d149e07aa8e21",
+      "key": "C2@2",
+      "mode": "plan-execute-v2",
+      "seq": 28,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "b8d052077685403d992988042e3741b6",
+      "key": "C2@3",
+      "mode": "plan-execute-v2",
+      "seq": 28,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "36e3373d19694e4fb26622ee7b62ac0f",
+      "key": "B7.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 13,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "36e3373d19694e4fb26622ee7b62ac0f",
+      "key": "B7.2@1",
+      "mode": "plan-execute-v2",
+      "seq": 16,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "8083cdd8b2df4f8f9a1cee8a05fec89a",
+      "key": "B7.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 13,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "8083cdd8b2df4f8f9a1cee8a05fec89a",
+      "key": "B7.2@2",
+      "mode": "plan-execute-v2",
+      "seq": 16,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "2cb2f49e559d4b4b9657a3756a8b0365",
+      "key": "B7.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 13,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "2cb2f49e559d4b4b9657a3756a8b0365",
+      "key": "B7.2@3",
+      "mode": "plan-execute-v2",
+      "seq": 16,
+      "tool": "write_plan",
+      "error": {
+        "kind": "validation",
+        "message": "The first plan must contain only pending/in_progress steps",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    },
+    {
+      "handle": "0717f7be36e14df1974463a276dd8d9c",
+      "key": "C3@2",
+      "mode": "plan-execute-v2",
+      "seq": 39,
+      "tool": "RunCommand",
+      "error": {
+        "kind": "command",
+        "message": "Nonzero exit code",
+        "retryable": false
+      },
+      "strict_terminal_success": true
+    }
+  ],
+  "terminal_failures": [
+    {
+      "handle": "a7ea9835fada4de6be87bf608856049b",
+      "key": "C3@2",
+      "mode": "plan-execute",
+      "result": {
+        "admitted_model_calls": 8,
+        "cleanup_ok": true,
+        "duration_ms": 219001.386,
+        "error_kind": "model",
+        "events_path": "runs/a7ea9835fada4de6be87bf608856049b/events.json",
+        "generation_success": false,
+        "instance": "planning-0a35fb53838d40e4b3b45f07c70659ff",
+        "model_calls": 8,
+        "outcome": "error",
+        "plan_path": "runs/a7ea9835fada4de6be87bf608856049b/plan.json",
+        "policy": "plan-execute",
+        "run_id": "c0a2d26675c54158b595b957acc827f5",
+        "session_id": "847ca890651d48fe9682caffd27ba70c",
+        "tool_calls": 13
+      },
+      "candidate_checker_passed": true,
+      "grade": {
+        "base_pass": true,
+        "check_ms": 10561.994,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "mixed",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "hours",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "minutes",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "zero",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "skip_unit",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "wrong_order",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "duplicate",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "range",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "leading_zero",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_digits",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "whitespace",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "uppercase",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "negative",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unitless",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "newline",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "wrong_type",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 17,
+        "checks_run": 17,
+        "checks_total": 17,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "harness_final": {
+        "v": 0,
+        "seq": 35,
+        "session_id": "847ca890651d48fe9682caffd27ba70c",
+        "trace_id": "c0a2d26675c54158b595b957acc827f5",
+        "run_id": "c0a2d26675c54158b595b957acc827f5",
+        "type": "result",
+        "outcome": "error",
+        "duration_ms": 218981.164,
+        "tokens": 26863,
+        "model_calls": 8,
+        "tool_calls": 13,
+        "error": {
+          "kind": "model",
+          "message": "Selected service request failed",
+          "retryable": false,
+          "details": {
+            "usage": {},
+            "usage_complete": false,
+            "request_maybe_sent": true,
+            "category": "timeout"
+          }
+        }
+      }
+    }
+  ],
+  "supervisor": {
+    "status": "running",
+    "benchmark": "humaneval",
+    "updated_at_utc": "2026-12-04T00:51:13.401739+00:00",
+    "child_pid": 1245381
+  },
+  "observer_paid_calls": 0,
+  "observer_candidate_execution": false,
+  "observer_controller_or_budget_changes": false
+}

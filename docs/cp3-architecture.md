@@ -163,13 +163,17 @@ Known usage 210648 + held reserve 390000 за 3 unknown calls = conservative cha
 
 ## Что проверено и что не проверено
 
-- Current HumanEval branch `8b0a4bb`: [493 offline tests PASS/81.625 s](evidence/humaneval-plus/offline.json).
+- Historical HumanEval source `8b0a4bb`: [493 offline tests PASS/81.625 s](evidence/humaneval-plus/offline.json).
 - Multiuser `ffd80e3`: [37/37 installed SSH/FUSE](evidence/multiuser/remote.json),
   [16/16 actual Docker](evidence/multiuser/tenant-docker.json),
   [host verification](evidence/multiuser/host-verification.json) и
   [actual resources](evidence/multiuser/host-resources.json).
 - [435 multiuser offline](evidence/multiuser/offline.json), CP3 этапы 336/341 и
-  Ubuntu 291/15 step acceptance — отдельные historical scopes, не latest 493.
+  Ubuntu 291/15 step acceptance — отдельные historical scopes.
+- Current opt-in structured planning `fe8b468`: [620 offline PASS/88.787 s](evidence/planning-v2/offline.json)
+  и [22/22 Docker checks](evidence/planning-v2/docker.json). Это не завершённая новая
+  live quality comparison; [A/B статус](planning-v2-report.md) ведётся отдельно.
+  Из 14 ADR записей [0014](adr/0014-structured-planning.md) описывает opt-in policy.
 
 Это не новый CI/push, личная GUI-демонстрация, reboot acceptance или root-broker/
 guard SIGKILL test. Последние две fault-проверки в 37-check host прогон не входили.

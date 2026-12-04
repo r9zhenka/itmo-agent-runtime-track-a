@@ -2,13 +2,19 @@
 
 ## Current checkpoint 3 implementation and evaluation
 
-Current feature base `ffd80e3` includes the installed **strict multiuser profile**
+The installed multiuser snapshot `ffd80e3` includes the **strict multiuser profile**
 on the existing Ubuntu host, alongside supported legacy mode. Strict SSH 2222 /
 loopback gateway 18081 belongs to a separate replay-only Compose project; legacy
-SSH 22/gateway 18080 retains the selected live plan-execute deployment. The current
-HumanEval branch `8b0a4bb` passed **493/493 offline tests in 81.625 s**:
-[report](evidence/humaneval-plus/offline.json). This is separate from the historical
-frozen `2d13990` live-quality campaign below.
+SSH 22/gateway 18080 retains the selected live plan-execute deployment. Historical
+HumanEval source `8b0a4bb` passed **493/493 offline tests in 81.625 s**:
+[report](evidence/humaneval-plus/offline.json). Current opt-in structured-planning
+source `fe8b468` passed **620 offline tests in 88.787 s**
+([report](evidence/planning-v2/offline.json)) and separate **22/22 real Docker checks**
+([report](evidence/planning-v2/docker.json)). Its separate A/B completed BAF72 and HumanEval40 with independent audits.
+BAF checker36/36 each (strict35/36 vs36/36 due v1 timeout); HE plus18/20 each.
+V2 remains opt-in; original allocations remain BAF 3M and HumanEval 2M
+([status and limits](planning-v2-report.md)). None of these updates changes the
+historical frozen `2d13990` live-quality campaign below.
 
 Strict evidence: **37/37 SSH/FUSE checks**, **16/16 real Docker checks**, plus
 [host configuration](evidence/multiuser/host-verification.json) and
@@ -29,7 +35,7 @@ This small workflow comparison is not a full164 result or leaderboard rank;
 a one-task difference with different budgets does not establish causal superiority.
 Published MAIN `a31a1d0` has [green GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493)
 for offline and Docker jobs ([snapshot](evidence/cp3/current-main-ci.json)); that
-is separate from this unpushed493-test feature branch. Actual user GUI demo,
+is separate from the current structured-planning source and its local620-test snapshot. Actual user GUI demo,
 reboot and root-broker/guard SIGKILL remain unverified by these reports.
 
 The [final report](cp3-report.md) records **351/351 live attempts**: one eligible
@@ -50,7 +56,8 @@ concurrency and budget confounds prevent a causal superiority claim.
   and [metrics](evidence/cp3/final-campaign/final-metrics.md) explain basis/composites,
   cost, failures and limits. Archived candidate bytes/hashes have their
   [own scope](evidence/cp3/final-campaign/candidate-artifacts.md).
-- Latest branch offline suite is 493/493 above. Earlier [435 multiuser tests](evidence/multiuser/offline.json),
+- Current structured-planning offline suite is 620 tests above; historical
+  [493 HumanEval tests](evidence/humaneval-plus/offline.json), [435 multiuser tests](evidence/multiuser/offline.json),
   [341 post-campaign fixes](evidence/cp3/ci-fix-20261202/validation.json),
   [336 campaign-controller stage](evidence/cp3/current-validation/authorized200-offline.json),
   330 client-fix and 326 UI/checker stages retain separate source scopes.
@@ -71,7 +78,8 @@ concurrency and budget confounds prevent a causal superiority claim.
 - MAIN includes owner-scoped SQLite history and GUI/API viewing. Its later
   `RemoteClient.event_batch()` dead-helper guard is separately tested; the live
   matrix measured the older frozen CLI and does not measure that fix or new UI.
-- There are **13 ADR records**, including the strict isolation decision 0013. [0008](adr/0008-evaluation.md)'s deferred selection
+- There are **14 ADR records**, including strict isolation 0013 and the opt-in
+  [structured-planning decision 0014](adr/0014-structured-planning.md). [0008](adr/0008-evaluation.md)'s deferred selection
   is superseded by 0012; [0011](adr/0011-harness-comparison.md)'s design completed.
   [Selected-policy deployment](evidence/cp3/final-campaign/selected-policy-deployment.json)
   is confirmed after the campaign: only harness was recreated, source/images/model/

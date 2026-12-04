@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-04T00:54:07.304612+00:00",
+  "benchmark": "baf",
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "owned_containers_all_states": [],
+  "guard_ready_records": 36,
+  "owned_guard_processes_alive": [],
+  "recorded_guard_pids_absent": 36,
+  "recorded_pids_other_process_or_empty": 0,
+  "cleanup_receipts": 36,
+  "all_guard_contexts_completed": true,
+  "workspaces": 72,
+  "all_workspace_removals_reported": true,
+  "workspace_paths_still_present": 0,
+  "foreign_experiments_untouched": true,
+  "model_calls": 0
+}

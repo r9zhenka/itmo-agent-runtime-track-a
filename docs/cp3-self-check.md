@@ -15,13 +15,19 @@ verify-final 102/117 после uniform-аудита. [ADR 0012](adr/0012-final-
 [Audit](evidence/cp3/final-campaign/corrected/audit.json) и
 [независимые проверки](evidence/cp3/final-campaign/README.md) сохраняют обе версии.
 
-Текущая HumanEval branch `8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
+Исторический HumanEval source `8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
 Установленный multiuser feature `ffd80e3`: [37/37 SSH/FUSE](evidence/multiuser/remote.json),
 [16/16 actual Docker](evidence/multiuser/tenant-docker.json),
 [реальные UID/cgroups](evidence/multiuser/host-resources.json). Legacy 22/18080 live
 plan-execute поддерживается рядом со strict 2222/18081 replay. Исторические 336/341,
-435 multiuser и Ubuntu 291/15 steps — отдельные snapshots, не latest 493.
-Frozen 2d13990 quality 351 не измеряет новые strict features; 13 ADR records.
+435 multiuser и Ubuntu 291/15 steps — отдельные исторические snapshots.
+Текущий opt-in structured planning `fe8b468`: [620 offline PASS, 88.787 s](evidence/planning-v2/offline.json)
+и [22/22 Docker checks](evidence/planning-v2/docker.json), отдельно от live quality.
+Новая [A/B проверка](planning-v2-report.md) завершила BAF 72 и HE 40: checker BAF 36/36
+у обеих, HE plus 18/20 у обеих. V2 остаётся opt-in; charge 2 956 066/5M с резервом 130k,
+allocations BAF 3M/HE 2M не менялись. Это отдельный scope, не пересчёт 351.
+Frozen 2d13990 quality 351 не измеряет новые strict/planning features; 14 ADR records,
+включая [0014](adr/0014-structured-planning.md).
 Это не новый CI/push, reboot или root-broker/guard SIGKILL acceptance. Новый client guard/GUI проверены отдельно от measured frozen CLI
 `2d13990`; матрица не измеряет их улучшение. [Resources](evidence/cp3/final-campaign/resources.json)
 подтверждает 117 closed и отсутствие активных команд/mount helpers/guards/rclone/FUSE.
@@ -144,7 +150,7 @@ Mount guard примерно раз в секунду проверяет exporte
 
 При обрыве только SSE сервер может продолжать задачу; клиент дочитывает сохранённые события по cursor. При потере SSH/папки начинается отзыв lease и остановка операций. Уже отправленный запрос провайдеру может потратить токены и завершиться позднее, но отменённый run не должен запускать по ответу новые инструменты.
 
-MAIN `event_batch()` теперь проверяет подтверждённо умерший helper до HTTP и прекращает retry. Это отдельно проверено unit-тестами (четыре добавлены на историческом этапе 330; текущая suite 493). Frozen CLI матрицы этого исправления не имел и мог ждать до 900 s. Серверный final/closed не доказывает неизвестный OS exit старого SSH-процесса.
+MAIN `event_batch()` теперь проверяет подтверждённо умерший helper до HTTP и прекращает retry. Это отдельно проверено unit-тестами (четыре добавлены на историческом этапе 330; текущая structured-planning suite 620). Frozen CLI матрицы этого исправления не имел и мог ждать до 900 s. Серверный final/closed не доказывает неизвестный OS exit старого SSH-процесса.
 
 </details>
 
@@ -351,7 +357,7 @@ C1–C4 в сумме: baseline 9/12, plan 12/12, verify 11/12. У plan C2/C4 �
 
 Legacy shared-SSH профиль остаётся доверенной разработкой без разделения Unix identities. Новый strict профиль добавляет разные UID/GID, kernel DAC, broker-owned leases и quotas на одном доверенном Linux-хосте; он не создаёт отдельный kernel/VM каждому tenant. Нет full POSIX, полного устранения гонок с редактором или auto-resume команд. Docker socket у manager/watchdog, root broker и администратор остаются trusted.
 
-Историческая quality 351/frozen 2d, обе версии оценки, ADR 0012 и live deployment plan-execute сохранены. Multiuser ffd80e3 имеет 37 SSH/FUSE+16 Docker checks; текущие 493 offline HumanEval branch — отдельный снимок. Candidate archive — текущие bytes/hashes, не historical grader attestation. Отдельный HumanEval+ пилот завершил 40/40 попыток на 20 задачах: one-shot 17/20 (85%), plan-execute 18/20 (90%); это не полный 164 или leaderboard rank. [Отчёт](humaneval-report.md) и [архив](evidence/humaneval-plus/pilot/README.md) сохраняют его отдельный scope. Личная готовность требует рассказа 10–15 минут и фактического GUI-показа; новые CI/push/reboot/rootbroker SIGKILL этими evidence не подтверждены.
+Историческая quality 351/frozen 2d, обе версии оценки, ADR 0012 и live deployment plan-execute сохранены. Multiuser ffd80e3 имеет 37 SSH/FUSE+16 Docker checks; исторические 493 offline HumanEval source `8b0a4bb` — отдельный снимок. Candidate archive — текущие bytes/hashes, не historical grader attestation. Отдельный HumanEval+ пилот завершил 40/40 попыток на 20 задачах: one-shot 17/20 (85%), plan-execute 18/20 (90%); это не полный 164 или leaderboard rank. [Отчёт](humaneval-report.md) и [архив](evidence/humaneval-plus/pilot/README.md) сохраняют его отдельный scope. Личная готовность требует рассказа 10–15 минут и фактического GUI-показа; новые CI/push/reboot/rootbroker SIGKILL этими evidence не подтверждены.
 
 </details>
 
@@ -425,7 +431,7 @@ History хранит owner-scoped user/final assistant. Strict tenant-limits led
 <details>
 <summary>Ответ</summary>
 
-37 проверок установленного replay stack подтвердили restricted SSH 2222/FUSE, UID 20001/20002, собственные папки, запрет чужих ресурсов/forwards, RO/quota и cleanup после SSH loss. 16 real Docker checks проверили UID/DAC/cancel/reaper; 493 offline относятся к frozen 8b0a4bb HumanEval branch, 435 — к multiuser snapshot. Это не новые live quality scores, CI или личная демонстрация. Reboot и root-broker/guard SIGKILL не проверялись этим host прогоном.
+37 проверок установленного replay stack подтвердили restricted SSH 2222/FUSE, UID 20001/20002, собственные папки, запрет чужих ресурсов/forwards, RO/quota и cleanup после SSH loss. 16 real Docker checks проверили UID/DAC/cancel/reaper; 493 offline относятся к historical 8b0a4bb HumanEval source, 435 — к multiuser snapshot; текущие 620 offline/22 Docker относятся к opt-in structured planning и не измеряют live quality. Это не новые live quality scores, CI или личная демонстрация. Reboot и root-broker/guard SIGKILL не проверялись этим host прогоном.
 
 351 quality attempts на 2d13990 по-прежнему дают corrected 106/114/102 и выбор plan-execute. Отдельный HumanEval+ пилот one-shot против реального local Harness с borrowed Ubuntu manager завершён: 40/40 попыток на одинаковых 20 выбранных задачах, one-shot 17/20 (85%), plan-execute 18/20 (90%). Это не полный 164 ranking, а разница в одну задачу при разных workflow/бюджетах не доказывает причинного превосходства. [Отчёт](humaneval-report.md), [аудит](evidence/humaneval-plus/audit-pilot-final.json), [архив](evidence/humaneval-plus/pilot/README.md).
 

@@ -26,10 +26,11 @@ ID/лимиты сохранены, generation requests 0. [Resources](evidence/
 [host evidence](evidence/multiuser/host-verification.json). Исторический HumanEval
 source `8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
 Новый opt-in [structured planning](structured-planning.md) имеет отдельный
-[619 offline PASS](evidence/planning-v2/offline.json) и
+[620 offline PASS](evidence/planning-v2/offline.json) и
 [22/22 Docker checks](evidence/planning-v2/docker.json) с synthetic model;
-предыдущий core-stage прогон имел 573 теста. Улучшение live качества не заявлено. Новые A/B результаты
-пока не представлены как итог защиты.
+предыдущий core-stage прогон имел 573 теста. Улучшение live качества не заявлено. Новые [A/B результаты](planning-v2-report.md) завершены и аудированы: BAF72
+и HE40; качество checker одинаково у v1/v2, цена v2 выше, поэтому она остаётся опцией.
+Это отдельный эксперимент от исторической основной матрицы351.
 Исторические 336 controller-stage, 341 post-campaign fixes и Ubuntu 291/15 steps
 [своего снимка](evidence/cp3/ubuntu/summary.json) сохранены отдельно; эти числа
 относятся к разным исходникам и не складываются в одну проверку текущей версии.
@@ -54,7 +55,7 @@ Frozen 2d13990 quality 351 и corrected 106/114/102 не переоценены 
 Старая поддержка остаётся; quality-результаты принадлежат только frozen
 legacy 351, а не strict replay. Ссылки: [multiuser](multiuser.md),
 [37 SSH checks](evidence/multiuser/remote.json), [16 Docker](evidence/multiuser/tenant-docker.json),
-[ADR 0013](adr/0013-multiuser-isolation.md). Всего 13 ADR records.
+[ADR 0013](adr/0013-multiuser-isolation.md). Всего 14 ADR records, включая opt-in [structured planning 0014](adr/0014-structured-planning.md).
 
 Отдельный HumanEval+ пилот завершён: **40/40 попыток на тех же 20 выбранных задачах**,
 one-shot **17/20 (85%)**, plan-execute **18/20 (90%)**. [Отчёт](humaneval-report.md),
@@ -374,7 +375,7 @@ Ubuntu. Не запускать его против основной live-сис
 
 ## Критерии готовности
 
-- [x] Frozen 2d/351, HumanEval 8b/493, strict 37/Docker 16 и planning 619/Docker 22 (ранее core 573) имеют отдельные scopes.
+- [x] Frozen 2d/351, HumanEval 8b/493, strict 37/Docker 16 и planning 620/Docker 22 (ранее core 573) имеют отдельные scopes.
 - [x] Одна разрешённая модель, три реальных policy, 351/351 live attempts и manifests.
 - [x] Полная original/corrected matrix, единообразный B5.4 audit, сохранены FAIL/unknown usage.
 - [x] Разобраны C1–C4, реальные трассы, ограничения и принятый ADR 0012; deployment подтверждён отдельно.

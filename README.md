@@ -61,7 +61,7 @@ The measured frozen `2d13990` CLI retains the old watch behavior; the later MAIN
 client guard and UI were tested separately and are not measured by this matrix.
 Published MAIN `a31a1d0` passed [GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493): offline and isolated Docker acceptance.
 Historical HumanEval source `8b0a4bb` passed [493 local offline tests](docs/evidence/humaneval-plus/offline.json).
-Current structured-planning source passed [619 local offline tests in 88.787 s](docs/evidence/planning-v2/offline.json),
+Current structured-planning source passed [620 local offline tests in 88.787 s](docs/evidence/planning-v2/offline.json),
 with 102 source hashes recorded. The earlier core stage passed 573 tests; Docker
 and quality experiments have separate scopes below. Local checks do not establish
 a new GitHub CI result. Actual user GUI rehearsal remains separate.
@@ -271,7 +271,7 @@ existing policies remain available. See [behavior and limits](docs/structured-pl
 and [ADR 0014](docs/adr/0014-structured-planning.md).
 
 The current [offline snapshot](docs/evidence/planning-v2/offline.json) passed
-**619 tests** in 88.787 s; the earlier core-stage run passed 573 tests. Separate
+**620 tests** in 88.787 s; the earlier core-stage run passed 573 tests. Separate
 [real Docker acceptance](docs/evidence/planning-v2/docker.json) passed **22/22**
 with fixed synthetic responses and zero live model calls. The
 [10-check guard/grader preflight](docs/evidence/planning-v2/guard-and-grader-final-preflight.json)
@@ -279,13 +279,32 @@ additionally checks SIGKILL cleanup, delayed container creation and both policie
 with actual Docker grading. These checks establish implementation behavior;
 they do not measure model quality or replace the historical BAF/HumanEval results.
 
-Two separately frozen A/B experiments are planned for `plan-execute` versus v2:
-**12 targeted BAF tasks × 3 repeats × 2 policies = 72 slots**, admission cap
-**3 million tokens**, and **20 HumanEval+ tasks × 2 policies = 40 slots**, cap
-**2 million tokens**. Their combined allocation is at most the user-authorized
-**5 million tokens**. Unknown usage retains reservations; failures and unstarted
-slots remain in denominators. Results are not established by these plans or
-preflights, and no quality improvement is claimed here.
+[Live A/B report](docs/planning-v2-report.md): the targeted BAF comparison has
+completed **72/72 attempts** on 12 tasks × 3 repeats × 2 policies. Both policies
+have **36/36 checker PASS**; strict PASS is **35/36 versus 36/36**, solely because
+v1 timed out after saving correct code. This does not establish a code-quality
+improvement. V2 used more model calls and took longer. The separate **40/40 HumanEval+** comparison also completed: both policies
+have **19/20 base** and **18/20 plus/strict PASS**. Both share the same failures
+(132 reference semantics and 145 output limit); no code-quality gain was observed. Original caps remain **3M + 2M tokens**; total admission charge is
+**2,956,066 / 5,000,000**, including a 130,000-token BAF reservation;
+unknown usage retains reservations. See [archives and audits](docs/evidence/planning-v2/README.md)
+and [commands for inspection and a new experiment](docs/planning-v2-reproduce.md).
+
+To enable v2, set `HARNESS_POLICY=plan-execute-v2` in the server `.env`, then rebuild
+the full stack from this source so the manager and sandbox also have the new
+inspection tools:
+
+```bash
+docker compose up --build -d --wait
+```
+
+Use a live model for interactive v2 tasks (`LLM_MODE=live` with the existing
+server-side provider configuration). The bundled legacy replay recordings do
+not supply a v2 planning workflow. To verify v2 without paid model calls, use
+`make test-planning-docker` with the built sandbox image; it uses fixed synthetic
+responses. These instructions do not mean the new policy is already deployed.
+After measurement, [104 server-core tests also passed on Docker Python 3.12.10](docs/evidence/planning-v2/python312-core-retry.json),
+a subset of the 620-test suite, with zero errors or skips.
 
 ## Tests and benchmarks
 
@@ -295,6 +314,7 @@ make test-ui      # CLI scenarios against the local HTTP test stack
 make test-infra   # Contracts, lifecycle, cancellation, timeout, configuration
 make test-docker  # REAL Docker checks; first build the images with Compose
 make test-b6-docker # REAL Docker grading: correct/incorrect code, timeout, isolation
+make test-planning-docker # REAL structured-plan lifecycle checks; synthetic model
 make baf-smoke   # Running Compose stack: nine simple tasks, B1.1–B9.1
 make baf         # Running Compose stack: all 39 tasks, one repeat
 make test-hardening # Real limits, export quotas and cleanup primitives

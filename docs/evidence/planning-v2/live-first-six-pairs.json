@@ -1,0 +1,263 @@
+{
+  "observed_at_utc": "2026-12-03T23:16:47.312114+00:00",
+  "scope": "EARLY TWO-TASK descriptive matched subset; not final experiment or causal result",
+  "journal_prefix_bytes": 131751,
+  "journal_prefix_sha256": "7f62ddd718ecdce618ea4e594b5f43e18143791a804d887ab33013bb0b160e6f",
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "source_count": 102,
+  "source_mismatches": [],
+  "matched_keys": [
+    "B6.2@1",
+    "B6.2@2",
+    "B6.2@3",
+    "B7.3@1",
+    "B7.3@2",
+    "B7.3@3"
+  ],
+  "matched_totals": {
+    "plan-execute": {
+      "matched_attempts": 6,
+      "strict_passed": 6,
+      "reported_tokens": 119225,
+      "duration_ms_sum": 450785.093
+    },
+    "plan-execute-v2": {
+      "matched_attempts": 6,
+      "strict_passed": 6,
+      "reported_tokens": 381073,
+      "duration_ms_sum": 794758.046
+    }
+  },
+  "rows": [
+    {
+      "handle": "fb8cb24dda154d2ca14a15e4e267b7ab",
+      "mode": "plan-execute",
+      "key": "B7.3@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 62109.432,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "reported_tokens": 15303,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "6f443c18c51d46769c7a012f5f9ab2ed",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 126167.23,
+      "model_calls": 12,
+      "tool_calls": 12,
+      "reported_tokens": 56491,
+      "checker_passed": true,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        },
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "b8cfff33736549119547095906e58a7b",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 71039.981,
+      "model_calls": 7,
+      "tool_calls": 7,
+      "reported_tokens": 24320,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "453d6587243649d28a89813be79c5973",
+      "mode": "plan-execute",
+      "key": "B7.3@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 42968.563,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "reported_tokens": 8407,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "72fb2c767baa4df699f6262637cf4488",
+      "mode": "plan-execute",
+      "key": "B7.3@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 47731.934,
+      "model_calls": 5,
+      "tool_calls": 5,
+      "reported_tokens": 12205,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "cf30581d80124206ab0a6fa17a3f7603",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 57478.861,
+      "model_calls": 7,
+      "tool_calls": 8,
+      "reported_tokens": 23864,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "6d54829cbd334bb5b9d3fdd8dc0973d5",
+      "mode": "plan-execute-v2",
+      "key": "B6.2@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 224706.986,
+      "model_calls": 16,
+      "tool_calls": 17,
+      "reported_tokens": 121022,
+      "checker_passed": true,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "ef7af2061ab44a23a07dde377d64dc9e",
+      "mode": "plan-execute",
+      "key": "B6.2@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 110191.011,
+      "model_calls": 9,
+      "tool_calls": 9,
+      "reported_tokens": 33333,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "8196d87534644f39b915465986eb2a0c",
+      "mode": "plan-execute",
+      "key": "B6.2@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 75096.437,
+      "model_calls": 7,
+      "tool_calls": 7,
+      "reported_tokens": 19097,
+      "checker_passed": true,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "f8160a2b6bff4037bbf009f1dc41e194",
+      "mode": "plan-execute-v2",
+      "key": "B6.2@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 179412.909,
+      "model_calls": 14,
+      "tool_calls": 15,
+      "reported_tokens": 81910,
+      "checker_passed": true,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "37dec15f711b49bbbcf81d7e5fda7331",
+      "mode": "plan-execute-v2",
+      "key": "B6.2@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 135952.079,
+      "model_calls": 14,
+      "tool_calls": 15,
+      "reported_tokens": 73466,
+      "checker_passed": true,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        },
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "183de217e83942b681d50104e79c7eff",
+      "mode": "plan-execute",
+      "key": "B6.2@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 112687.716,
+      "model_calls": 9,
+      "tool_calls": 9,
+      "reported_tokens": 30880,
+      "checker_passed": true,
+      "recoverable_tool_errors": [
+        {
+          "tool": "RunCommand",
+          "error": {
+            "kind": "command",
+            "message": "Nonzero exit code",
+            "retryable": false
+          }
+        }
+      ]
+    }
+  ],
+  "paid_calls_by_auditor": 0
+}
