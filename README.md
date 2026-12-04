@@ -306,6 +306,11 @@ responses. These instructions do not mean the new policy is already deployed.
 After measurement, [104 server-core tests also passed on Docker Python 3.12.10](docs/evidence/planning-v2/python312-core-retry.json),
 a subset of the 620-test suite, with zero errors or skips.
 
+The [full-coverage extension protocol](docs/planning-full-experiment.md) reuses
+all pilot outcomes and plans450 additional attempts for full164 HumanEval+
+and39 BAF coverage. Its15M total allocation includes the2,956,066 pilot charge.
+It is separate from the already completed pilot; no full result is claimed yet.
+
 ## Tests and benchmarks
 
 ```bash

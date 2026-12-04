@@ -1,9 +1,14 @@
 """Experiment-scoped deadline and process-loss cleanup; no live model."""
 import copy
+import json
+from pathlib import Path
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from external_benchmarks.experiment_guard import GuardedDocker, reap_once
+from external_benchmarks.experiment_guard import GuardedDocker, reap_once, read_manifest, PROFILE
+from external_benchmarks.planning_campaign import PlanningCampaign
+from external_benchmarks.campaign import CampaignError
 from runtime.common import Fault
 
 
@@ -17,6 +22,19 @@ def row(identifier, experiment=FP, guard='v1', deadline='120'):
 
 
 class ExperimentGuardTests(unittest.TestCase):
+    def test_guard_accepts_legacy_manifest_and_rejects_hash_and_unknown_phase_drift(self):
+        value=PlanningCampaign.validate_manifest({'campaign_id':'legacy-guard','phase':'planning-ab-v1',
+            'task_ids':['B6.1@1'],'modes':['plan-execute','plan-execute-v2'],'seed':42,
+            'model':'synthetic','dataset_sha256':'a'*64,'settings':{'benchmark':'baf','repeats':1,
+            'guard_profile':PROFILE},'token_budget':1000})
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'manifest.json';path.write_text(json.dumps(value))
+            self.assertEqual(read_manifest(root),value)
+            value['token_budget']=1001;path.write_text(json.dumps(value))
+            with self.assertRaises(CampaignError):read_manifest(root)
+            value.pop('manifest_fingerprint');value['phase']='unknown';path.write_text(json.dumps(value))
+            with self.assertRaises(CampaignError):read_manifest(root)
+
     def test_deadline_reaper_ignores_other_experiments_and_lookalike_labels(self):
         engine = Mock()
         engine.request.return_value = [row('expired'), row('running', deadline='200'),

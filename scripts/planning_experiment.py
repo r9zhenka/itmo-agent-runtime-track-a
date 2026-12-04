@@ -361,9 +361,9 @@ def guarded_resources(campaign,manifest):
             raise ValueError('Experiment scratch cleanup failed; inspect retained receipt')
 
 
-def run(args,tasks,proxy,manifest):
+def run(args,tasks,proxy,manifest,*,campaign_type=PlanningCampaign):
     reason=None
-    with PlanningCampaign(args.campaign,manifest) as campaign:
+    with campaign_type(args.campaign,manifest) as campaign:
         try:
             campaign.assert_safe_to_continue()
             verify_snapshot(manifest)
@@ -373,7 +373,8 @@ def run(args,tasks,proxy,manifest):
                 for mode,key in schedule(manifest):
                     if (mode,key) not in todo:continue
                     verify_snapshot(manifest)
-                    if campaign.budget()['charged_tokens']+CALL_RESERVATION>manifest['token_budget']:
+                    budget=campaign.budget()
+                    if budget['charged_tokens']+CALL_RESERVATION>budget['token_budget']:
                         reason='budget_stop';return write_summary(campaign,stop_reason=reason)
                     handle=campaign.begin(mode,key)
                     metered=BatchModel(campaign,handle,guard.wrap_model(proxy))

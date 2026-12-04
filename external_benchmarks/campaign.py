@@ -233,7 +233,7 @@ class Campaign:
             if (attempt is None or attempt['result'] is not None or ticket in self.calls
                     or type(amount) is not int or not 1 <= amount <= PILOT_CAP
                     or any(self.calls[t]['usage'] is None or not self.calls[t]['usage']['complete'] for t in attempt['calls'])
-                    or self.budget()['charged_tokens'] + amount > self.manifest['token_budget']):
+                    or self.budget()['charged_tokens'] + amount > self.effective_token_budget()):
                 raise CampaignError('Invalid or over-budget model admission')
             self.calls[ticket] = {'handle': handle, 'reserve_tokens': amount, 'usage': None}
             attempt['calls'].append(ticket)
@@ -318,7 +318,7 @@ class Campaign:
                 raise CampaignError('Each RPC needs a positive bounded token reservation')
             if any(self.calls[t]['usage'] is None or not self.calls[t]['usage']['complete'] for t in attempt['calls']):
                 raise UnsafeResume('A pending/unknown RPC must never be retried or continued')
-            if self.budget()['charged_tokens'] + reserve_tokens > self.manifest['token_budget']:
+            if self.budget()['charged_tokens'] + reserve_tokens > self.effective_token_budget():
                 raise BudgetExceeded('Pilot token admission cap reached; no RPC was admitted')
             ticket = uuid.uuid4().hex
             self._append('request_started', handle=handle, ticket=ticket, reserve_tokens=reserve_tokens)
@@ -417,6 +417,10 @@ class Campaign:
             candidate = self.attempts[handle].get('candidate')
             return self._read_candidate(candidate) if candidate else None
 
+    def effective_token_budget(self):
+        """Immutable manifest cap by default; versioned subclasses may extend it."""
+        return self.manifest['token_budget']
+
     def budget(self):
         with self.lock:
             known = held = unknown = charged = 0
@@ -431,9 +435,10 @@ class Campaign:
                     charged += amount
                     held += amount
                     unknown += 1
-            return {'token_budget': self.manifest['token_budget'], 'charged_tokens': charged,
+            cap = self.effective_token_budget()
+            return {'token_budget': cap, 'charged_tokens': charged,
                     'known_tokens': known, 'held_tokens': held, 'unknown_calls': unknown,
-                    'model_calls_started': len(self.calls), 'within_cap': charged <= self.manifest['token_budget']}
+                    'model_calls_started': len(self.calls), 'within_cap': charged <= cap}
 
     def summary(self):
         with self.lock:

@@ -132,7 +132,13 @@ def read_manifest(root):
         with os.fdopen(fd, 'rb', closefd=False) as stream:
             raw = stream.read(1_048_577)
         from external_benchmarks.campaign import unique_object
-        manifest = PlanningCampaign.validate_manifest(json.loads(raw, object_pairs_hook=unique_object))
+        value = json.loads(raw, object_pairs_hook=unique_object)
+        if isinstance(value, dict) and value.get('phase') == 'planning-full-ab-v1':
+            from external_benchmarks.full_planning_campaign import FullPlanningCampaign
+            manifest = FullPlanningCampaign.validate_manifest(value)
+        else:
+            # Legacy validation remains strict, including rejection of unknown phases.
+            manifest = PlanningCampaign.validate_manifest(value)
     finally:
         os.close(fd)
     if manifest['settings'].get('guard_profile') != PROFILE:

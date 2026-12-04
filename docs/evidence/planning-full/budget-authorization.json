@@ -1,0 +1,29 @@
+{
+  "user_approved": true,
+  "scope": "Two full coverage comparisons, reusing the immutable completed pilots; no merge/push",
+  "approval_quote": "ок, давай. если что - запроси расширение, и потом продолжай эксперименты",
+  "reuse_request_quote": "мб уже прогнанные результаты переиспользуешь?",
+  "initial_total_allocation": 15000000,
+  "benchmarks": {
+    "humaneval": {
+      "total_cap": 6000000,
+      "reused_charge": 610218,
+      "new_native_cap": 5389782,
+      "full_slots": 328,
+      "reused_slots": 40,
+      "new_slots": 288
+    },
+    "baf": {
+      "total_cap": 9000000,
+      "reused_charge": 2345848,
+      "new_native_cap": 6654152,
+      "full_slots": 234,
+      "reused_slots": 72,
+      "new_slots": 162
+    }
+  },
+  "future_extensions_require_new_explicit_numeric_user_approval": true,
+  "reservations_are_not_provider_invoices": true,
+  "reused_unknown_hold_preserved": 130000,
+  "old_results_and_timestamps_are_not_reissued_as_new_calls": true
+}
