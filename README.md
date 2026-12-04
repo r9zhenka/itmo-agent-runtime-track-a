@@ -306,10 +306,17 @@ responses. These instructions do not mean the new policy is already deployed.
 After measurement, [104 server-core tests also passed on Docker Python 3.12.10](docs/evidence/planning-v2/python312-core-retry.json),
 a subset of the 620-test suite, with zero errors or skips.
 
-The [full-coverage extension protocol](docs/planning-full-experiment.md) reuses
-all pilot outcomes and plans450 additional attempts for full164 HumanEval+
-and39 BAF coverage. Its15M total allocation includes the2,956,066 pilot charge.
-It is separate from the already completed pilot; no full result is claimed yet.
+The [full-coverage extension](docs/planning-full-experiment.md) **started on 4 December 2026**,
+with HumanEval+ followed by BAF. It preserves all pilot outcomes and adds 450 new
+attempts for full 164-task HumanEval+ and 39-task BAF coverage. Its 15M total
+allocation includes the 2,956,066 pilot charge, which retains the 130,000 unknown
+reservation; the initial native allowance is 12,043,934. Source is frozen at
+`beab3df93859fe83bd086f219f7113858e1f5404`, with 106 hashes in the
+[preregistration](docs/evidence/planning-full/preregistration.json).
+[Initial native/union audits and 20 guard checks](docs/evidence/planning-full/README.md)
+passed before paid admissions, with zero provider calls. This remains a separate
+multi-phase extension; no complete quality result is claimed, and native completion
+alone does not establish full-union completion.
 
 ## Tests and benchmarks
 
