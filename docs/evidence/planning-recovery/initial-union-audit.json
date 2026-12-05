@@ -1,0 +1,2384 @@
+{
+  "aggregate": "independent-planning-recovery-three-phase-v1",
+  "captured_at_utc": "2026-12-05T22:58:13.033583+00:00",
+  "full_complete": false,
+  "native_complete": false,
+  "benchmark": "baf",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "manifest_fingerprint": "c003b384ca5ef25e0a7d38856c77d2952fdb0326e7cdeade6b29fe8114772743",
+  "native_audit": {
+    "auditor": "independent-stdlib-planning-recovery-ab-v1",
+    "auditor_code_sha256": "d89ca56e0ac8ab36dc35aec73bccb0e4db47e188684fa975da6457299c70fae2",
+    "captured_at_utc": "2026-12-05T22:58:02.467489+00:00",
+    "valid_journal_prefix": true,
+    "manifest_fingerprint": "c003b384ca5ef25e0a7d38856c77d2952fdb0326e7cdeade6b29fe8114772743",
+    "manifest_file_sha256": "119d3a50a3f73c3f55f86f4b46e6da0fba2c97aa09285c23457c9169345cab21",
+    "phase": "planning-recovery-ab-v1",
+    "benchmark": "baf",
+    "dataset_sha256": "1adc4e53c7b85d8294ca8621cbf97e77b0386fddcdbc28bda2bea11e6a7237a8",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "snapshot": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "complete_prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "events": 0,
+      "last_event_fingerprint": null,
+      "incomplete_tail_bytes": 0
+    },
+    "planned_solutions": 62,
+    "started": 0,
+    "finished": 0,
+    "graded": 0,
+    "complete": false,
+    "budget": {
+      "token_budget": 4484650,
+      "initial_token_budget": 4484650,
+      "granted_tokens": 0,
+      "budget_grants": 0,
+      "charged_tokens": 0,
+      "known_tokens": 0,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls_started": 0,
+      "within_cap": true
+    },
+    "budget_grants": [],
+    "modes": {
+      "plan-execute": {
+        "planned": 31,
+        "started": 0,
+        "finished": 0,
+        "graded": 0,
+        "checker_passed": 0,
+        "passed": 0,
+        "unresolved": 31,
+        "pass_fraction_planned_lower": 0.0,
+        "pass_fraction_planned_upper": 1.0,
+        "reported_tokens": 0,
+        "charged_tokens": 0,
+        "held_tokens": 0,
+        "unknown_calls": 0,
+        "model_calls": 0,
+        "duration_N": 0,
+        "median_duration_ms": null,
+        "p95_duration_ms": null,
+        "strict_passed": 0,
+        "wilson_95": null
+      },
+      "plan-execute-v2": {
+        "planned": 31,
+        "started": 0,
+        "finished": 0,
+        "graded": 0,
+        "checker_passed": 0,
+        "passed": 0,
+        "unresolved": 31,
+        "pass_fraction_planned_lower": 0.0,
+        "pass_fraction_planned_upper": 1.0,
+        "reported_tokens": 0,
+        "charged_tokens": 0,
+        "held_tokens": 0,
+        "unknown_calls": 0,
+        "model_calls": 0,
+        "duration_N": 0,
+        "median_duration_ms": null,
+        "p95_duration_ms": null,
+        "strict_passed": 0,
+        "wilson_95": null
+      }
+    },
+    "cohort": {
+      "native_task_keys": 31,
+      "full_task_keys": 117,
+      "reused_task_keys": 86,
+      "reuse_content_verified": false,
+      "scope": "Native journal only; referenced older phases require an independent union audit"
+    },
+    "source": {
+      "manifest_files": 109,
+      "checked": true,
+      "inventory_checked": true
+    },
+    "artifacts": {
+      "observations_checked": 0,
+      "files": 0,
+      "decoded_bytes": 0
+    },
+    "transcripts": {
+      "requests_checked": 0,
+      "responses_checked": 0,
+      "missing_request_tickets": [],
+      "response_absent_tickets": [],
+      "complete_usage_without_response_tickets": [],
+      "responses_ahead_of_snapshot": [],
+      "response_usage_differences": []
+    },
+    "summary": {
+      "present": true,
+      "sha256": "ccef3cceb4fa451c0ca77ddbae1ddb1a18f1195df6e89be9eaeacd45a85756c5",
+      "aligned_with_snapshot": true,
+      "differences": []
+    },
+    "never_started": [
+      {
+        "mode": "plan-execute",
+        "task": "B8.3@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B8.3@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@3"
+      }
+    ],
+    "unfinished_handles": [],
+    "unsettled_tickets": [],
+    "limitations": [
+      "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+      "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+      "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+      "Admission reservations are not authoritative provider billing.",
+      "Budget approval references are operator assertions with immutable hashes, not cryptographic proof of user authorization.",
+      "Reuse declarations preserve old charges; this native audit does not attest referenced old phase contents or source comparability."
+    ],
+    "candidate_execution": false,
+    "paid_calls_by_auditor": 0,
+    "journal_mutated": false
+  },
+  "original_stop_audit": {
+    "auditor": "independent-stdlib-planning-full-ab-v1",
+    "auditor_code_sha256": "21b494253ecf35c67da3182a4690cf08e9d40ac29e782dd52c7cd67c737ca1a6",
+    "captured_at_utc": "2026-12-05T22:58:09.877903+00:00",
+    "valid_journal_prefix": true,
+    "manifest_fingerprint": "9e0bb27195ba500ecbdb631a665b55ad34b7fdecbdf95fe2e7b3beb4c0d8448d",
+    "manifest_file_sha256": "ca7441c065b69e2864793149ac2398f6a01f7adbdbcbe1bf01f4b55a21c1594e",
+    "phase": "planning-full-ab-v1",
+    "benchmark": "baf",
+    "dataset_sha256": "1adc4e53c7b85d8294ca8621cbf97e77b0386fddcdbc28bda2bea11e6a7237a8",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "snapshot": {
+      "bytes": 872048,
+      "sha256": "146fa90f75af3be0b49f3fe1bf8f6e7bcd8c18d1675ea4916d5d957b5166f4e4",
+      "complete_prefix_sha256": "146fa90f75af3be0b49f3fe1bf8f6e7bcd8c18d1675ea4916d5d957b5166f4e4",
+      "events": 1780,
+      "last_event_fingerprint": "07a9557432dde713e7af3373aa86033cd6ff0eb6d0d46c5ec4dce15e13e71847",
+      "incomplete_tail_bytes": 0
+    },
+    "planned_solutions": 162,
+    "started": 100,
+    "finished": 100,
+    "graded": 100,
+    "complete": false,
+    "budget": {
+      "token_budget": 6654152,
+      "initial_token_budget": 6654152,
+      "granted_tokens": 0,
+      "budget_grants": 0,
+      "charged_tokens": 2169502,
+      "known_tokens": 2039502,
+      "held_tokens": 130000,
+      "unknown_calls": 1,
+      "model_calls_started": 740,
+      "within_cap": true
+    },
+    "budget_grants": [],
+    "modes": {
+      "plan-execute": {
+        "planned": 81,
+        "started": 50,
+        "finished": 50,
+        "graded": 50,
+        "checker_passed": 50,
+        "passed": 49,
+        "unresolved": 31,
+        "pass_fraction_planned_lower": 0.6049382716049383,
+        "pass_fraction_planned_upper": 0.9876543209876543,
+        "reported_tokens": 602160,
+        "charged_tokens": 732160,
+        "held_tokens": 130000,
+        "unknown_calls": 1,
+        "model_calls": 301,
+        "duration_N": 50,
+        "median_duration_ms": 54714.424,
+        "p95_duration_ms": 109224.32,
+        "strict_passed": 49,
+        "wilson_95": null
+      },
+      "plan-execute-v2": {
+        "planned": 81,
+        "started": 50,
+        "finished": 50,
+        "graded": 50,
+        "checker_passed": 50,
+        "passed": 50,
+        "unresolved": 31,
+        "pass_fraction_planned_lower": 0.6172839506172839,
+        "pass_fraction_planned_upper": 1.0,
+        "reported_tokens": 1437342,
+        "charged_tokens": 1437342,
+        "held_tokens": 0,
+        "unknown_calls": 0,
+        "model_calls": 439,
+        "duration_N": 50,
+        "median_duration_ms": 81851.081,
+        "p95_duration_ms": 114558.981,
+        "strict_passed": 50,
+        "wilson_95": null
+      }
+    },
+    "cohort": {
+      "native_task_keys": 81,
+      "full_task_keys": 117,
+      "reused_task_keys": 36,
+      "reuse_content_verified": false,
+      "scope": "Native journal only; referenced older phases require an independent union audit"
+    },
+    "source": {
+      "manifest_files": 106,
+      "checked": true,
+      "inventory_checked": true
+    },
+    "artifacts": {
+      "observations_checked": 100,
+      "files": 309,
+      "decoded_bytes": 147572
+    },
+    "transcripts": {
+      "requests_checked": 740,
+      "responses_checked": 739,
+      "missing_request_tickets": [],
+      "response_absent_tickets": [
+        "d65e192723ea488b950522effa1d27cd"
+      ],
+      "complete_usage_without_response_tickets": [],
+      "responses_ahead_of_snapshot": [],
+      "response_usage_differences": []
+    },
+    "summary": {
+      "present": true,
+      "sha256": "164a0ed5481c6be57e5afa0ab024a889a78f6b7f3157865fd7cbdd1338aa26a5",
+      "aligned_with_snapshot": true,
+      "differences": []
+    },
+    "never_started": [
+      {
+        "mode": "plan-execute",
+        "task": "B8.3@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B8.3@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B9.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B9.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B1.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B1.2@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.1@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B4.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B4.4@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B5.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B5.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@1"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@2"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B2.1@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B2.1@3"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@1"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@2"
+      },
+      {
+        "mode": "plan-execute",
+        "task": "B3.2@3"
+      },
+      {
+        "mode": "plan-execute-v2",
+        "task": "B3.2@3"
+      }
+    ],
+    "unfinished_handles": [],
+    "unsettled_tickets": [],
+    "limitations": [
+      "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+      "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+      "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+      "Admission reservations are not authoritative provider billing.",
+      "Budget approval references are operator assertions with immutable hashes, not cryptographic proof of user authorization.",
+      "Reuse declarations preserve old charges; this native audit does not attest referenced old phase contents or source comparability."
+    ],
+    "candidate_execution": false,
+    "paid_calls_by_auditor": 0,
+    "journal_mutated": false
+  },
+  "pilot_receipts": {
+    "archive_root": "docs/evidence/planning-v2/baf",
+    "manifest_sha256": "4821fd8313476eeac95fb65d12f6853791b46858e6923ab0d4b04d0ee0b8fe7c",
+    "journal_sha256": "f8fe3c90d9aec3c472ecf864858158588f39c4e7c883bce63908c15f85feaeda",
+    "summary_sha256": "4ac8873f9359320a226b806349437d06f0da7b32444f4531cdaca54ece758be2",
+    "export_sha256": "e5486bcdba77292f6b1c7cb30b62053d04c5d1e1ed271cec178c1dc202e23f55",
+    "audit_sha256": "72d933bff892e6a928e2e5e998895a9651ad09b1d02b4ac22c11cf62c600a377",
+    "exported_files_checked": 1559,
+    "exported_bytes_checked": 12599938,
+    "compatibility": {
+      "version": "planning-pilot-compat-v1",
+      "source_phase": "planning-ab-v1",
+      "protected_source_files": 99,
+      "protected_source_fingerprint": "f31db11569393424d4ae2b9729c6d0b2d7a5ad717a8143d16d405931886befed",
+      "collector_changes": {
+        "external_benchmarks/campaign.py": {
+          "previous": "7bf86e7bd78eead8eb5b9f573d6d40d1a7ac256ab005dd6d79ab19ea59fc3bcf",
+          "current": "7e09ccc30bd4b03af9f65d75642ef3093df1f52e2826ed72120686949f99ecfa"
+        },
+        "external_benchmarks/experiment_guard.py": {
+          "previous": "74082f3426dd160fbe269838d66657cb091092c3a9b9b58d81573c3a4b350d5d",
+          "current": "42619aeecb8985470d8e6592973cd472cfa98d49e10bfca79aaa5d27d99cc34f"
+        },
+        "scripts/planning_experiment.py": {
+          "previous": "1a690ccf123620b8b5b3f1055466e78744a162bb302ef55d606f63409ac8f8a5",
+          "current": "6a4b63ec58fe5cc22c14a280dc6a9db0df2c718bd9ef1c876a513a955d2e09fe"
+        }
+      },
+      "added_source_files": {
+        "external_benchmarks/full_planning_campaign.py": "569edde98e6c6a51aa701aeaa597ca68e6795f19b07e52bd2503bed4dd7cf829",
+        "external_benchmarks/planning_reuse.py": "9d804d656e897e345624237bc523fb165e10b885bfb8c8d1b60917ac271854be",
+        "scripts/full_planning_experiment.py": "78251d164fa413d563c36bfe7b47fd95bf259e031b8fa4f7fdf1e5412185dce0",
+        "scripts/full_planning_supervisor.py": "548a047f205af1f6b36d41762145f8d251527ff00912f1a79936d7b5cd344c8a"
+      },
+      "model_profile": {
+        "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+        "compose_project": "project-a-cp1",
+        "service": "llm-proxy",
+        "mode": "live",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "base_parameters": {
+          "max_tokens": 2048,
+          "temperature": null
+        },
+        "applied_parameters": {
+          "max_tokens": 4096,
+          "temperature": 0
+        },
+        "ephemeral_model_proxy": true,
+        "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+        "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9"
+      },
+      "previous_proxy_container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "current_proxy_container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "sandbox_image": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+      "grader_image": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+      "sandbox_profile_sha256": "5550b11c46b1535d1f4c7e6a1d8e6effe7a3a33f0a56d1cc48e62bc7e27185eb",
+      "grader_profile_sha256": "cbbeca0020b352122633292e8d5a3cf34fe7ea325fe577ae6371a4564ad9ba30",
+      "controller": {
+        "controller_python": "3.14.10",
+        "controller_system": "Linux",
+        "controller_kernel": "7.3.3-100.fc43.x86_64",
+        "controller_architecture": "x86_64"
+      },
+      "fixture_fingerprint": "621aed9d66039549b268f34e59bde236af5eab1d03db8d152a4be3a7e8f804a9"
+    }
+  },
+  "stop_seal_sha256": "ee949d3d1200cb24558b896dd4280764fdd36dd530af9d4c7c253ffb44aa8559",
+  "full_planned_solutions": 234,
+  "started": 172,
+  "never_started": 62,
+  "policies": {
+    "plan-execute": {
+      "planned": 117,
+      "started": 86,
+      "finished": 86,
+      "graded": 86,
+      "checker_passed": 86,
+      "strict_passed": 84,
+      "strict_failed_known": 2,
+      "unresolved": 31,
+      "never_started": 31,
+      "strict_fraction_planned_lower": 0.717948717948718,
+      "strict_fraction_planned_upper": 0.9829059829059829
+    },
+    "plan-execute-v2": {
+      "planned": 117,
+      "started": 86,
+      "finished": 86,
+      "graded": 86,
+      "checker_passed": 86,
+      "strict_passed": 86,
+      "strict_failed_known": 0,
+      "unresolved": 31,
+      "never_started": 31,
+      "strict_fraction_planned_lower": 0.7350427350427351,
+      "strict_fraction_planned_upper": 1.0
+    }
+  },
+  "strict_paired": {
+    "planned_pairs": 117,
+    "resolved_pairs": 86,
+    "candidate_wins": 2,
+    "reference_wins": 0,
+    "ties_both_pass": 84,
+    "ties_both_fail": 0,
+    "unresolved_pairs": 31
+  },
+  "checker_paired": {
+    "planned_pairs": 117,
+    "resolved_pairs": 86,
+    "candidate_wins": 0,
+    "reference_wins": 0,
+    "ties_both_pass": 86,
+    "ties_both_fail": 0,
+    "unresolved_pairs": 31
+  },
+  "combined_budget": {
+    "charged_tokens": 4515350,
+    "known_tokens": 4255350,
+    "held_tokens": 260000,
+    "unknown_calls": 2,
+    "model_calls_started": 1338,
+    "partial_reported_overlap_tokens": 0
+  },
+  "phase_tables": [
+    {
+      "phase": "historical_pilot",
+      "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "strict_passed": 35,
+            "strict_failed_known": 1,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9722222222222222,
+            "strict_fraction_planned_upper": 0.9722222222222222
+          },
+          "timing": {
+            "N": 36,
+            "unknown_finished": 0,
+            "median_ms": 64221.768500000006,
+            "p95_ms_nearest_rank": 124254.463,
+            "sum_known_ms": 2637541.467,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "passed": 35,
+            "unresolved": 0,
+            "pass_fraction_planned_lower": 0.9722222222222222,
+            "pass_fraction_planned_upper": 0.9722222222222222,
+            "reported_tokens": 575116,
+            "charged_tokens": 705116,
+            "held_tokens": 130000,
+            "unknown_calls": 1,
+            "model_calls": 229,
+            "duration_N": 36,
+            "median_duration_ms": 64221.768500000006,
+            "p95_duration_ms": 124254.463
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "strict_passed": 36,
+            "strict_failed_known": 0,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 1.0,
+            "strict_fraction_planned_upper": 1.0
+          },
+          "timing": {
+            "N": 36,
+            "unknown_finished": 0,
+            "median_ms": 97291.4375,
+            "p95_ms_nearest_rank": 224706.986,
+            "sum_known_ms": 4110429.142,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "passed": 36,
+            "unresolved": 0,
+            "pass_fraction_planned_lower": 1.0,
+            "pass_fraction_planned_upper": 1.0,
+            "reported_tokens": 1640732,
+            "charged_tokens": 1640732,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 369,
+            "duration_N": 36,
+            "median_duration_ms": 97291.4375,
+            "p95_duration_ms": 224706.986
+          }
+        }
+      }
+    },
+    {
+      "phase": "original_stop100",
+      "manifest_fingerprint": "9e0bb27195ba500ecbdb631a665b55ad34b7fdecbdf95fe2e7b3beb4c0d8448d",
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 50,
+            "started": 50,
+            "finished": 50,
+            "graded": 50,
+            "checker_passed": 50,
+            "strict_passed": 49,
+            "strict_failed_known": 1,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.98,
+            "strict_fraction_planned_upper": 0.98
+          },
+          "timing": {
+            "N": 50,
+            "unknown_finished": 0,
+            "median_ms": 54714.424,
+            "p95_ms_nearest_rank": 109224.32,
+            "sum_known_ms": 2988744.04,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 81,
+            "started": 50,
+            "finished": 50,
+            "graded": 50,
+            "checker_passed": 50,
+            "passed": 49,
+            "unresolved": 31,
+            "pass_fraction_planned_lower": 0.6049382716049383,
+            "pass_fraction_planned_upper": 0.9876543209876543,
+            "reported_tokens": 602160,
+            "charged_tokens": 732160,
+            "held_tokens": 130000,
+            "unknown_calls": 1,
+            "model_calls": 301,
+            "duration_N": 50,
+            "median_duration_ms": 54714.424,
+            "p95_duration_ms": 109224.32
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 50,
+            "started": 50,
+            "finished": 50,
+            "graded": 50,
+            "checker_passed": 50,
+            "strict_passed": 50,
+            "strict_failed_known": 0,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 1.0,
+            "strict_fraction_planned_upper": 1.0
+          },
+          "timing": {
+            "N": 50,
+            "unknown_finished": 0,
+            "median_ms": 81851.081,
+            "p95_ms_nearest_rank": 114558.981,
+            "sum_known_ms": 4085506.874,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 81,
+            "started": 50,
+            "finished": 50,
+            "graded": 50,
+            "checker_passed": 50,
+            "passed": 50,
+            "unresolved": 31,
+            "pass_fraction_planned_lower": 0.6172839506172839,
+            "pass_fraction_planned_upper": 1.0,
+            "reported_tokens": 1437342,
+            "charged_tokens": 1437342,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 439,
+            "duration_N": 50,
+            "median_duration_ms": 81851.081,
+            "p95_duration_ms": 114558.981
+          }
+        }
+      }
+    },
+    {
+      "phase": "recovery_epoch",
+      "manifest_fingerprint": "c003b384ca5ef25e0a7d38856c77d2952fdb0326e7cdeade6b29fe8114772743",
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 31,
+            "started": 0,
+            "finished": 0,
+            "graded": 0,
+            "checker_passed": 0,
+            "strict_passed": 0,
+            "strict_failed_known": 0,
+            "unresolved": 31,
+            "never_started": 31,
+            "strict_fraction_planned_lower": 0.0,
+            "strict_fraction_planned_upper": 1.0
+          },
+          "timing": {
+            "N": 0,
+            "unknown_finished": 0,
+            "median_ms": null,
+            "p95_ms_nearest_rank": null,
+            "sum_known_ms": 0,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 31,
+            "started": 0,
+            "finished": 0,
+            "graded": 0,
+            "checker_passed": 0,
+            "passed": 0,
+            "unresolved": 31,
+            "pass_fraction_planned_lower": 0.0,
+            "pass_fraction_planned_upper": 1.0,
+            "reported_tokens": 0,
+            "charged_tokens": 0,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 0,
+            "duration_N": 0,
+            "median_duration_ms": null,
+            "p95_duration_ms": null
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 31,
+            "started": 0,
+            "finished": 0,
+            "graded": 0,
+            "checker_passed": 0,
+            "strict_passed": 0,
+            "strict_failed_known": 0,
+            "unresolved": 31,
+            "never_started": 31,
+            "strict_fraction_planned_lower": 0.0,
+            "strict_fraction_planned_upper": 1.0
+          },
+          "timing": {
+            "N": 0,
+            "unknown_finished": 0,
+            "median_ms": null,
+            "p95_ms_nearest_rank": null,
+            "sum_known_ms": 0,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "planned": 31,
+            "started": 0,
+            "finished": 0,
+            "graded": 0,
+            "checker_passed": 0,
+            "passed": 0,
+            "unresolved": 31,
+            "pass_fraction_planned_lower": 0.0,
+            "pass_fraction_planned_upper": 1.0,
+            "reported_tokens": 0,
+            "charged_tokens": 0,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 0,
+            "duration_N": 0,
+            "median_duration_ms": null,
+            "p95_duration_ms": null
+          }
+        }
+      }
+    }
+  ],
+  "per_task": [
+    {
+      "task": "B6.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B6.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B6.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B1.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B4.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "C2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B9.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B8.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B5.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B3.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B8.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B7.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B3.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B6.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B8.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B3.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "C3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 2,
+          "strict_failed_known": 1,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 0.6666666666666666,
+          "strict_fraction_planned_upper": 0.6666666666666666
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B4.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B2.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B7.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B1.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B7.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B7.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B9.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B2.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B4.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "C4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B8.3",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 2,
+          "finished": 2,
+          "graded": 2,
+          "checker_passed": 2,
+          "strict_passed": 1,
+          "strict_failed_known": 1,
+          "unresolved": 1,
+          "never_started": 1,
+          "strict_fraction_planned_lower": 0.3333333333333333,
+          "strict_fraction_planned_upper": 0.6666666666666666
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 2,
+          "finished": 2,
+          "graded": 2,
+          "checker_passed": 2,
+          "strict_passed": 2,
+          "strict_failed_known": 0,
+          "unresolved": 1,
+          "never_started": 1,
+          "strict_fraction_planned_lower": 0.6666666666666666,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B5.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "C1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 3,
+          "finished": 3,
+          "graded": 3,
+          "checker_passed": 3,
+          "strict_passed": 3,
+          "strict_failed_known": 0,
+          "unresolved": 0,
+          "never_started": 0,
+          "strict_fraction_planned_lower": 1.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B9.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B2.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B1.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B1.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B5.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B4.4",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B5.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B2.1",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    },
+    {
+      "task": "B3.2",
+      "policies": {
+        "plan-execute": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        },
+        "plan-execute-v2": {
+          "planned": 3,
+          "started": 0,
+          "finished": 0,
+          "graded": 0,
+          "checker_passed": 0,
+          "strict_passed": 0,
+          "strict_failed_known": 0,
+          "unresolved": 3,
+          "never_started": 3,
+          "strict_fraction_planned_lower": 0.0,
+          "strict_fraction_planned_upper": 1.0
+        }
+      }
+    }
+  ],
+  "timing_policy": "Three separate operational phases; no pooled speed ratio or unchanged-infrastructure claim",
+  "limitations": [
+    "Fixed repeated tasks, not independent sampled tasks or causal policy superiority.",
+    "Original FAILs and unknown holds retained; no model events imported into recovery.",
+    "VM restart/new proxy CID is an explicit epoch; preserved model/profile hashes do not erase temporal confounds.",
+    "No candidate/reference/grade rerun; saved grades are read as data. Admission charge is not an invoice."
+  ],
+  "paid_calls": 0,
+  "docker_calls": 0,
+  "candidate_execution": false,
+  "input_mutations": false
+}

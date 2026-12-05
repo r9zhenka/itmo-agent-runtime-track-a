@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "2026-12-05T22:41:17.462696+00:00",
+  "passed": false,
+  "exit_code": 1,
+  "elapsed_seconds": 94.639,
+  "source_files": 109,
+  "source_unchanged": true,
+  "provider_calls": 0,
+  "actual_docker_executed": false,
+  "scope": "Offline full suite; synthetic fixtures, not model quality",
+  "log_sha256": "0fe95b58aaf8d1d6bc667d3869776e7e0c0f18c6716a50ddec5f05b83a31023f",
+  "tests_run": 680
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_fingerprint": "c003b384ca5ef25e0a7d38856c77d2952fdb0326e7cdeade6b29fe8114772743",
+  "source_fingerprint": "37bfe0a6863cef26d8ecf020c7a9cc9d12adf12fa97602ea5cd5c8523aab8cc8",
+  "source_files": 109,
+  "planned_native": 62,
+  "first_slots": [
+    {
+      "key": "B8.3@3",
+      "mode": "plan-execute"
+    },
+    {
+      "key": "B8.3@3",
+      "mode": "plan-execute-v2"
+    }
+  ],
+  "known_tokens": 0,
+  "charged_tokens": 0,
+  "model_calls": 0,
+  "provider_calls": 0,
+  "external_commands": 0,
+  "actual_run_campaign": false
+}

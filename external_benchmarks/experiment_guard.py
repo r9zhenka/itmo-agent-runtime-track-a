@@ -133,7 +133,10 @@ def read_manifest(root):
             raw = stream.read(1_048_577)
         from external_benchmarks.campaign import unique_object
         value = json.loads(raw, object_pairs_hook=unique_object)
-        if isinstance(value, dict) and value.get('phase') == 'planning-full-ab-v1':
+        if isinstance(value, dict) and value.get('phase') == 'planning-recovery-ab-v1':
+            from external_benchmarks.recovery_planning_campaign import RecoveryPlanningCampaign
+            manifest = RecoveryPlanningCampaign.validate_manifest(value)
+        elif isinstance(value, dict) and value.get('phase') == 'planning-full-ab-v1':
             from external_benchmarks.full_planning_campaign import FullPlanningCampaign
             manifest = FullPlanningCampaign.validate_manifest(value)
         else:

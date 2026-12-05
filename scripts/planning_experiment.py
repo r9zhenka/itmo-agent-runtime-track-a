@@ -181,6 +181,9 @@ def verify_snapshot(manifest):
 
 
 def schedule(manifest):
+    if manifest.get('phase') == 'planning-recovery-ab-v1':
+        from external_benchmarks.recovery_planning_campaign import recovery_schedule
+        return recovery_schedule(manifest)
     settings = manifest['settings']
     result = []
     for index,base in enumerate(settings['base_task_order']):
@@ -253,12 +256,25 @@ def write_summary(campaign, *, stop_reason=None):
                        'modes':{mode:statistics_for([row for row in rows if row['task']==key and row['mode']==mode],campaign,1)
                                 for mode in campaign.manifest['modes']}})
     summary['matrix']=matrix
-    summary['tasks']={base:{mode:statistics_for([row for row in rows if row['task'].rsplit('@',1)[0]==base and row['mode']==mode],
-                                               campaign,settings['repeats']) for mode in campaign.manifest['modes']}
-                      for base in settings['base_task_order']}
-    summary['repeats']={str(repeat):{mode:statistics_for([row for row in rows if row['task'].endswith('@'+str(repeat)) and row['mode']==mode],
-                                                      campaign,len(settings['base_task_order'])) for mode in campaign.manifest['modes']}
-                        for repeat in range(1,settings['repeats']+1)}
+    if campaign.manifest.get('phase') == 'planning-recovery-ab-v1':
+        # A recovery tail can begin inside a base's repeats. Preserve each exact
+        # task@repeat denominator instead of manufacturing missing earlier slots.
+        keys = campaign.manifest['task_ids']
+        summary['tasks'] = {base: {mode: statistics_for(
+            [row for row in rows if row['task'].rsplit('@', 1)[0] == base and row['mode'] == mode],
+            campaign, sum(key.rsplit('@', 1)[0] == base for key in keys))
+            for mode in campaign.manifest['modes']} for base in settings['base_task_order']}
+        summary['repeats'] = {str(repeat): {mode: statistics_for(
+            [row for row in rows if row['task'].endswith('@' + str(repeat)) and row['mode'] == mode],
+            campaign, sum(key.endswith('@' + str(repeat)) for key in keys))
+            for mode in campaign.manifest['modes']} for repeat in range(1, settings['repeats'] + 1)}
+    else:
+        summary['tasks']={base:{mode:statistics_for([row for row in rows if row['task'].rsplit('@',1)[0]==base and row['mode']==mode],
+                                                   campaign,settings['repeats']) for mode in campaign.manifest['modes']}
+                          for base in settings['base_task_order']}
+        summary['repeats']={str(repeat):{mode:statistics_for([row for row in rows if row['task'].endswith('@'+str(repeat)) and row['mode']==mode],
+                                                          campaign,len(settings['base_task_order'])) for mode in campaign.manifest['modes']}
+                            for repeat in range(1,settings['repeats']+1)}
     exported=[]
     for handle,row in campaign.attempts.items():
         base,repeat=row['task'].rsplit('@',1)

@@ -81,24 +81,45 @@ class PlanningReuseTests(unittest.TestCase):
 
     def test_committed_baf_evidence_retains_failed_run_and_unknown_reservation(self):
         archive=reuse.ROOT/'docs/evidence/planning-v2/baf'
-        old=json.loads((archive/'manifest.json').read_text());current=copy.deepcopy(old['settings'])
+        old=json.loads((archive/'manifest.json').read_text())
+        # The successful historical fixture is the sealed, UNCHANGED source
+        # metadata. Current recovery source109 is a different permitted phase,
+        # not an expansion of the old full-extension reuse allowlist.
+        unchanged=copy.deepcopy(old['settings'])
+        compatibility=reuse._compatibility(old['settings'],unchanged)
+        self.assertEqual(compatibility['collector_changes'],{})
+        self.assertEqual(compatibility['added_source_files'],{})
+        metadata={'manifest_sha256':archive/'manifest.json',
+                  'journal_sha256':archive/'events.jsonl','summary_sha256':archive/'summary.json',
+                  'export_sha256':archive.parent/'export-baf.json','audit_sha256':archive.parent/'audit-baf-final.json'}
+        self.assertEqual({name:hashlib.sha256(reuse.read(path)).hexdigest() for name,path in metadata.items()},
+                         reuse.PILOT_SEALS['baf'])
+        exported=json.loads((archive.parent/'export-baf.json').read_text())
+        for item in exported['file_index']:
+            raw=reuse.read(archive/reuse.safe_relative(item['path']))
+            self.assertEqual((len(raw),hashlib.sha256(raw).hexdigest()),(item['bytes'],item['sha256']))
+        summary=json.loads((archive/'summary.json').read_text())
+        audit=json.loads((archive.parent/'audit-baf-final.json').read_text())
+        self.assertEqual(summary['budget'],audit['budget'])
+        self.assertEqual(summary['budget']['charged_tokens'],2345848)
+        self.assertEqual(summary['budget']['held_tokens'],130000)
+        self.assertEqual(summary['budget']['unknown_calls'],1)
+        self.assertEqual(len(old['task_ids']),36)
+        failed=[a for a in summary['attempts'] if not a['result']['generation_success']]
+        self.assertEqual([(a['key'],a['mode']) for a in failed],[('C3@2','plan-execute')])
+        self.assertTrue(failed[0]['grade']['passed'])
+
         paths=[]
         for package in ('runtime','client','baf','external_benchmarks','scripts'):
             paths.extend((reuse.ROOT/package).rglob('*.py'))
         paths.extend((reuse.ROOT/'contracts').glob('*.json'))
         paths.extend(reuse.ROOT.glob('*Dockerfile'))
         paths.extend(reuse.ROOT.glob('*compose*.yml'));paths.extend(reuse.ROOT.glob('*compose*.yaml'))
+        current=copy.deepcopy(old['settings'])
         current['source_sha256']={p.relative_to(reuse.ROOT).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-        binding=reuse.build_reuse('baf',archive,current,old['task_ids'])
-        self.assertEqual(binding['reused_charge_tokens'],2345848)
-        reference=binding['reuse_refs'][0]
-        self.assertEqual(reference['held_tokens'],130000)
-        self.assertEqual(reference['unknown_calls'],1)
-        self.assertEqual(len(binding['reuse_task_ids']),36)
-        summary=json.loads((archive/'summary.json').read_text())
-        failed=[a for a in summary['attempts'] if not a['result']['generation_success']]
-        self.assertEqual([(a['key'],a['mode']) for a in failed],[('C3@2','plan-execute')])
-        self.assertTrue(failed[0]['grade']['passed'])
+        self.assertEqual(len(current['source_sha256']),109)
+        with self.assertRaisesRegex(CampaignError,'unapproved new execution source'):
+            reuse.build_reuse('baf',archive,current,old['task_ids'])
 
 
 if __name__=='__main__':unittest.main()

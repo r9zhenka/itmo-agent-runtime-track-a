@@ -1,0 +1,52 @@
+{
+  "recorded_at_utc": "2026-12-05T22:52:16.699878+00:00",
+  "status": "owned_container_stop_failed_waiting_for_vm_reboot",
+  "generation_completion_calls": 0,
+  "benchmark_unchanged": {
+    "old_baf_native_closed": 100,
+    "recovery_never_started": 62,
+    "historical_charge": 4515350,
+    "recovery_allowance": 4484650,
+    "global_baf_cap": 9000000
+  },
+  "observations": {
+    "runc_processes": 185,
+    "runc_older_than_60_seconds": 173,
+    "sum_reported_rss_kib": 2022308,
+    "rss_caveat": "Sum can double count shared pages; not a unique physical-memory measurement",
+    "containerd_parent_mapping": {
+      "1456": "109e909467c0dc7452750eb63ca88ac08838f84818d23dc9f44feae14deb62f8",
+      "1630": "4ff765dd09b86be2ea7f229a2a6692697b05220e96f03a2ff25594d7ea6f1ea1",
+      "2156": "7d9d649ce433e9384f48d6607a9d265028e490dfd0adbad8951c07d1c2f38be1"
+    },
+    "oldest_sample_age_seconds": 953,
+    "states_observed": [
+      "D",
+      "R",
+      "S"
+    ],
+    "docker_version": "29.10.0",
+    "runc_version": "1.5.3",
+    "guest_kernel": "6.8.0-151-generic"
+  },
+  "agent_action": {
+    "kind": "docker stop of exactly three validated project-owned multiuser containers",
+    "compose_project": "project-a-multiuser",
+    "image_id": "sha256:5b972b592680b1ba8285589138956fcd8a32b7efff1b5d5350bbec4d4c5f8f1f",
+    "confirmed_restart_policy": "no",
+    "exit_code": 1,
+    "result": "tried to kill container, but did not receive an exit event",
+    "confirmed_stopped": false,
+    "volume_or_file_deletion": false,
+    "benchmark_proxy_stopped": false
+  },
+  "user_requested_action": {
+    "commands": [
+      "sudo systemctl disable project-a-multiuser-runtime.service",
+      "sudo reboot"
+    ],
+    "reason": "Prevent problematic project service from starting on the next boot; interactive guest sudo required"
+  },
+  "causal_limit": "Long-lived runtime process accumulation observed; precise kernel/runtime trigger not proven",
+  "prior_transition_receipt_is_historical": "vm-transition.json describes the earlier post-boot observation before this containment attempt"
+}

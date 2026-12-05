@@ -1,0 +1,377 @@
+{
+  "auditor": "independent-stdlib-planning-recovery-ab-v1",
+  "auditor_code_sha256": "d89ca56e0ac8ab36dc35aec73bccb0e4db47e188684fa975da6457299c70fae2",
+  "captured_at_utc": "2026-12-05T22:58:03.214690+00:00",
+  "valid_journal_prefix": true,
+  "manifest_fingerprint": "c003b384ca5ef25e0a7d38856c77d2952fdb0326e7cdeade6b29fe8114772743",
+  "manifest_file_sha256": "119d3a50a3f73c3f55f86f4b46e6da0fba2c97aa09285c23457c9169345cab21",
+  "phase": "planning-recovery-ab-v1",
+  "benchmark": "baf",
+  "dataset_sha256": "1adc4e53c7b85d8294ca8621cbf97e77b0386fddcdbc28bda2bea11e6a7237a8",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "snapshot": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "complete_prefix_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "events": 0,
+    "last_event_fingerprint": null,
+    "incomplete_tail_bytes": 0
+  },
+  "planned_solutions": 62,
+  "started": 0,
+  "finished": 0,
+  "graded": 0,
+  "complete": false,
+  "budget": {
+    "token_budget": 4484650,
+    "initial_token_budget": 4484650,
+    "granted_tokens": 0,
+    "budget_grants": 0,
+    "charged_tokens": 0,
+    "known_tokens": 0,
+    "held_tokens": 0,
+    "unknown_calls": 0,
+    "model_calls_started": 0,
+    "within_cap": true
+  },
+  "budget_grants": [],
+  "modes": {
+    "plan-execute": {
+      "planned": 31,
+      "started": 0,
+      "finished": 0,
+      "graded": 0,
+      "checker_passed": 0,
+      "passed": 0,
+      "unresolved": 31,
+      "pass_fraction_planned_lower": 0.0,
+      "pass_fraction_planned_upper": 1.0,
+      "reported_tokens": 0,
+      "charged_tokens": 0,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls": 0,
+      "duration_N": 0,
+      "median_duration_ms": null,
+      "p95_duration_ms": null,
+      "strict_passed": 0,
+      "wilson_95": null
+    },
+    "plan-execute-v2": {
+      "planned": 31,
+      "started": 0,
+      "finished": 0,
+      "graded": 0,
+      "checker_passed": 0,
+      "passed": 0,
+      "unresolved": 31,
+      "pass_fraction_planned_lower": 0.0,
+      "pass_fraction_planned_upper": 1.0,
+      "reported_tokens": 0,
+      "charged_tokens": 0,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls": 0,
+      "duration_N": 0,
+      "median_duration_ms": null,
+      "p95_duration_ms": null,
+      "strict_passed": 0,
+      "wilson_95": null
+    }
+  },
+  "cohort": {
+    "native_task_keys": 31,
+    "full_task_keys": 117,
+    "reused_task_keys": 86,
+    "reuse_content_verified": false,
+    "scope": "Native journal only; referenced older phases require an independent union audit"
+  },
+  "source": {
+    "manifest_files": 109,
+    "checked": true,
+    "inventory_checked": true
+  },
+  "artifacts": {
+    "observations_checked": 0,
+    "files": 0,
+    "decoded_bytes": 0
+  },
+  "transcripts": {
+    "requests_checked": 0,
+    "responses_checked": 0,
+    "missing_request_tickets": [],
+    "response_absent_tickets": [],
+    "complete_usage_without_response_tickets": [],
+    "responses_ahead_of_snapshot": [],
+    "response_usage_differences": []
+  },
+  "summary": {
+    "present": true,
+    "sha256": "ccef3cceb4fa451c0ca77ddbae1ddb1a18f1195df6e89be9eaeacd45a85756c5",
+    "aligned_with_snapshot": true,
+    "differences": []
+  },
+  "never_started": [
+    {
+      "mode": "plan-execute",
+      "task": "B8.3@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B8.3@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.4@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.4@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.4@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.4@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.4@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.4@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B9.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B9.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B9.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B9.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B9.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B9.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.2@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.2@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.2@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.2@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.2@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.2@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.2@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.2@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.2@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.2@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B1.2@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B1.2@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.1@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.1@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.1@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B4.4@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B4.4@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B4.4@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B4.4@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B4.4@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B4.4@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.2@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.2@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.2@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.2@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B5.2@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B5.2@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.1@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.1@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.1@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.1@2"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B2.1@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B2.1@3"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B3.2@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B3.2@1"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B3.2@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B3.2@2"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "B3.2@3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "task": "B3.2@3"
+    }
+  ],
+  "unfinished_handles": [],
+  "unsettled_tickets": [],
+  "limitations": [
+    "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+    "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+    "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+    "Admission reservations are not authoritative provider billing.",
+    "Budget approval references are operator assertions with immutable hashes, not cryptographic proof of user authorization.",
+    "Reuse declarations preserve old charges; this native audit does not attest referenced old phase contents or source comparability."
+  ],
+  "candidate_execution": false,
+  "paid_calls_by_auditor": 0,
+  "journal_mutated": false
+}
