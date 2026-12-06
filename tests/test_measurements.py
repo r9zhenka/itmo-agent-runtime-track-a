@@ -1,6 +1,8 @@
 import json
 import math
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -112,22 +114,52 @@ class MeasurementTests(unittest.TestCase):
                 (source / name).mkdir()
                 (source / name / "ok.py").write_text("# public source")
                 (source / name / "__pycache__").mkdir()
-            for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", ".env.example"):
+            for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", "compose.llm-proxy.yml", ".env.example"):
                 (source / name).write_text("template")
             (source / ".env").write_text("SECRET")
             (source / ".runtime").mkdir()
             (source / ".runtime/private.json").write_text("PRIVATE")
             (source / "workspaces").mkdir()
             (source / ".git").mkdir()
+            pilot = source / "docs/evidence/planning-v2"
+            (pilot / "baf/.watchers").mkdir(parents=True)
+            listed = {"manifest.json": b"public manifest", ".watchers/guard.jsonl": b"public lifecycle"}
+            for name, raw in listed.items():
+                (pilot / "baf" / name).write_bytes(raw)
+            (pilot / "export-baf.json").write_text(json.dumps({"file_index": [{"path": name} for name in listed]}))
+            (pilot / "audit-baf-final.json").write_text("public audit")
+            (pilot / "baf/unlisted-private.json").write_text("DO NOT COPY")
+            (pilot / "other-private.json").write_text("DO NOT COPY")
             copy_source(source, target)
+            for name, raw in listed.items():
+                self.assertEqual((target / "docs/evidence/planning-v2/baf" / name).read_bytes(), raw)
+            self.assertTrue((target / "docs/evidence/planning-v2/export-baf.json").is_file())
+            self.assertTrue((target / "docs/evidence/planning-v2/audit-baf-final.json").is_file())
+            self.assertFalse((target / "docs/evidence/planning-v2/baf/unlisted-private.json").exists())
+            self.assertFalse((target / "docs/evidence/planning-v2/other-private.json").exists())
             self.assertFalse((target / ".env").exists())
             self.assertFalse((target / "workspaces").exists())
             self.assertFalse((target / ".git").exists())
             self.assertFalse((target / ".runtime").exists())
             self.assertTrue((target / "external_benchmarks/ok.py").exists())
             self.assertTrue((target / "evalplus.Dockerfile").exists())
+            self.assertTrue((target / "compose.llm-proxy.yml").exists())
             self.assertFalse((target / "runtime/__pycache__").exists())
             self.assertTrue((target / "runtime/ok.py").exists())
+
+    def test_disposable_checkout_can_verify_the_real_sealed_pilot(self):
+        # Run the exact CI failure in the copied tree. No model, Docker or
+        # generated-code execution: the child reads committed evidence as data.
+        source = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            copy_source(source, target)
+            env = {key: value for key, value in os.environ.items() if key != "PYTHONPATH"}
+            env["PYTHONDONTWRITEBYTECODE"] = "1"
+            result = subprocess.run([sys.executable, "-B", "-m", "unittest",
+                "tests.test_planning_reuse.PlanningReuseTests.test_committed_baf_evidence_retains_failed_run_and_unknown_reservation",
+                "-v"], cwd=target, env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_temporary_ssh_key_cleanup_preserves_existing_and_concurrently_added_keys(self):
         from types import SimpleNamespace

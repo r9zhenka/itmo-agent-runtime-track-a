@@ -32,7 +32,7 @@ def free_port():
 def copy_source(source, target):
     for name in ("runtime", "client", "baf", "scripts", "tests", "contracts", "external_benchmarks"):
         shutil.copytree(source / name, target / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", ".env.example"):
+    for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", "compose.llm-proxy.yml", ".env.example"):
         shutil.copy2(source / name, target / name)
 
 
@@ -41,6 +41,21 @@ def copy_source(source, target):
         destination = target / "docs/examples"
         destination.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(example, destination / example.name)
+
+    # The offline provenance test verifies the sealed pilot, including every
+    # indexed transcript/artifact. Keep its exact archive in the disposable
+    # checkout too; copying only source makes that test fail with missing data.
+    pilot = source / "docs/evidence/planning-v2"
+    export = pilot / "export-baf.json"
+    if export.is_file():
+        from external_benchmarks.planning_reuse import safe_relative
+        public_files = [Path("export-baf.json"), Path("audit-baf-final.json")]
+        public_files.extend(Path("baf") / safe_relative(item["path"])
+                            for item in json.loads(export.read_text())["file_index"])
+        for relative in public_files:
+            destination = target / "docs/evidence/planning-v2" / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(pilot / relative, destination)
 
     # Fixed, public benchmark evidence only; never copy arbitrary docs or .env.
     evidence = source / "docs/evidence/cp2-fixes"

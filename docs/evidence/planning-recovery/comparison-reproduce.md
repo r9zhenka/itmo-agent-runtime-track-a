@@ -2,10 +2,11 @@
 
 Это чтение сохранённых JSON/JSONL и metadata. Скрипт не импортирует runtime/ledger, не исполняет candidates или graders, не обращается к Docker, SSH и LLM. Все исходные FAIL, четыре recovery HTTP 503 и 58 незапущенных попыток сохраняются. `--require-complete` на текущих данных обязан отказать.
 
-Нужен Python 3 со стандартной библиотекой. Checkout с опубликованными docs содержит source109 recovery; source106 для проверки исходного HE создаётся отдельно из сохранённого commit, без запуска его кода:
+Нужен Python 3 со стандартной библиотекой. Для чтения сохранённых измерений создаются два отдельных checkout: source106 для исходного HumanEval и source109 для recovery. Более поздний CI fix меняет `scripts/check_all.py`, поэтому текущий checkout нельзя выдавать за измеренный source109. Код этих checkout не запускается — независимые аудиторы читают его файлы и сверяют hashes:
 
 ```bash
 git worktree add --detach .runtime/reproduce-source106 beab3df93859fe83bd086f219f7113858e1f5404
+git worktree add --detach .runtime/reproduce-source109 def62d09ecc81fb712ef5d56a071b5c732192973
 ```
 
 Если этот checkout уже существует, повторно создавать его не нужно. Из корня recovery-репозитория:
@@ -15,7 +16,7 @@ PLANNING_REPORT_DIR="$(mktemp -d)"
 python3 -B docs/evidence/planning-recovery/compare_final.py \
   --he-native docs/evidence/planning-recovery/final-raw/humaneval/raw \
   --recovery docs/evidence/planning-recovery/final-raw/recovery-stop4/raw \
-  --source-root . \
+  --source-root .runtime/reproduce-source109 \
   --old-source-root .runtime/reproduce-source106 \
   --he-boundary-audit docs/evidence/planning-recovery/final-raw/humaneval/context/monitor-stop-38-audit.json \
   --he-resume-receipt docs/evidence/planning-recovery/final-raw/humaneval/context/operational-resume-1796469225565981529.json \
