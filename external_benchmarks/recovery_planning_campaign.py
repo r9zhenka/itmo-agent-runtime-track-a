@@ -27,12 +27,12 @@ STOP_SEALS = {
     'audit_sha256': '9f300ffc8b9b3c53c7995c6a433cacc09c772928df37ed3e071b9feb3a6cb264',
 }
 OLD_CID = '17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698'
-NEW_CID = '9606eaf3c929aefe566c385293d4fc2990951a9a2c1a8292f73b6331431c552e'
+NEW_CID = '9fade1bfa0ab86b4c0a71afd75c82e2df403505a0d25ef1e5e256941ec297f9f'
 NATIVE_CAP = 4_484_650
 HISTORICAL_CHARGE = 4_515_350
 TOTAL_CAP = 9_000_000
-TRANSITION_PATH = 'docs/evidence/planning-recovery/vm-transition.json'
-TRANSITION_SHA256 = '47ad4c94cb37bbad60a909094de2255bfe8714b8e218914486defe24a2222cbe'
+TRANSITION_PATH = 'docs/evidence/planning-recovery/vm-transition-final.json'
+TRANSITION_SHA256 = '7cea114e419bb5d1e21d0729dda7694316db3f45a5c9a036c7f0c517d8d0ec1f'
 CHANGED_FILES = frozenset(('external_benchmarks/experiment_guard.py', 'scripts/planning_experiment.py'))
 ADDED_FILES = frozenset(('external_benchmarks/recovery_planning_campaign.py',
                          'scripts/recovery_planning_experiment.py', 'scripts/recovery_planning_supervisor.py'))

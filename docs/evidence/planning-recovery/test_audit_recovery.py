@@ -21,7 +21,7 @@ def fixture():
     for name in added:new[name]='a'*64
     for name in allowed:new[name]='b'*64
     s.update(source_sha256=new,source_fingerprint=reader.digest(reader.encode(new)))
-    s['model_proxy']['container_id']='9606eaf3c929aefe566c385293d4fc2990951a9a2c1a8292f73b6331431c552e'
+    s['model_proxy']['container_id']='9fade1bfa0ab86b4c0a71afd75c82e2df403505a0d25ef1e5e256941ec297f9f'
     schedule=[{'mode':mode,'key':key} for mode,key in reader.original_audit.planned_order(parent)]
     tail=schedule[100:];keys=list(dict.fromkeys(row['key'] for row in tail))
     s.update(parent_manifest=parent,parent_ref=seal['parent_ref'],recovery_schedule=tail,
@@ -37,7 +37,7 @@ def fixture():
             'fixture_fingerprint':s['fixture_fingerprint'],
             'sandbox_profile_sha256':reader.digest(reader.encode(s['sandbox_profile'])),
             'grader_profile_sha256':reader.digest(reader.encode(s['grader_profile'])),
-            'vm_transition':{'path':'docs/evidence/planning-recovery/vm-transition.json','sha256':'47ad4c94cb37bbad60a909094de2255bfe8714b8e218914486defe24a2222cbe'},
+            'vm_transition':{'path':'docs/evidence/planning-recovery/vm-transition-final.json','sha256':'7cea114e419bb5d1e21d0729dda7694316db3f45a5c9a036c7f0c517d8d0ec1f'},
             'limitation':'Separate VM/container operational epoch; no pooled timing or unchanged-infrastructure claim'}
     pilot=copy.deepcopy(parent['settings']['reuse_refs'][0]);pilot.update(kind='pilot',phase='planning-ab-v1')
     stop=copy.deepcopy(seal['stop_ref_base']);stop['export_sha256']=reader.digest((ROOT/'docs/evidence/planning-recovery/stop100/export.json').read_bytes())

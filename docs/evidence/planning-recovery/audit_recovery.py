@@ -177,7 +177,7 @@ def validate_cohort(s, keys, seed, initial_cap):
     check(all(name in before and s.get(name)==before[name] for name in profile),'Recovery changed measured resources/parameters/fixtures')
     a,b=before['model_proxy'],s.get('model_proxy',{})
     check(set(a)==set(b) and a['container_id']=='17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698'
-          and b['container_id']=='9606eaf3c929aefe566c385293d4fc2990951a9a2c1a8292f73b6331431c552e'
+          and b['container_id']=='9fade1bfa0ab86b4c0a71afd75c82e2df403505a0d25ef1e5e256941ec297f9f'
           and all(b[name]==value for name,value in a.items() if name!='container_id'), 'Undeclared proxy/profile transition')
     refs=s.get('reuse_refs')
     fields={'kind','phase','archive_root','manifest_fingerprint','manifest_sha256','journal_sha256','summary_sha256',
@@ -196,7 +196,7 @@ def validate_cohort(s, keys, seed, initial_cap):
         'previous_proxy_container_id':a['container_id'],'current_proxy_container_id':b['container_id'],
         'model_profile':b,'fixture_fingerprint':s['fixture_fingerprint'],
         'sandbox_profile_sha256':digest(encode(s['sandbox_profile'])),'grader_profile_sha256':digest(encode(s['grader_profile'])),
-        'vm_transition':{'path':'docs/evidence/planning-recovery/vm-transition.json','sha256':'47ad4c94cb37bbad60a909094de2255bfe8714b8e218914486defe24a2222cbe'},
+        'vm_transition':{'path':'docs/evidence/planning-recovery/vm-transition-final.json','sha256':'7cea114e419bb5d1e21d0729dda7694316db3f45a5c9a036c7f0c517d8d0ec1f'},
         'limitation':'Separate VM/container operational epoch; no pooled timing or unchanged-infrastructure claim'}
     check(all(ref['compatibility']==expected_compat for ref in refs),'Compatibility does not describe the actual source/profile/CID delta')
     pilot,stop=refs
@@ -477,16 +477,18 @@ def audit(root, *, source_root=None, require_complete=False):
     check(not transcripts['response_usage_differences'],'Journal usage differs from raw saved response')
     sources = source_check(m,source_root)
     if source_root is not None:
-        transition_path=Path(source_root)/'docs/evidence/planning-recovery/vm-transition.json'
+        transition_path=Path(source_root)/'docs/evidence/planning-recovery/vm-transition-final.json'
         transition_raw=campaign_read(Path(source_root),transition_path)
-        check(digest(transition_raw)=='47ad4c94cb37bbad60a909094de2255bfe8714b8e218914486defe24a2222cbe','Actual VM transition receipt changed')
+        check(digest(transition_raw)=='7cea114e419bb5d1e21d0729dda7694316db3f45a5c9a036c7f0c517d8d0ec1f','Actual VM transition receipt changed')
         transition=decode(transition_raw)
         check(transition['parent_manifest_fingerprint']==m['settings']['parent_ref']['manifest_fingerprint']
               and transition['parent_journal_sha256']==m['settings']['parent_ref']['journal_sha256']
               and transition['old_proxy']==m['settings']['parent_manifest']['settings']['model_proxy']
               and transition['new_proxy']==m['settings']['model_proxy']
               and transition['generation_completion_calls_during_recovery_checks']==0
-              and transition['agent_vm_configuration_mutations'] is False,'Transition receipt differs from measured profile')
+              and transition['agent_vm_configuration_mutations'] is True
+              and transition['observed_after_reboot']['runc_process_count']==0
+              and transition['observed_after_reboot']['problematic_runtime_unit']=='disabled','Transition receipt differs from measured profile')
     summary_report = {'present':False,'aligned_with_snapshot':None,'differences':[]}
     summary_path = root/'summary.json'
     if summary_path.exists() or summary_path.is_symlink():
