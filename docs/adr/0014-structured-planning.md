@@ -1,6 +1,9 @@
 # 0014 — Структурированный план как состояние run
 
 Статус: принято как opt-in `plan-execute-v2`; [BAF 72/72 и HumanEval+ 40/40 завершены](../planning-v2-report.md).
+Дополнение к оценке: полный HumanEval+ завершён328/328 (strict v1 154/164,
+v2 146/164), расширенный БАФ частичен176/234. [Актуальное сравнение](../evidence/planning-recovery/comparison-report.md)
+сохраняет v2 как opt-in и не даёт основания заменить исторический выбор0012.
 Дополняет [0001](0001-harness.md) и [0010](0010-conversation-history.md).
 Не заменяет исторический выбор policy в [0012](0012-final-harness-selection.md).
 

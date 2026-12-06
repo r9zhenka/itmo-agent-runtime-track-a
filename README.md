@@ -7,6 +7,12 @@ The application and offline tests use only Python's standard library.
 
 This is the standalone repository for Project A. Assignment: [Project A](https://github.com/deeppavlov/agentic-course-itmo/blob/main/projects/A-agent-runtime.md).
 
+## Results
+
+Start with the [summary of all experiments](docs/cp3-report.md): original BAF351,
+full HumanEval+328, and partial BAF v1/v2 176/234. The [results directory index](results/README.md)
+links to the committed reports, matrices, raw archives and reproduction commands.
+
 ## Structured-planning follow-up
 
 The separate, unmerged planning comparison has completed **HumanEval+: 328/328 attempts**
@@ -34,7 +40,7 @@ service restarts; it does not resume commands or restore active sessions. See
 [history, identities and backup](docs/history.md). `make down` / Compose `down -v`
 deletes the history volume as well as traces.
 
-Presentation: [9-slide PDF](docs/cp3-slides.pdf) / [offline HTML with notes](docs/cp3-slides.html).
+Presentation: [10-slide PDF](docs/cp3-slides.pdf) / [offline HTML with notes](docs/cp3-slides.html).
 Use ←/→ to navigate and N for speaker notes.
 
 Preparation materials: [current architecture and profiles](docs/cp3-architecture.md),
@@ -324,9 +330,10 @@ responses. These instructions do not mean the new policy is already deployed.
 After measurement, [104 server-core tests also passed on Docker Python 3.12.10](docs/evidence/planning-v2/python312-core-retry.json),
 a subset of the 620-test suite, with zero errors or skips.
 
-The [full-coverage extension](docs/planning-full-experiment.md) **started on 4 December 2026**,
-with HumanEval+ followed by BAF. It preserves all pilot outcomes and adds 450 new
-attempts for full 164-task HumanEval+ and 39-task BAF coverage. Its 15M total
+The [full-coverage extension](docs/planning-full-experiment.md) has completed
+**HumanEval+328/328**; BAF v1/v2 is **partial176/234**, with58 never-started slots.
+It preserves all pilot outcomes; the original plan was to add450 attempts for
+full164-task HumanEval+ and39-task BAF coverage. Its 15M total
 allocation includes the 2,956,066 pilot charge, which retains the 130,000 unknown
 reservation; the initial native allowance is 12,043,934. Source is frozen at
 `beab3df93859fe83bd086f219f7113858e1f5404`, with 106 hashes in the
