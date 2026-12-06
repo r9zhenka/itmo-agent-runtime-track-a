@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-06T08:12:37.406585+00:00",
+  "source": "User report, not independently authenticated provider-console access",
+  "reported_login_response": {
+    "detail": "SSO is temporarily unavailable"
+  },
+  "hypothesis": "User suspects account expiry was not extended with the project deadline",
+  "expiry_confirmed": false,
+  "api_metadata_status_independently_observed": 503,
+  "new_paid_requests_stopped": true,
+  "remaining_never_started_attempts": 58
+}

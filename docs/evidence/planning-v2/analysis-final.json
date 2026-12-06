@@ -1,0 +1,1653 @@
+{
+  "analysis": "planning-ab-descriptive-v1",
+  "created_at_utc": "2026-12-04T01:34:28.190563+00:00",
+  "experiments": [
+    {
+      "benchmark": "baf",
+      "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+      "source_fingerprint": "785fd6f8b2f7d7570a22920bc035f406de6a89fcd4adf1067615d37c21d3bcc8",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "seed": 42,
+      "comparison_scope": "targeted 12-task hypothesis sample; not full39 or new three-policy comparison",
+      "complete": true,
+      "stop_reason": "requested_batch_complete",
+      "planned_solutions": 72,
+      "started": 72,
+      "never_started": 0,
+      "accounting": {
+        "token_budget": 3000000,
+        "charged_tokens": 2345848,
+        "known_tokens": 2215848,
+        "held_tokens": 130000,
+        "unknown_calls": 1,
+        "model_calls_started": 598,
+        "within_cap": true
+      },
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "strict_passed": 35,
+            "strict_failed_known": 1,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9722222222222222,
+            "strict_fraction_planned_upper": 0.9722222222222222
+          },
+          "tokens": {
+            "reported_tokens": 575116,
+            "charged_tokens": 705116,
+            "held_tokens": 130000,
+            "unknown_calls": 1,
+            "model_calls": 229,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          },
+          "timing": {
+            "N": 36,
+            "unknown_finished": 0,
+            "median_ms": 64221.768500000006,
+            "p95_ms_nearest_rank": 124254.463,
+            "sum_known_ms": 2637541.467,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 36,
+            "started": 36,
+            "finished": 36,
+            "graded": 36,
+            "checker_passed": 36,
+            "strict_passed": 36,
+            "strict_failed_known": 0,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 1.0,
+            "strict_fraction_planned_upper": 1.0
+          },
+          "tokens": {
+            "reported_tokens": 1640732,
+            "charged_tokens": 1640732,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 369,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          },
+          "timing": {
+            "N": 36,
+            "unknown_finished": 0,
+            "median_ms": 97291.4375,
+            "p95_ms_nearest_rank": 224706.986,
+            "sum_known_ms": 4110429.142,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          }
+        }
+      },
+      "paired": {
+        "reference_policy": "plan-execute",
+        "candidate_policy": "plan-execute-v2",
+        "planned_pairs": 36,
+        "resolved_pairs": 36,
+        "candidate_wins": 1,
+        "reference_wins": 0,
+        "ties_both_pass": 35,
+        "ties_both_fail": 0,
+        "unresolved_pairs": 0,
+        "cells": [
+          {
+            "key": "B7.3@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B7.3@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B7.3@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B8.2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B8.2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B8.2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B4.2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B4.2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B4.2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.3@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.3@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.3@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B9.2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B9.2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B9.2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.1@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.1@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B6.1@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C4@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C4@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C4@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C1@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C1@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C1@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B7.2@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B7.2@2",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "B7.2@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C3@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "C3@2",
+            "reference_strict": false,
+            "candidate_strict": true,
+            "comparison": "candidate_win"
+          },
+          {
+            "key": "C3@3",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          }
+        ],
+        "ties": 35,
+        "scope": "Wins/losses/ties use only pairs with two determined strict outcomes; unresolved pairs remain explicit"
+      },
+      "per_task": [
+        {
+          "task": "B7.3",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B6.2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B8.2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B4.2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B6.3",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B9.2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B6.1",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "C4",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "C1",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "C2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "B7.2",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "C3",
+          "planned_repeats_per_policy": 3,
+          "policies": {
+            "plan-execute": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 2,
+              "strict_failed_known": 1,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 0.6666666666666666,
+              "strict_fraction_planned_upper": 0.6666666666666666
+            },
+            "plan-execute-v2": {
+              "planned": 3,
+              "started": 3,
+              "finished": 3,
+              "graded": 3,
+              "checker_passed": 3,
+              "strict_passed": 3,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 1
+        }
+      ],
+      "confidence_intervals": null,
+      "limitations": [
+        "Descriptive fixed-task comparison, not a causal superiority claim.",
+        "Repeats of the same fixture are not independent sampled tasks; no bootstrap/CI or significance claim is made.",
+        "Unresolved pairs are excluded from win/tie/loss counts, while all planned slots remain in quality denominators.",
+        "Known and held tokens can overlap on partial usage; charged tokens are not known+held or a provider invoice.",
+        "Token counts come from saved summaries; separate independent journal audit is required.",
+        "Timing includes saved durations for all outcomes; failures and missing durations can affect comparisons.",
+        "Candidates are neither read nor executed and correctness is not independently regraded here."
+      ],
+      "input_summary": {
+        "path": "docs/evidence/planning-v2/baf/summary.json",
+        "sha256": "4ac8873f9359320a226b806349437d06f0da7b32444f4531cdaca54ece758be2",
+        "bytes": 218546
+      }
+    },
+    {
+      "benchmark": "humaneval",
+      "manifest_fingerprint": "b9e9eb0d8d7fff9bb61a0f407d59f4f657f6027d49f74dd2bb596a8842f87175",
+      "source_fingerprint": "785fd6f8b2f7d7570a22920bc035f406de6a89fcd4adf1067615d37c21d3bcc8",
+      "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "seed": 42,
+      "comparison_scope": "same preregistered SHA-ranked20 seed42; not full164 or leaderboard rank",
+      "complete": true,
+      "stop_reason": "requested_batch_complete",
+      "planned_solutions": 40,
+      "started": 40,
+      "never_started": 0,
+      "accounting": {
+        "token_budget": 2000000,
+        "charged_tokens": 610218,
+        "known_tokens": 610218,
+        "held_tokens": 0,
+        "unknown_calls": 0,
+        "model_calls_started": 232,
+        "within_cap": true
+      },
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 20,
+            "started": 20,
+            "finished": 20,
+            "graded": 20,
+            "checker_passed": 18,
+            "strict_passed": 18,
+            "strict_failed_known": 2,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9,
+            "strict_fraction_planned_upper": 0.9
+          },
+          "tokens": {
+            "reported_tokens": 195247,
+            "charged_tokens": 195247,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 100,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          },
+          "timing": {
+            "N": 20,
+            "unknown_finished": 0,
+            "median_ms": 39542.557,
+            "p95_ms_nearest_rank": 69779.433,
+            "sum_known_ms": 942753.159,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 20,
+            "started": 20,
+            "finished": 20,
+            "graded": 20,
+            "checker_passed": 18,
+            "strict_passed": 18,
+            "strict_failed_known": 2,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9,
+            "strict_fraction_planned_upper": 0.9
+          },
+          "tokens": {
+            "reported_tokens": 414971,
+            "charged_tokens": 414971,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 132,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          },
+          "timing": {
+            "N": 20,
+            "unknown_finished": 0,
+            "median_ms": 44616.117,
+            "p95_ms_nearest_rank": 90218.47,
+            "sum_known_ms": 1099823.264,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          }
+        }
+      },
+      "paired": {
+        "reference_policy": "plan-execute",
+        "candidate_policy": "plan-execute-v2",
+        "planned_pairs": 20,
+        "resolved_pairs": 20,
+        "candidate_wins": 0,
+        "reference_wins": 0,
+        "ties_both_pass": 18,
+        "ties_both_fail": 2,
+        "unresolved_pairs": 0,
+        "cells": [
+          {
+            "key": "HumanEval/14@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/127@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/1@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/143@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/132@1",
+            "reference_strict": false,
+            "candidate_strict": false,
+            "comparison": "tie_both_fail"
+          },
+          {
+            "key": "HumanEval/55@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/15@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/129@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/145@1",
+            "reference_strict": false,
+            "candidate_strict": false,
+            "comparison": "tie_both_fail"
+          },
+          {
+            "key": "HumanEval/21@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/149@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/75@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/53@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/111@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/30@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/3@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/85@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/67@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/0@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          },
+          {
+            "key": "HumanEval/26@1",
+            "reference_strict": true,
+            "candidate_strict": true,
+            "comparison": "tie_both_pass"
+          }
+        ],
+        "ties": 20,
+        "scope": "Wins/losses/ties use only pairs with two determined strict outcomes; unresolved pairs remain explicit"
+      },
+      "per_task": [
+        {
+          "task": "HumanEval/14",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/127",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/1",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/143",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/132",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 0,
+              "strict_passed": 0,
+              "strict_failed_known": 1,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 0.0,
+              "strict_fraction_planned_upper": 0.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 0,
+              "strict_passed": 0,
+              "strict_failed_known": 1,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 0.0,
+              "strict_fraction_planned_upper": 0.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/55",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/15",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/129",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/145",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 0,
+              "strict_passed": 0,
+              "strict_failed_known": 1,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 0.0,
+              "strict_fraction_planned_upper": 0.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 0,
+              "strict_passed": 0,
+              "strict_failed_known": 1,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 0.0,
+              "strict_fraction_planned_upper": 0.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/21",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/149",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/75",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/53",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/111",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/30",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/3",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/85",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/67",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/0",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        },
+        {
+          "task": "HumanEval/26",
+          "planned_repeats_per_policy": 1,
+          "policies": {
+            "plan-execute": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            },
+            "plan-execute-v2": {
+              "planned": 1,
+              "started": 1,
+              "finished": 1,
+              "graded": 1,
+              "checker_passed": 1,
+              "strict_passed": 1,
+              "strict_failed_known": 0,
+              "unresolved": 0,
+              "never_started": 0,
+              "strict_fraction_planned_lower": 1.0,
+              "strict_fraction_planned_upper": 1.0
+            }
+          },
+          "strict_pass_difference_candidate_minus_reference": 0
+        }
+      ],
+      "confidence_intervals": null,
+      "limitations": [
+        "Descriptive fixed-task comparison, not a causal superiority claim.",
+        "Repeats of the same fixture are not independent sampled tasks; no bootstrap/CI or significance claim is made.",
+        "Unresolved pairs are excluded from win/tie/loss counts, while all planned slots remain in quality denominators.",
+        "Known and held tokens can overlap on partial usage; charged tokens are not known+held or a provider invoice.",
+        "Token counts come from saved summaries; separate independent journal audit is required.",
+        "Timing includes saved durations for all outcomes; failures and missing durations can affect comparisons.",
+        "Candidates are neither read nor executed and correctness is not independently regraded here."
+      ],
+      "input_summary": {
+        "path": "docs/evidence/planning-v2/humaneval/summary.json",
+        "sha256": "81221f26f6afa7e822529336bdccf47278e67cca53170fa1cfaa1f9b36258bc3",
+        "bytes": 146667
+      }
+    }
+  ],
+  "combined_operational_totals": {
+    "known_tokens": 2826066,
+    "charged_tokens": 2956066,
+    "held_tokens": 130000,
+    "unknown_calls": 1,
+    "model_calls_started": 830,
+    "planned_solutions": 112,
+    "started": 112,
+    "never_started": 0,
+    "sum_recorded_admission_caps": 5000000
+  },
+  "quality_is_not_pooled": true,
+  "model_calls_by_analyzer": 0,
+  "candidate_execution": false,
+  "input_mutations": false
+}

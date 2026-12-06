@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-12-03T20:51:24.450774+00:00",
+  "purpose": "Independent data-only review of saved-candidate regrade helper and its actual report bindings",
+  "pass": true,
+  "helper_sha256": "af8a9d2b13d49e8285530767d3c015800dd7fb74bc263691406cb9050c0b44f6",
+  "checks": [
+    "Python syntax parsed without execution of candidates",
+    "Complete independent original journal/source audit before grading",
+    "All 20 per-mode task IDs and candidate source SHA match actual reports",
+    "Missing sources remain missing_candidate FAIL",
+    "Existing output rejected before grader construction",
+    "Actual report metadata binds original journal/summary and helper/auditor hashes"
+  ],
+  "reports": [
+    {
+      "mode": "one-shot",
+      "report": "regrade-one-shot.json",
+      "report_sha256": "6d1199e3fdbc0af2b8c890238a8bc1709fad780cf35ed857e3000afb495c6b2f",
+      "candidate_rows": 20,
+      "present_sources": 17,
+      "missing_sources": 3,
+      "base_passed": 17,
+      "plus_passed": 17,
+      "image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+      "candidate_source_bindings_match": true,
+      "original_journal_and_summary_sha_match": true,
+      "helper_and_auditor_sha_match": true
+    },
+    {
+      "mode": "plan-execute",
+      "report": "regrade-plan-execute.json",
+      "report_sha256": "60d314bff974896a053ae5840c6491da4286573eb424bdd24f4084b05c3f243c",
+      "candidate_rows": 20,
+      "present_sources": 20,
+      "missing_sources": 0,
+      "base_passed": 19,
+      "plus_passed": 18,
+      "image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+      "candidate_source_bindings_match": true,
+      "original_journal_and_summary_sha_match": true,
+      "helper_and_auditor_sha_match": true
+    }
+  ],
+  "reviewer_paid_calls": 0,
+  "reviewer_grader_calls": 0,
+  "reviewer_candidate_execution": false,
+  "original_journal_changed": false,
+  "limitations": [
+    "Official candidate and oracle share a checker container; not tamper-proof",
+    "Fresh code grading does not change primary generation outcomes or recover unknown provider usage"
+  ]
+}

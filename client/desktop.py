@@ -9,7 +9,7 @@ from tkinter import filedialog, ttk
 
 from runtime.common import Fault
 from .api import Client, validate_workspace
-from .presentation import ChatView, COLORS, text_area
+from .presentation import ChatView, COLORS, format_plan, text_area
 
 
 
@@ -29,7 +29,9 @@ class HistoryWindow:
         self.conversations = []
         self.selected = None
         self.before = self.after = None
-        self.list_generation = self.message_generation = 0
+        self.list_generation = self.message_generation = self.plan_generation = 0
+        self.run_ids = []
+        self.plan_run = tk.StringVar(value="")
         self.loading_list = self.loading_messages = False
         self.status = tk.StringVar(value="")
         ttk.Label(self.window, text="Conversation history", style="Title.TLabel").grid(
@@ -42,8 +44,15 @@ class HistoryWindow:
                                   highlightcolor=COLORS["accent"], activestyle="none")
         self.listbox.grid(row=1, column=0, sticky="nsew", padx=8)
         self.listbox.bind("<<ListboxSelect>>", self.select)
-        self.transcript = text_area(self.window, wrap="word", state="disabled", width=30)
-        self.transcript.grid(row=1, column=1, sticky="nsew", padx=(0, 8))
+        tabs = ttk.Notebook(self.window)
+        tabs.grid(row=1, column=1, sticky="nsew", padx=(0, 8))
+        messages_panel, plan_panel = ttk.Frame(tabs), ttk.Frame(tabs)
+        tabs.add(messages_panel, text="Messages")
+        tabs.add(plan_panel, text="Saved plan")
+        self.transcript = text_area(messages_panel, wrap="word", state="disabled", width=30)
+        self.transcript.pack(fill="both", expand=True)
+        self.saved_plan = text_area(plan_panel, wrap="word", state="disabled", width=30)
+        self.saved_plan.pack(fill="both", expand=True)
         controls = ttk.Frame(self.window)
         controls.grid(row=2, column=0, columnspan=2, sticky="ew", padx=8, pady=8)
         ttk.Button(controls, text="Refresh", command=self.refresh).pack(side="left")
@@ -53,6 +62,15 @@ class HistoryWindow:
         self.more_messages.pack(side="left")
         ttk.Label(self.window, textvariable=self.status, wraplength=950).grid(
             row=3, column=0, columnspan=2, sticky="w", padx=8, pady=(0, 8))
+        plan_controls = ttk.Frame(self.window)
+        plan_controls.grid(row=4, column=0, columnspan=2, sticky="ew", padx=8, pady=(0, 8))
+        ttk.Label(plan_controls, text="Saved message run").pack(side="left")
+        self.run_selector = ttk.Combobox(plan_controls, textvariable=self.plan_run,
+                                         state="readonly", width=36)
+        self.run_selector.pack(side="left", padx=6)
+        self.run_selector.bind("<<ComboboxSelected>>", self.load_plan)
+        self.plan_button = ttk.Button(plan_controls, text="View plan", command=self.load_plan)
+        self.plan_button.pack(side="left")
         self.window.protocol("WM_DELETE_WINDOW", self.close)
         self.refresh()
         self.window.after(80, self.poll)
@@ -68,6 +86,30 @@ class HistoryWindow:
         self.transcript.insert("end", text)
         self.transcript.configure(state="disabled")
 
+    def clear_plan(self):
+        self.plan_generation += 1
+        self.run_ids.clear()
+        self.plan_run.set("")
+        self.run_selector.configure(values=())
+        self.plan_button.configure(state="disabled")
+        self.write_plan("Select a saved message run to view its plan.")
+
+    def write_plan(self, text):
+        self.saved_plan.configure(state="normal")
+        self.saved_plan.delete("1.0", "end")
+        self.saved_plan.insert("end", text)
+        self.saved_plan.configure(state="disabled")
+
+    def load_plan(self, _event=None):
+        run_id = self.plan_run.get()
+        if not self.selected or run_id not in self.run_ids:
+            return
+        self.plan_generation += 1
+        generation = (self.list_generation, self.message_generation, self.plan_generation)
+        sid = self.selected
+        self.write_plan("Loading saved plan…")
+        self.request("plan", generation, lambda: self.client.plan_get(sid, run_id))
+
     def request(self, kind, generation, operation):
         def work():
             try:
@@ -80,6 +122,7 @@ class HistoryWindow:
     def refresh(self):
         self.list_generation += 1
         self.message_generation += 1
+        self.clear_plan()
         self.conversations.clear()
         self.listbox.delete(0, "end")
         self.selected = self.before = self.after = None
@@ -107,6 +150,7 @@ class HistoryWindow:
             return
         self.selected = item["session_id"]
         self.message_generation += 1
+        self.clear_plan()
         self.loading_messages = False
         self.after = 0
         self.write(f"Session: {self.selected}\nWorkspace: {item['workspace']}\n"
@@ -139,14 +183,32 @@ class HistoryWindow:
                         self.conversations.append(item)
                         self.listbox.insert("end", f"{item['session_id'][:12]} · {item['status']} · {item['workspace']}")
                 self.more_list.configure(state="normal" if error or self.before is not None else "disabled")
-            else:
+            elif kind == "plan":
+                if generation != (self.list_generation, self.message_generation, self.plan_generation):
+                    continue
+                if error:
+                    self.write_plan("Saved plan unavailable. Older servers may not support plans.\n" + error)
+                else:
+                    snapshot = result.get("plan")
+                    if snapshot and (snapshot.get("session_id") != self.selected
+                                     or snapshot.get("run_id") != self.plan_run.get()):
+                        continue
+                    self.write_plan(format_plan(snapshot))
+            elif kind == "messages":
                 if generation != (self.list_generation, self.message_generation):
                     continue
                 self.loading_messages = False
                 if not error:
                     self.after = result["next_after"]
                     for item in result["messages"]:
+                        run_id = item.get("run_id")
+                        if run_id and run_id not in self.run_ids:
+                            self.run_ids.append(run_id)
                         self.write(f"{item['role']} · {item['status']} · {item['created_at']}\n{item['text']}\n\n")
+                    self.run_selector.configure(values=tuple(self.run_ids))
+                    self.plan_button.configure(state="normal" if self.run_ids else "disabled")
+                    if self.run_ids and not self.plan_run.get():
+                        self.plan_run.set(self.run_ids[0])
                     if not result["messages"] and self.after is None:
                         self.write("No saved messages on this page.\n")
                 self.more_messages.configure(state="normal" if error or self.after is not None else "disabled")
@@ -316,6 +378,7 @@ def launch(server, token, workspace_root, remote=None):
             kind, data = messages.get_nowait()
             if kind == "connected":
                 state.update(client=data[0], session=data[1], cursor=0, run=None, disconnect_reported=False)
+                view.reset_plan(data[1])
                 view.session.set("Session " + data[1][:12])
                 view.model.set("Model shown after first run")
                 view.activity.set("Workspace connected. Write your request below.")
@@ -327,7 +390,10 @@ def launch(server, token, workspace_root, remote=None):
                 state["watching"] = False
             elif kind == "run":
                 state["run"] = data
+                view.start_run(state["session"], data)
             elif kind == "event":
+                if data.get("session_id") != state["session"] or data["seq"] <= state["cursor"]:
+                    continue
                 state["cursor"] = data["seq"]
                 view.event(data)
                 if data["type"] == "result" and data["run_id"] == state["run"]:

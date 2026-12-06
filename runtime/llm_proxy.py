@@ -46,6 +46,9 @@ class ModelProxy:
         if not all(isinstance(message, dict) for message in body["messages"]):
             raise Fault("validation", "Expected structured conversation messages")
         if self.mode == "replay":
+            if any(tool.get("function", {}).get("name") == "write_plan"
+                   for tool in body["tools"] if isinstance(tool, dict)):
+                return self.replay_structured(body["messages"])
             return self.replay(body["messages"])
         if self.mode in ("recorded", "recorded-replay"):
             response, model = self.recordings.playback(body)
@@ -109,6 +112,108 @@ class ModelProxy:
                     "provider": "live", "model": self.model}
         except (KeyError, ValueError, TypeError, IndexError, AttributeError):
             raise provider_fault("invalid_response", usage=usage) from None
+
+    def replay_structured(self, messages):
+        """Synthetic v2 fixture: inspect, plan, fixed public script, resolve plan.
+
+        Match assistant calls to their own tool replies. Discovery and planning
+        replies must not shift the index within the pre-existing task fixture.
+        This exercises control flow only and is never a model-quality result.
+        """
+        from .harness_policy import STRUCTURED_START
+
+        # This exact application note is emitted by RunPolicy.accept_response;
+        # never treat an arbitrary user message with the same prefix as control.
+        premature = (
+            "Application control note: a final answer is premature. Inspect the workspace, "
+            "create/update the current plan through write_plan, execute and check the work "
+            "with workspace tools, then resolve all steps. At least one step must be completed. "
+            "Progress annotations do not prove correctness. All calls share the original run budget."
+        )
+        starts = [i for i, message in enumerate(messages)
+                  if message.get("role") == "user" and message.get("content") == STRUCTURED_START]
+        if starts:
+            boundary = starts[-1]
+            users = [i for i in range(boundary) if messages[i].get("role") == "user"]
+            latest = users[-1] if users else None
+            later = [i for i in range(boundary + 1, len(messages))
+                     if messages[i].get("role") == "user" and messages[i].get("content") != premature]
+            if later:
+                latest = later[-1]
+        else:
+            users = [i for i, message in enumerate(messages) if message.get("role") == "user"]
+            latest = users[-1] if users else None
+        if latest is None:
+            raise Fault("validation", "No user message")
+        task = next((case for case in cases() if prompt(case) == messages[latest].get("content")), None)
+        if task is None:
+            return self._structured_replay_response(content=(
+                "Replay mode only supports the bundled BAF prompts. Configure LLM_MODE=live for arbitrary requests."))
+
+        pending, replies = {}, {}
+        for message in messages[latest + 1:]:
+            if message.get("role") == "assistant":
+                for call in message.get("tool_calls", []):
+                    if isinstance(call, dict) and isinstance(call.get("id"), str):
+                        pending[call["id"]] = call.get("function", {})
+            elif message.get("role") == "tool":
+                call_id = message.get("tool_call_id")
+                if call_id in pending:
+                    function = pending.pop(call_id)
+                    try:
+                        arguments = json.loads(function.get("arguments", ""))
+                        result = json.loads(message.get("content", ""))
+                    except (ValueError, TypeError):
+                        continue
+                    if isinstance(result, dict):
+                        replies[call_id] = (function.get("name"), arguments, result)
+
+        prefix = "replay-v2-" + task["id"]
+
+        def completed(suffix, name, arguments):
+            reply = replies.get(prefix + suffix)
+            return reply[2] if reply and reply[:2] == (name, arguments) else None
+
+        def call(suffix, name, arguments):
+            return self._structured_replay_response(call_id=prefix + suffix, name=name, arguments=arguments)
+
+        discovery = completed("-inspect", "ListFiles", {"path": "."})
+        if discovery is None:
+            return call("-inspect", "ListFiles", {"path": "."})
+        if discovery.get("error"):
+            raise Fault("validation", "Synthetic replay workspace inspection failed")
+
+        items = [{"id": "work", "content": "Complete and check requested task", "status": "in_progress"}]
+        initial = completed("-plan", "write_plan", {"revision": 0, "items": items})
+        if initial is None:
+            return call("-plan", "write_plan", {"revision": 0, "items": items})
+        if initial.get("error") or initial.get("plan", {}).get("revision") != 1:
+            raise Fault("validation", "Synthetic replay initial plan was not saved")
+
+        for step, tool in enumerate(task["replay"]):
+            suffix = f"-step-{step}"
+            # Deliberate failing test commands are fixture observations too;
+            # the independent checker decides whether the task is correct.
+            if completed(suffix, tool["name"], tool["arguments"]) is None:
+                return call(suffix, tool["name"], tool["arguments"])
+
+        resolved = [{**items[0], "status": "completed"}]
+        final_plan = completed("-resolve", "write_plan", {"revision": 1, "items": resolved})
+        if final_plan is None:
+            return call("-resolve", "write_plan", {"revision": 1, "items": resolved})
+        if final_plan.get("error") or final_plan.get("plan", {}).get("revision") != 2:
+            raise Fault("validation", "Synthetic replay final plan was not saved")
+        return self._structured_replay_response(content=(
+            "Synthetic replay finished; the independent checker determines whether the task passed."))
+
+    @staticmethod
+    def _structured_replay_response(*, content=None, call_id=None, name=None, arguments=None):
+        message = {"role": "assistant", "content": content}
+        if call_id is not None:
+            message["tool_calls"] = [{"id": call_id, "type": "function", "function": {
+                "name": name, "arguments": json.dumps(arguments)}}]
+        return {"v": 0, "provider": "synthetic-replay", "model": "fixture-v1",
+                "usage": {"total_tokens": 0}, "message": message}
 
     def replay(self, messages):
         users = [i for i, message in enumerate(messages) if message.get("role") == "user"]

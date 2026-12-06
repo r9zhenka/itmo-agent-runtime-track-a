@@ -1,0 +1,131 @@
+{
+  "auditor": "independent-stdlib-humanEvalPlus-pilot-v1",
+  "auditor_code_sha256": "0c217680722a9a56be7e74601856a0841cfbc5eed75970a6d39e88d385896291",
+  "valid_journal_prefix": true,
+  "captured_at_utc": "2026-12-03T20:23:19.382739+00:00",
+  "scope": "20 deterministic HumanEval+ tasks x 2 modes; not full164, no leaderboard-rank claim",
+  "manifest_fingerprint": "086c3a83b2e690faa3bc82c2e59fd1a64d8112b7a687320005ba9fb4cf0bde10",
+  "manifest_file_sha256": "1ce59dbfc7005a65b8400f324ad0cdf83b4cfce9adc3e009166da08311d6f424",
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "seed": 42,
+  "snapshot": {
+    "bytes": 172855,
+    "sha256": "882a2af5b5b10abaee73a900492dcd2f631ab94c2d693775b17ade771f90dfae",
+    "complete_prefix_sha256": "882a2af5b5b10abaee73a900492dcd2f631ab94c2d693775b17ade771f90dfae",
+    "events": 345,
+    "last_event_fingerprint": "18537e809e4cd30b03c694730feca6a9e6ab1b579dcd48fcfb823236c8c7fbf5",
+    "incomplete_tail_bytes": 0
+  },
+  "planned_solutions": 40,
+  "started": 38,
+  "finished": 37,
+  "graded": 37,
+  "complete": false,
+  "budget": {
+    "token_budget": 1000000,
+    "charged_tokens": 591212,
+    "known_tokens": 201212,
+    "held_tokens": 390000,
+    "unknown_calls": 3,
+    "model_calls_started": 117,
+    "within_cap": true
+  },
+  "modes": {
+    "one-shot": {
+      "planned": 20,
+      "started": 19,
+      "finished": 19,
+      "graded": 19,
+      "passed": 16,
+      "candidate_code_plus_pass": 16,
+      "unresolved": 1,
+      "pass_fraction_planned_lower": 0.8,
+      "pass_fraction_planned_upper": 0.85,
+      "duration_N": 18,
+      "median_duration_ms": 14831.9955,
+      "p95_duration_ms_nearest_rank": 93109.152,
+      "charged_tokens": 276241,
+      "known_tokens": 16241,
+      "held_tokens": 260000,
+      "unknown_calls": 2,
+      "model_calls_started": 19,
+      "wilson_95": null
+    },
+    "plan-execute": {
+      "planned": 20,
+      "started": 19,
+      "finished": 18,
+      "graded": 18,
+      "passed": 17,
+      "candidate_code_plus_pass": 17,
+      "unresolved": 2,
+      "pass_fraction_planned_lower": 0.85,
+      "pass_fraction_planned_upper": 0.95,
+      "duration_N": 18,
+      "median_duration_ms": 49809.854999999996,
+      "p95_duration_ms_nearest_rank": 171997.978,
+      "charged_tokens": 314971,
+      "known_tokens": 184971,
+      "held_tokens": 130000,
+      "unknown_calls": 1,
+      "model_calls_started": 98,
+      "wilson_95": null
+    }
+  },
+  "source": {
+    "manifest_files": 51,
+    "checked": true
+  },
+  "transcripts": {
+    "requests_checked": 117,
+    "responses_checked": 113,
+    "missing_request_tickets": [],
+    "complete_usage_without_response_tickets": [
+      "3ed0a14366614e2ebf5ae2153f649c85"
+    ],
+    "response_usage_differences": []
+  },
+  "summary": {
+    "present": true,
+    "sha256": "403409deb9b1ac98067e0351f3865e7ac4760177b381f5a83e9aa92ab3c2737a",
+    "aligned_with_snapshot": false,
+    "differences": [
+      "budget.charged_tokens",
+      "budget.known_tokens",
+      "budget.held_tokens",
+      "budget.unknown_calls",
+      "budget.model_calls_started",
+      "modes.one-shot.started",
+      "modes.one-shot.finished",
+      "modes.one-shot.graded",
+      "modes.one-shot.unresolved",
+      "modes.one-shot.pass_fraction_planned_upper",
+      "performance.one-shot.model_calls",
+      "modes.plan-execute.started",
+      "performance.plan-execute.reported_tokens",
+      "performance.plan-execute.model_calls",
+      "attempts",
+      "never_started"
+    ]
+  },
+  "never_started": [
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/149"
+    },
+    {
+      "mode": "one-shot",
+      "task": "HumanEval/149"
+    }
+  ],
+  "unfinished_handles": [
+    "9ee6029340254d979ae6d48fc04d8250"
+  ],
+  "unsettled_tickets": [
+    "9dbf6bcd892347ad84109d8b2cd28db5"
+  ],
+  "resume_evidence": "Unique solution keys and no next RPC after pending/unknown usage are verified. Process restart boundaries are not recorded in this journal; independent process-level no-resume attestation is unavailable.",
+  "candidate_execution": false,
+  "paid_calls_by_auditor": 0
+}

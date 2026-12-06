@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-12-06T21:54:08.234415+00:00",
+  "run_id": 47702267004,
+  "url": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/47702267004",
+  "commit": "8a5ebde647f631d68ff884bddedc39cfb744ef08",
+  "offline_job": {
+    "id": 146248756392,
+    "conclusion": "success"
+  },
+  "docker_job": {
+    "id": 146248756055,
+    "conclusion": "failure",
+    "failed_step": "offline-unit-cli-http inside disposable check_all checkout",
+    "tests_run": 681,
+    "errors": 1,
+    "test": "test_planning_reuse.PlanningReuseTests.test_committed_baf_evidence_retains_failed_run_and_unknown_reservation",
+    "exception": "FileNotFoundError",
+    "missing_path": "docs/evidence/planning-v2/baf/manifest.json"
+  },
+  "root_cause": "copy_source copied runtime/tests but omitted the sealed public pilot archive required by an offline provenance test",
+  "additional_local_regression_finding": "After copying evidence, disposable source inventory was108 instead of109 because compose.llm-proxy.yml was also omitted",
+  "fix": "Copy the explicit public Compose overlay and only indexed pilot archive entries plus fixed export/audit metadata. Do not copy arbitrary docs or private configuration.",
+  "model_calls": 0,
+  "reruns_of_scored_attempts": 0,
+  "historical_archives_modified": false
+}

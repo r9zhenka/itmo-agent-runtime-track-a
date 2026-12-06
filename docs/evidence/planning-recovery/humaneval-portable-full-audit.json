@@ -1,0 +1,505 @@
+{
+  "aggregate": "independent-stdlib-planning-full-union-v1",
+  "aggregator_code_sha256": "fd1a2df6009a59748cb8146292140f998020b8738e2c98f76aa7afb39b28bdd6",
+  "captured_at_utc": "2026-12-06T08:17:08.363461+00:00",
+  "benchmark": "humaneval",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "seed": 42,
+  "full_complete": true,
+  "native_complete": true,
+  "full_planned_solutions": 328,
+  "started": 328,
+  "never_started": 0,
+  "reused_solutions": 40,
+  "native_solutions": 288,
+  "policies": {
+    "plan-execute": {
+      "quality": {
+        "planned": 164,
+        "started": 164,
+        "finished": 164,
+        "graded": 164,
+        "checker_passed": 155,
+        "strict_passed": 154,
+        "strict_failed_known": 10,
+        "unresolved": 0,
+        "never_started": 0,
+        "strict_fraction_planned_lower": 0.9390243902439024,
+        "strict_fraction_planned_upper": 0.9390243902439024
+      },
+      "humaneval_checks": {
+        "base_pass": {
+          "observed": 164,
+          "checker_passed": 161,
+          "strict_passed": 160
+        },
+        "plus_pass": {
+          "observed": 164,
+          "checker_passed": 155,
+          "strict_passed": 154
+        }
+      }
+    },
+    "plan-execute-v2": {
+      "quality": {
+        "planned": 164,
+        "started": 164,
+        "finished": 164,
+        "graded": 164,
+        "checker_passed": 151,
+        "strict_passed": 146,
+        "strict_failed_known": 18,
+        "unresolved": 0,
+        "never_started": 0,
+        "strict_fraction_planned_lower": 0.8902439024390244,
+        "strict_fraction_planned_upper": 0.8902439024390244
+      },
+      "humaneval_checks": {
+        "base_pass": {
+          "observed": 164,
+          "checker_passed": 159,
+          "strict_passed": 154
+        },
+        "plus_pass": {
+          "observed": 164,
+          "checker_passed": 151,
+          "strict_passed": 146
+        }
+      }
+    }
+  },
+  "paired": {
+    "planned_pairs": 164,
+    "resolved_pairs": 164,
+    "candidate_wins": 1,
+    "reference_wins": 9,
+    "ties_both_pass": 145,
+    "ties_both_fail": 9,
+    "unresolved_pairs": 0,
+    "ties": 154
+  },
+  "combined_budget": {
+    "charged_tokens": 5435919,
+    "known_tokens": 4915919,
+    "held_tokens": 520000,
+    "unknown_calls": 4,
+    "model_calls_started": 1925,
+    "initial_token_budget": 6000000,
+    "token_budget": 6000000,
+    "granted_tokens": 0,
+    "budget_grants": 0,
+    "within_cap": true
+  },
+  "phases": [
+    {
+      "phase": "planning-ab-v1",
+      "manifest_fingerprint": "b9e9eb0d8d7fff9bb61a0f407d59f4f657f6027d49f74dd2bb596a8842f87175",
+      "source_fingerprint": "785fd6f8b2f7d7570a22920bc035f406de6a89fcd4adf1067615d37c21d3bcc8",
+      "planned_solutions": 40,
+      "complete": true,
+      "budget": {
+        "token_budget": 2000000,
+        "charged_tokens": 610218,
+        "known_tokens": 610218,
+        "held_tokens": 0,
+        "unknown_calls": 0,
+        "model_calls_started": 232,
+        "within_cap": true
+      },
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 20,
+            "started": 20,
+            "finished": 20,
+            "graded": 20,
+            "checker_passed": 18,
+            "strict_passed": 18,
+            "strict_failed_known": 2,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9,
+            "strict_fraction_planned_upper": 0.9
+          },
+          "timing": {
+            "N": 20,
+            "unknown_finished": 0,
+            "median_ms": 39542.557,
+            "p95_ms_nearest_rank": 69779.433,
+            "sum_known_ms": 942753.159,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "reported_tokens": 195247,
+            "charged_tokens": 195247,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 100,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 20,
+            "started": 20,
+            "finished": 20,
+            "graded": 20,
+            "checker_passed": 18,
+            "strict_passed": 18,
+            "strict_failed_known": 2,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9,
+            "strict_fraction_planned_upper": 0.9
+          },
+          "timing": {
+            "N": 20,
+            "unknown_finished": 0,
+            "median_ms": 44616.117,
+            "p95_ms_nearest_rank": 90218.47,
+            "sum_known_ms": 1099823.264,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "reported_tokens": 414971,
+            "charged_tokens": 414971,
+            "held_tokens": 0,
+            "unknown_calls": 0,
+            "model_calls": 132,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          }
+        }
+      }
+    },
+    {
+      "phase": "planning-full-ab-v1",
+      "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+      "source_fingerprint": "02d00ab7565c7b0ad1ac68f80e913714432baa11190133104b82741d0ff29542",
+      "planned_solutions": 288,
+      "complete": true,
+      "budget": {
+        "token_budget": 5389782,
+        "charged_tokens": 4825701,
+        "known_tokens": 4305701,
+        "held_tokens": 520000,
+        "unknown_calls": 4,
+        "model_calls_started": 1693,
+        "within_cap": true,
+        "initial_token_budget": 5389782,
+        "granted_tokens": 0,
+        "budget_grants": 0
+      },
+      "policies": {
+        "plan-execute": {
+          "quality": {
+            "planned": 144,
+            "started": 144,
+            "finished": 144,
+            "graded": 144,
+            "checker_passed": 137,
+            "strict_passed": 136,
+            "strict_failed_known": 8,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.9444444444444444,
+            "strict_fraction_planned_upper": 0.9444444444444444
+          },
+          "timing": {
+            "N": 144,
+            "unknown_finished": 0,
+            "median_ms": 43598.055,
+            "p95_ms_nearest_rank": 100582.95,
+            "sum_known_ms": 7753567.133,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "reported_tokens": 1463182,
+            "charged_tokens": 1593182,
+            "held_tokens": 130000,
+            "unknown_calls": 1,
+            "model_calls": 760,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          }
+        },
+        "plan-execute-v2": {
+          "quality": {
+            "planned": 144,
+            "started": 144,
+            "finished": 144,
+            "graded": 144,
+            "checker_passed": 133,
+            "strict_passed": 128,
+            "strict_failed_known": 16,
+            "unresolved": 0,
+            "never_started": 0,
+            "strict_fraction_planned_lower": 0.8888888888888888,
+            "strict_fraction_planned_upper": 0.8888888888888888
+          },
+          "timing": {
+            "N": 144,
+            "unknown_finished": 0,
+            "median_ms": 50420.935,
+            "p95_ms_nearest_rank": 109844.164,
+            "sum_known_ms": 8945134.738,
+            "scope": "Saved per-attempt duration; all outcomes included, not experiment wall-clock or model-only time"
+          },
+          "tokens": {
+            "reported_tokens": 2842519,
+            "charged_tokens": 3232519,
+            "held_tokens": 390000,
+            "unknown_calls": 3,
+            "model_calls": 933,
+            "partial_reported_overlap_tokens": 0,
+            "scope": "Counts from the saved summary, checked for consistency; RPC journal is audited separately"
+          }
+        }
+      }
+    }
+  ],
+  "original_receipts": {
+    "archive_root": "docs/evidence/planning-v2/humaneval",
+    "manifest_sha256": "9e5a8b04ad9b7afc79974ec34aa7ed71bb98e09804e1bd12603d3d3b451360e6",
+    "journal_sha256": "d968469113232703826bf3cbe9e3527c1ce4259d1b4d90114d972de23d847e28",
+    "summary_sha256": "81221f26f6afa7e822529336bdccf47278e67cca53170fa1cfaa1f9b36258bc3",
+    "export_sha256": "914843b87c84f628dea98f9ea487a058613f385397a2d7779153f0d0c46819b0",
+    "audit_sha256": "5248f2b76450704fba2aa1e01d64ad979ad64a10c911437f35bac2a419ca5974",
+    "exported_files_checked": 682,
+    "exported_bytes_checked": 3827259,
+    "compatibility": {
+      "version": "planning-pilot-compat-v1",
+      "source_phase": "planning-ab-v1",
+      "protected_source_files": 99,
+      "protected_source_fingerprint": "f31db11569393424d4ae2b9729c6d0b2d7a5ad717a8143d16d405931886befed",
+      "collector_changes": {
+        "external_benchmarks/campaign.py": {
+          "previous": "7bf86e7bd78eead8eb5b9f573d6d40d1a7ac256ab005dd6d79ab19ea59fc3bcf",
+          "current": "7e09ccc30bd4b03af9f65d75642ef3093df1f52e2826ed72120686949f99ecfa"
+        },
+        "external_benchmarks/experiment_guard.py": {
+          "previous": "74082f3426dd160fbe269838d66657cb091092c3a9b9b58d81573c3a4b350d5d",
+          "current": "42619aeecb8985470d8e6592973cd472cfa98d49e10bfca79aaa5d27d99cc34f"
+        },
+        "scripts/planning_experiment.py": {
+          "previous": "1a690ccf123620b8b5b3f1055466e78744a162bb302ef55d606f63409ac8f8a5",
+          "current": "6a4b63ec58fe5cc22c14a280dc6a9db0df2c718bd9ef1c876a513a955d2e09fe"
+        }
+      },
+      "added_source_files": {
+        "external_benchmarks/full_planning_campaign.py": "569edde98e6c6a51aa701aeaa597ca68e6795f19b07e52bd2503bed4dd7cf829",
+        "external_benchmarks/planning_reuse.py": "9d804d656e897e345624237bc523fb165e10b885bfb8c8d1b60917ac271854be",
+        "scripts/full_planning_experiment.py": "78251d164fa413d563c36bfe7b47fd95bf259e031b8fa4f7fdf1e5412185dce0",
+        "scripts/full_planning_supervisor.py": "548a047f205af1f6b36d41762145f8d251527ff00912f1a79936d7b5cd344c8a"
+      },
+      "model_profile": {
+        "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+        "compose_project": "project-a-cp1",
+        "service": "llm-proxy",
+        "mode": "live",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "base_parameters": {
+          "max_tokens": 2048,
+          "temperature": null
+        },
+        "applied_parameters": {
+          "max_tokens": 4096,
+          "temperature": 0
+        },
+        "ephemeral_model_proxy": true,
+        "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+        "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9"
+      },
+      "previous_proxy_container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "current_proxy_container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "sandbox_image": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+      "grader_image": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+      "sandbox_profile_sha256": "5550b11c46b1535d1f4c7e6a1d8e6effe7a3a33f0a56d1cc48e62bc7e27185eb",
+      "grader_profile_sha256": "cbbeca0020b352122633292e8d5a3cf34fe7ea325fe577ae6371a4564ad9ba30",
+      "controller": {
+        "controller_python": "3.14.10",
+        "controller_system": "Linux",
+        "controller_kernel": "7.3.3-100.fc43.x86_64",
+        "controller_architecture": "x86_64"
+      },
+      "fixture_fingerprint": "cf2f8c02d8aa8cfdf70fe204e9510d75a65b9f52bce57cfa62c7c48b291c8be7"
+    }
+  },
+  "native_audit": {
+    "auditor": "independent-stdlib-planning-full-ab-v1",
+    "auditor_code_sha256": "21b494253ecf35c67da3182a4690cf08e9d40ac29e782dd52c7cd67c737ca1a6",
+    "captured_at_utc": "2026-12-06T08:17:07.440628+00:00",
+    "valid_journal_prefix": true,
+    "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+    "manifest_file_sha256": "8230793f5c7bd2c3b11bcdc8ae838e068b891da42e287268b7de2417e70d7707",
+    "phase": "planning-full-ab-v1",
+    "benchmark": "humaneval",
+    "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "snapshot": {
+      "bytes": 2229968,
+      "sha256": "b9d47fd0b0f3132b777a18ce74e9ed6cc5b80fb4337b1ea211ef5e1d6d2e9b49",
+      "complete_prefix_sha256": "b9d47fd0b0f3132b777a18ce74e9ed6cc5b80fb4337b1ea211ef5e1d6d2e9b49",
+      "events": 4250,
+      "last_event_fingerprint": "00f9c3d18b11cb3355d20580a09f4109f91b7fdf5934ff88e8506ad9b0abb40b",
+      "incomplete_tail_bytes": 0
+    },
+    "planned_solutions": 288,
+    "started": 288,
+    "finished": 288,
+    "graded": 288,
+    "complete": true,
+    "budget": {
+      "token_budget": 5389782,
+      "initial_token_budget": 5389782,
+      "granted_tokens": 0,
+      "budget_grants": 0,
+      "charged_tokens": 4825701,
+      "known_tokens": 4305701,
+      "held_tokens": 520000,
+      "unknown_calls": 4,
+      "model_calls_started": 1693,
+      "within_cap": true
+    },
+    "budget_grants": [],
+    "modes": {
+      "plan-execute": {
+        "planned": 144,
+        "started": 144,
+        "finished": 144,
+        "graded": 144,
+        "checker_passed": 137,
+        "passed": 136,
+        "unresolved": 0,
+        "pass_fraction_planned_lower": 0.9444444444444444,
+        "pass_fraction_planned_upper": 0.9444444444444444,
+        "reported_tokens": 1463182,
+        "charged_tokens": 1593182,
+        "held_tokens": 130000,
+        "unknown_calls": 1,
+        "model_calls": 760,
+        "duration_N": 144,
+        "median_duration_ms": 43598.055,
+        "p95_duration_ms": 100582.95,
+        "strict_passed": 136,
+        "wilson_95": [
+          0.8942089304282713,
+          0.9715833921112514
+        ]
+      },
+      "plan-execute-v2": {
+        "planned": 144,
+        "started": 144,
+        "finished": 144,
+        "graded": 144,
+        "checker_passed": 133,
+        "passed": 128,
+        "unresolved": 0,
+        "pass_fraction_planned_lower": 0.8888888888888888,
+        "pass_fraction_planned_upper": 0.8888888888888888,
+        "reported_tokens": 2842519,
+        "charged_tokens": 3232519,
+        "held_tokens": 390000,
+        "unknown_calls": 3,
+        "model_calls": 933,
+        "duration_N": 144,
+        "median_duration_ms": 50420.935,
+        "p95_duration_ms": 109844.164,
+        "strict_passed": 128,
+        "wilson_95": [
+          0.8271276693230506,
+          0.9304406128990318
+        ]
+      }
+    },
+    "cohort": {
+      "native_task_keys": 144,
+      "full_task_keys": 164,
+      "reused_task_keys": 20,
+      "reuse_content_verified": false,
+      "scope": "Native journal only; referenced older phases require an independent union audit"
+    },
+    "source": {
+      "manifest_files": 106,
+      "checked": true,
+      "inventory_checked": true
+    },
+    "artifacts": {
+      "observations_checked": 288,
+      "files": 372,
+      "decoded_bytes": 290610
+    },
+    "transcripts": {
+      "requests_checked": 1693,
+      "responses_checked": 1688,
+      "missing_request_tickets": [],
+      "response_absent_tickets": [
+        "a16c74bfea9646eaaca850fa64770a0c",
+        "541c3b5b48dd4c4c868b2261392da0bf",
+        "6c15ed090a0b4e57b5e5e8d35b2f5d24",
+        "c2b4c0df255d40b58e9631aab7b71344",
+        "9e5a85f25b8b4b0a84a4011d4edcec71"
+      ],
+      "complete_usage_without_response_tickets": [
+        "9e5a85f25b8b4b0a84a4011d4edcec71"
+      ],
+      "responses_ahead_of_snapshot": [],
+      "response_usage_differences": []
+    },
+    "summary": {
+      "present": true,
+      "sha256": "125e58d228d846b871448640b8d2e09de46b95d20c29fce8ce3a710857dea7e4",
+      "aligned_with_snapshot": true,
+      "differences": []
+    },
+    "never_started": [],
+    "unfinished_handles": [],
+    "unsettled_tickets": [],
+    "limitations": [
+      "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+      "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+      "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+      "Admission reservations are not authoritative provider billing.",
+      "Budget approval references are operator assertions with immutable hashes, not cryptographic proof of user authorization.",
+      "Reuse declarations preserve old charges; this native audit does not attest referenced old phase contents or source comparability."
+    ],
+    "candidate_execution": false,
+    "paid_calls_by_auditor": 0,
+    "journal_mutated": false
+  },
+  "preserved_original_strict_failures": [
+    {
+      "mode": "plan-execute",
+      "key": "HumanEval/132@1",
+      "handle": "0a3020428eae4f32997c0e427b3f4aa3"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "key": "HumanEval/132@1",
+      "handle": "80f20d3f84a240bcbdd2fa22fec40507"
+    },
+    {
+      "mode": "plan-execute",
+      "key": "HumanEval/145@1",
+      "handle": "3e55609b25ff4e04904b4cce4b94953d"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "key": "HumanEval/145@1",
+      "handle": "22281a407e9b4c4fbb9f998a11a0b740"
+    }
+  ],
+  "timing_policy": "Only phase-specific timings are reported; no pooled speed ratio across historical and new execution.",
+  "limitations": [
+    "A sealed multi-phase extension, not fresh uniform full-cohort generation.",
+    "Observable compatibility excludes explicitly recorded collector changes and does not erase chronological/environment confounds.",
+    "Original failures and unknown token reservations are preserved, never retried or replaced.",
+    "Approval references do not cryptographically prove user authorization; known usage and admission holds are not an invoice.",
+    "Artifact bytes are hash checked as data; no candidates or graders are executed."
+  ],
+  "quality_is_not_pooled_across_benchmarks": true,
+  "paid_calls": 0,
+  "candidate_execution": false,
+  "input_mutations": false
+}

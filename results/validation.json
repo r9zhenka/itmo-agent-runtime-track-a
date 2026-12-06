@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-02T21:21:55.940786+00:00",
+  "timestamp": "2026-12-03T22:47:54.859261+00:00",
   "python": "3.14.10",
   "command": "python3 -m scripts.validate",
   "make_target": "test-ci",
-  "tests_run": 341,
+  "tests_run": 620,
   "failures": 0,
   "errors": 0,
   "skipped": 0,

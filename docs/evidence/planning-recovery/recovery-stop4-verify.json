@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "seal_complete": true,
+  "complete": false,
+  "closed_started": 4,
+  "never_started": 58,
+  "files": 29,
+  "export_receipt_sha256": "7e8fc04f8ed20da9410672a8138528473a4c9f5e88d0d407a72d2b29d094202c",
+  "candidate_execution": false,
+  "paid_calls": 0,
+  "docker_calls": 0,
+  "scope": "Portable byte consistency of the exact closed partial prefix; authenticity requires externally committed hashes"
+}

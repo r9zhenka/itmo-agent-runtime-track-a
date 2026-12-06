@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "installed_root": "/opt/project-a",
+  "workspace_root": "/srv/project-a/workspaces",
+  "gateway_port": 18081,
+  "socket_gid": 0,
+  "max_mounts": 4,
+  "max_connections": 32,
+  "setup_timeout": 5,
+  "profiles": [
+    {"uid": 20001, "gid": 20001, "owner": "alice", "ports": [22001, 22002], "modes": ["ro", "rw"], "max_mounts": 2, "cpu_percent": 100, "memory_bytes": 268435456, "tasks_max": 64},
+    {"uid": 20002, "gid": 20002, "owner": "bob", "ports": [22003, 22004], "modes": ["ro", "rw"], "max_mounts": 2, "cpu_percent": 100, "memory_bytes": 268435456, "tasks_max": 64}
+  ]
+}

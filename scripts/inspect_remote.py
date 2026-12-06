@@ -13,10 +13,11 @@ from runtime.remote_mount import host_settings
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workspace")
+    parser.add_argument("--workspace-root", type=Path, help="Explicit trusted admin inspection path; otherwise use .env")
     args = parser.parse_args()
     if lease_name(args.workspace) is None:
         raise SystemExit("Expected a remote workspace ID")
-    root = Path(host_settings()["WORKSPACE_ROOT"])
+    root = args.workspace_root or Path(host_settings()["WORKSPACE_ROOT"])
     filters = quote(json.dumps({"label": ["project-a.workspace=" + args.workspace]}))
     containers = Docker().request("GET", "/containers/json?all=true&filters=" + filters)
     print(json.dumps({"mounted": os.path.ismount(root / args.workspace),

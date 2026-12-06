@@ -1,0 +1,141 @@
+{
+  "backend": "docker",
+  "instance": "planning-check-f9be8076db2a495184853e9db450e571",
+  "image_requested": "project-a-sandbox:planning-v2-test",
+  "image_id": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+  "policy": "plan-execute-v2",
+  "live_model_calls": 0,
+  "completed": true,
+  "passed": true,
+  "checks": [
+    {
+      "check": "acceptance caller is non-root",
+      "passed": true
+    },
+    {
+      "check": "sandbox image resolved to immutable ID",
+      "passed": true
+    },
+    {
+      "check": "controlled harness worker completed",
+      "passed": true
+    },
+    {
+      "check": "exactly one successful terminal result",
+      "passed": true
+    },
+    {
+      "check": "no provider invoked; fixed synthetic responses only",
+      "passed": true
+    },
+    {
+      "check": "mutators not advertised before plan commit",
+      "passed": true
+    },
+    {
+      "check": "forged early and mixed-turn mutations rejected",
+      "passed": true
+    },
+    {
+      "check": "only workspace tools cross sandbox boundary",
+      "passed": true
+    },
+    {
+      "check": "write_plan never creates a Docker command",
+      "passed": true
+    },
+    {
+      "check": "real ListFiles excludes git, links and special entries",
+      "passed": true
+    },
+    {
+      "check": "real SearchFiles returns only allowed UTF8 content",
+      "passed": true
+    },
+    {
+      "check": "RW write visible to host and reread in sandbox",
+      "passed": true
+    },
+    {
+      "check": "durable plan revision and terminal state",
+      "passed": true
+    },
+    {
+      "check": "plan contents stripped from metadata trace",
+      "passed": true
+    },
+    {
+      "check": "archived plan owner binding returns403 to Bob",
+      "passed": true
+    },
+    {
+      "check": "restart archives running plan without operations",
+      "passed": true
+    },
+    {
+      "check": "read-only discovery succeeds in actual sandbox",
+      "passed": true
+    },
+    {
+      "check": "isolation probe command completed",
+      "passed": true
+    },
+    {
+      "check": "actual non-root UID/GID and network/rootfs isolation",
+      "passed": true
+    },
+    {
+      "check": "Docker inspection confirms restrictions on every command",
+      "passed": true
+    },
+    {
+      "check": "only own UUID instance containers removed",
+      "passed": true
+    },
+    {
+      "check": "acceptance source stayed fixed",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "runtime/harness.py": "6a418d0419da4274d376bf21522b9336ab5c9ef636009e294cd63a0efc6e8652",
+    "runtime/harness_policy.py": "ba06176553cfc3977e6cf797138f3d3265c6a3100d6349968021a04ab44a983f",
+    "runtime/planning.py": "7df0b50ef3fe05b151db1b3203ec0bf1f3c3e6169d4a61906593c244ba79670f",
+    "runtime/file_tool.py": "752fa31700176aea6f7f33591993022fbb4d8026577415e660176b0df24bb2d0",
+    "runtime/contracts.py": "a290a2cb5148c588948c113b19802bc4ad7318500243872767468eab965ecb1a",
+    "runtime/sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+    "runtime/docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+    "runtime/history.py": "6d10830ffcae7ca5a8e843162a778514638ecdfd1d37c854314ab096041cdc87",
+    "runtime/gateway.py": "27bca5bc4ec819b1f276a3b9dee89eeb8fb4c8ce4db211bf82dcc5f69b19dab2",
+    "runtime/code_worker.py": "53ef8751da17cc35e830962b9e6d8dbf64ac851bfa5b4c4319175e8f05d5ba82",
+    "sandbox.Dockerfile": "6eca2f5a9bfc68cc508f272f0b886794eb0b2a5418b4deb2f2de8769a7261770",
+    "scripts/check_planning.py": "4c89bfbfbe3a221cc8fb25a6629e87af15fe6bc57ad4b2df0c2ca6fb6ef5eb97"
+  },
+  "created_at_utc": "2026-12-03T21:54:41.042279+00:00",
+  "observed_isolation": {
+    "uid": 1000,
+    "gid": 1000,
+    "root_readonly": true,
+    "interfaces": [
+      "lo"
+    ],
+    "secrets": false
+  },
+  "model_calls": 8,
+  "workspace_tool_calls": [
+    "ListFiles",
+    "SearchFiles",
+    "WriteFile",
+    "ReadFile"
+  ],
+  "plan": {
+    "revision": 2,
+    "state": "success",
+    "statuses": [
+      "completed"
+    ]
+  },
+  "containers_remaining": 0,
+  "containers_created": 7,
+  "source_unchanged": true
+}

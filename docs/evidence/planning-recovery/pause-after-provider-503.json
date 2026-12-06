@@ -1,0 +1,84 @@
+{
+  "recorded_at_utc": "2026-12-06T08:16:02.492698+00:00",
+  "reason": "Four first RPCs returned provider HTTP503; same-route metadata alsoHTTP503; userreports SSOunavailable. Exactrootcauseunknown.",
+  "source_commit": "def62d09ecc81fb712ef5d56a071b5c732192973",
+  "manifest_fingerprint": "50025a821ef808b5fe1b9b1d02d67812c896fcc7d96fc1ad09b28e85e9444138",
+  "source_fingerprint": "72fe69444c288019d5c148c7bd03b2e76824064585a70b92fecf31758e5c4885",
+  "journal_sha256": "b07dd775c3b66feaa9f91c359d100661d3c7984c2d36072938eacc6556d6f8fa",
+  "summary_sha256": "6e34c54afc6f1b26fcdc05b8bf98530263975f1f3e7e8958901a0bbb655beea1",
+  "native_budget": {
+    "token_budget": 4484650,
+    "charged_tokens": 520000,
+    "known_tokens": 0,
+    "held_tokens": 520000,
+    "unknown_calls": 4,
+    "model_calls_started": 4,
+    "within_cap": true,
+    "initial_token_budget": 4484650,
+    "granted_tokens": 0,
+    "budget_grants": 0
+  },
+  "closed_graded_slots": 4,
+  "never_started_slots": 58,
+  "global_charge": 10471269,
+  "global_cap": 15000000,
+  "baf_charge": 5035350,
+  "baf_cap": 9000000,
+  "native_headroom": 3964650,
+  "state": {
+    "supervisor_pid": 1663859,
+    "updated_at_utc": "2026-12-06T08:05:32.172357+00:00",
+    "status": "stopped_between_batches",
+    "summary": {
+      "complete": false,
+      "planned_solutions": 62,
+      "never_started": 58,
+      "stop_reason": "requested_batch_complete",
+      "budget": {
+        "token_budget": 4484650,
+        "charged_tokens": 520000,
+        "known_tokens": 0,
+        "held_tokens": 520000,
+        "unknown_calls": 4,
+        "model_calls_started": 4,
+        "within_cap": true,
+        "initial_token_budget": 4484650,
+        "granted_tokens": 0,
+        "budget_grants": 0
+      },
+      "modes": {
+        "plan-execute": {
+          "planned": 31,
+          "started": 2,
+          "graded": 2,
+          "passed": 0,
+          "checker_passed": 0,
+          "unresolved": 29
+        },
+        "plan-execute-v2": {
+          "planned": 31,
+          "started": 2,
+          "graded": 2,
+          "passed": 0,
+          "checker_passed": 0,
+          "unresolved": 29
+        }
+      }
+    }
+  },
+  "stop_marker_sha256": "7af00a7da26319056f2bab47dc5aef8676e309091f702ec7686933dbafbb4b93",
+  "reruns": 0,
+  "evidence_sha256": {
+    "docs/evidence/planning-recovery/stop4-audit.json": "099f706dfb0d0af8639feba5e2b0248a4cd442fc3f1e4651dcd914a7fea94ec9",
+    "docs/evidence/planning-recovery/stop4-union.json": "0a8136cb4e951c70d25172de47623250e703a69a51f9ff60834398f29103a56f",
+    "docs/evidence/planning-recovery/provider-metadata-after-503.json": "33155be37b10cedf8ade689da52e627ccc64b0df3941868bc0d5e21a6e436aca",
+    "docs/evidence/planning-recovery/provider-metadata-second-check.json": "2ba37bd39092d437440d93a853ebcc11026313b217a65d4b2220e042253678a9",
+    "docs/evidence/planning-recovery/provider-outage-user-report.json": "8fc1994c723a4324f507548c5c3a7d579f3f9b60301bae1d17d1bc9edb2aee38",
+    "docs/evidence/planning-recovery/final-pins-offline.json": "d114bc1d9bf2d0310f5c0e4f5570be95d5a23b5da586a6b0ee844535c98eba1d",
+    "docs/evidence/planning-recovery/export-tests.json": "ca373e818a62b61c7818356aaf48c0e90b49ff530ff5129b4010893890c40e6a",
+    "docs/evidence/planning-recovery/final-raw/humaneval/export.json": "f0f188d3163e133dd338a23369f2c0047dac63426813b73794442b1427b93413",
+    "docs/evidence/planning-recovery/humaneval-archive-verify.json": "9e28f68d294382f40769724d1bfb183ca84bcd270a9c45278d1c0c29840e62af"
+  },
+  "continuation": "After provider recovers, verify metadata/profile/source, retain all four failures/holds, record administrative continuation, remove only the stop marker, restart same supervisor with a new log for the58 untouchedslots. No grants or existing-slot retries.",
+  "paid_calls_by_this_receipt": 0
+}

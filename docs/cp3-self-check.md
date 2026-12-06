@@ -1,8 +1,8 @@
 # ЧП3: самопроверка по нашей реализации
 
-Здесь 35 коротких вопросов для устной тренировки. Сначала ответь сам, затем
+Здесь 40 коротких вопросов для устной тренировки. Сначала ответь сам, затем
 раскрой ответ. Оценка: **0** — не объяснил; **1** — пересказал; **2** — объяснил
-на конкретном примере и назвал границу гарантии. Максимум — 70, это учебная
+на конкретном примере и назвал границу гарантии. Максимум — 80, это учебная
 самооценка, а не официальная шкала курса.
 
 **Итог: 351/351 live attempts, все три пары по 117.** Выбрана **plan-execute +
@@ -15,16 +15,27 @@ verify-final 102/117 после uniform-аудита. [ADR 0012](adr/0012-final-
 [Audit](evidence/cp3/final-campaign/corrected/audit.json) и
 [независимые проверки](evidence/cp3/final-campaign/README.md) сохраняют обе версии.
 
-Последняя [MAIN offline suite](evidence/cp3/current-validation/authorized200-offline.json):
-**336/336 PASS, 73.695 s**. Ubuntu 291/15 steps — [отдельный снимок](evidence/cp3/ubuntu/summary.json),
-не новая CI. Новый client guard/GUI проверены отдельно от measured frozen CLI
+Исторический HumanEval source `8b0a4bb`: [493/493 offline PASS, 81.625 s](evidence/humaneval-plus/offline.json).
+Установленный multiuser feature `ffd80e3`: [37/37 SSH/FUSE](evidence/multiuser/remote.json),
+[16/16 actual Docker](evidence/multiuser/tenant-docker.json),
+[реальные UID/cgroups](evidence/multiuser/host-resources.json). Legacy 22/18080 live
+plan-execute поддерживается рядом со strict 2222/18081 replay. Исторические 336/341,
+435 multiuser и Ubuntu 291/15 steps — отдельные исторические snapshots.
+Текущий opt-in structured planning `fe8b468`: [620 offline PASS, 88.787 s](evidence/planning-v2/offline.json)
+и [22/22 Docker checks](evidence/planning-v2/docker.json), отдельно от live quality.
+Новая [A/B проверка](planning-v2-report.md) завершила BAF 72 и HE 40: checker BAF 36/36
+у обеих, HE plus 18/20 у обеих. V2 остаётся opt-in; charge 2 956 066/5M с резервом 130k,
+allocations BAF 3M/HE 2M не менялись. Это отдельный scope, не пересчёт 351.
+Frozen 2d13990 quality 351 не измеряет новые strict/planning features; 14 ADR records,
+включая [0014](adr/0014-structured-planning.md).
+Это не новый CI/push, reboot или root-broker/guard SIGKILL acceptance. Новый client guard/GUI проверены отдельно от measured frozen CLI
 `2d13990`; матрица не измеряет их улучшение. [Resources](evidence/cp3/final-campaign/resources.json)
 подтверждает 117 closed и отсутствие активных команд/mount helpers/guards/rclone/FUSE.
 [Deployment plan-execute](evidence/cp3/final-campaign/selected-policy-deployment.json)
 подтверждён после измерений без generation requests. Эти материалы не подтверждают
 личную устную репетицию или фактический пользовательский GUI-показ.
 
-Для короткой тренировки: вопросы 1–5, 9–12, 14–20, 23–35. Для полного прохода
+Для короткой тренировки: вопросы 1–5, 9–12, 14–20, 23–40. Для полного прохода
 ответь на все вопросы, затем покажи код или реальный артефакт к пяти из них.
 
 Опорные материалы: [сценарий защиты](cp3-defense.md), [план эксперимента](cp3-plan.md),
@@ -95,7 +106,7 @@ message() сохраняет запрос в архив и добавляет е
 <details>
 <summary>Ответ</summary>
 
-По умолчанию UID/GID 1000:1000, root запрещён; capabilities сброшены, корень read-only, действуют CPU/RAM/PID/tmpfs ограничения. Контейнеры используют ядро Ubuntu, VM имеет отдельное ядро от Fedora. Manager и watchdog с Docker socket входят в доверенную control plane, поэтому их полномочия отличаются от инструментов агента.
+Legacy default — UID/GID 1000:1000. В strict root lease назначает Alice 20001:20001, Bob 20002:20002; клиент не выбирает UID. Capabilities сброшены, корень read-only, network none, CPU/RAM/PID/tmpfs limits сохраняются. Разные UID обеспечивают kernel DAC на 0700/0600, но контейнеры используют общее ядро Ubuntu. VM имеет отдельное ядро от Fedora; root broker, manager/watchdog и Docker daemon — trusted control plane.
 
 </details>
 
@@ -106,6 +117,8 @@ message() сохраняет запрос в архив и добавляет е
 
 Внешний запрос делает llm-proxy с отдельным egress и API key, а не контейнер инструмента. Command-container имеет network none и не получает ключ, Docker socket или SSH credentials. Сеть между сервисами и интернет-доступ контейнера — разные настройки.
 
+Установленный strict stack 18081 сейчас replay-only и не получает provider key; legacy live 18080 — отдельный project. 37 strict checks не являются оценкой live-модели.
+
 </details>
 
 ## 9. Зачем одновременно SSH-helper, mount_guard и watchdog?
@@ -114,6 +127,8 @@ message() сохраняет запрос в архив и добавляет е
 <summary>Ответ</summary>
 
 SSH-helper — runtime.remote_mount, запущенный клиентом через SSH на Ubuntu. Отдельный host mount_guard владеет rclone/FUSE и очищает их при EOF управляющего pipe, включая смерть helper. Compose watchdog имеет Docker socket и независимо удаляет просроченные command-containers; очистка FUSE и контейнеров требует разных прав.
+
+В strict SSH запускает broker_client через ForceCommand. Long Unix connection принадлежит подключению, root broker запускает systemd guard под назначенным UID; guard сообщает проверенный heartbeat, broker владеет root lease и mountpoint cleanup. Worker не пишет root metadata.
 
 </details>
 
@@ -124,6 +139,8 @@ SSH-helper — runtime.remote_mount, запущенный клиентом че�
 
 Mount guard примерно раз в секунду проверяет exporter через HTTP .agent-health по SSH-туннелю, затем записывает локальный JSON lease со сроком ещё на 10 секунд. Manager и watchdog читают этот файл. Сам lease не является периодическим HTTP-запросом к manager.
 
+Это описание legacy. В strict root broker продлевает authoritative lease после heartbeat worker, который проверил FUSE и exporter. `.agent-health` — HTTP probe exporter, не HTTPlease-запрос к gateway; heartbeat идёт по worker control pipe.
+
 </details>
 
 ## 11. Что продолжает работать после потери соединения?
@@ -133,7 +150,7 @@ Mount guard примерно раз в секунду проверяет exporte
 
 При обрыве только SSE сервер может продолжать задачу; клиент дочитывает сохранённые события по cursor. При потере SSH/папки начинается отзыв lease и остановка операций. Уже отправленный запрос провайдеру может потратить токены и завершиться позднее, но отменённый run не должен запускать по ответу новые инструменты.
 
-MAIN `event_batch()` теперь проверяет подтверждённо умерший helper до HTTP и прекращает retry. Это отдельно проверено unit-тестами (четыре добавлены на этапе 330, latest suite 336). Frozen CLI матрицы этого исправления не имел и мог ждать до 900 s. Серверный final/closed не доказывает неизвестный OS exit старого SSH-процесса.
+MAIN `event_batch()` теперь проверяет подтверждённо умерший helper до HTTP и прекращает retry. Это отдельно проверено unit-тестами (четыре добавлены на историческом этапе 330; текущая structured-planning suite 620). Frozen CLI матрицы этого исправления не имел и мог ждать до 900 s. Серверный final/closed не доказывает неизвестный OS exit старого SSH-процесса.
 
 </details>
 
@@ -338,9 +355,9 @@ C1–C4 в сумме: baseline 9/12, plan 12/12, verify 11/12. У plan C2/C4 �
 <details>
 <summary>Ответ</summary>
 
-Нет полного POSIX, полного устранения гонок с локальным редактором, auto-resume команд после restart или межпользовательской ОС-изоляции общего SSH-аккаунта. SQLite даёт постоянный owner-scoped архив, не устраняет эти границы. Manager/watchdog с Docker socket — доверенные control-plane компоненты.
+Legacy shared-SSH профиль остаётся доверенной разработкой без разделения Unix identities. Новый strict профиль добавляет разные UID/GID, kernel DAC, broker-owned leases и quotas на одном доверенном Linux-хосте; он не создаёт отдельный kernel/VM каждому tenant. Нет full POSIX, полного устранения гонок с редактором или auto-resume команд. Docker socket у manager/watchdog, root broker и администратор остаются trusted.
 
-Реализация, 351 live attempts, обе версии оценки, анализ, ADR выбора и deployment готовы. MAIN 336 offline PASS и Ubuntu 291/15 steps имеют разные scopes. Candidate archive содержит текущие bytes/hashes, не историческую аттестацию grader. Frozen matrix не измеряет поздний client/UI fix. Личная готовность требует рассказа 10–15 минут, ответов своими словами и фактического GUI-показа; наличие документов это не подтверждает. Push отдельно не разрешён.
+Историческая quality 351/frozen 2d, обе версии оценки, ADR 0012 и live deployment plan-execute сохранены. Multiuser ffd80e3 имеет 37 SSH/FUSE+16 Docker checks; исторические 493 offline HumanEval source `8b0a4bb` — отдельный снимок. Candidate archive — текущие bytes/hashes, не historical grader attestation. Отдельный HumanEval+ пилот завершил 40/40 попыток на 20 задачах: one-shot 17/20 (85%), plan-execute 18/20 (90%); это не полный 164 или leaderboard rank. [Отчёт](humaneval-report.md) и [архив](evidence/humaneval-plus/pilot/README.md) сохраняют его отдельный scope. Личная готовность требует рассказа 10–15 минут и фактического GUI-показа; новые CI/push/reboot/rootbroker SIGKILL этими evidence не подтверждены.
 
 </details>
 
@@ -370,6 +387,55 @@ RunPolicy меняет разрешённые переходы выполнен�
 <summary>Ответ</summary>
 
 После первого кандидата финала нужен хотя бы один фактически выполненный инструмент без ошибки в verification-фазе, затем новый финал; прежние успешные инструменты не засчитываются. Сам агент выбирает проверку, поэтому успешный ReadFile или слабая команда ещё не доказывают правильность результата. Независимый grader применяет собственные ожидания вне контекста агента; verify-final его не заменяет. Повторный финал без успешного verification-tool или исчерпание общих лимитов дают ошибку.
+
+</details>
+
+## 36. Зачем одновременно Unix UID и HTTP owner в strict профиле?
+
+<details>
+<summary>Ответ</summary>
+
+SO_PEERCRED сообщает broker настоящий peer UID, который root profile связывает с owner/UID/GID/портами. Gateway отдельно получает HTTP owner из bearer token. Manager требует совпадения owner/mode/expiry с root lease; HTTP token другого владельца не превращает Alice mount в Bob workspace. UID/path/owner из публичного запроса не принимаются. Разные SSH keys/accounts и HTTP identities настраивает администратор, регистрации аккаунтов из prompt нет.
+
+</details>
+
+## 37. Кто владеет strict mount и почему worker не пишет lease?
+
+<details>
+<summary>Ответ</summary>
+
+Root broker выбирает opaque ID, создаёт owner mountpoint, хранит lifecycle в root-private SQLite и запускает guard через systemd. Trusted launcher очищает environment/supplementary groups и сбрасывает UID/GID до guard. Worker проверяет FUSE/exporter и шлёт heartbeat; только root broker пишет authoritative lease. EOF helper socket сначала отзывает lease, затем stop/unmount/empty-rmdir; обычная setup ошибка с доказанной очисткой не должна навсегда занимать capacity. Нельзя выдавать проверку helper loss за фактически выполненный root-broker/guard SIGKILL test.
+
+</details>
+
+## 38. Чем отличаются три SQLite БД и какие лимиты сохраняются после restart?
+
+<details>
+<summary>Ответ</summary>
+
+History хранит owner-scoped user/final assistant. Strict tenant-limits ledger хранит session/run/model admissions, daily token reservations и lifetime counters. Host broker registry хранит mount owner/UID/GID/mode/port/status, без токенов. Это отдельные БД и задачи. Unknown usage сохраняет резерв; restart не обнуляет counts и не возобновляет команды. Broker default 1000 archived mount rows на owner считает и closed/failed до создания нового пути; tenant lifetime defaults 1000 sessions/runs. Эти caps логические, не физическая квота SQLite/WAL и не автоматическое удаление истории.
+
+</details>
+
+## 39. Per-user systemd slice ограничивает все команды tenant?
+
+<details>
+<summary>Ответ</summary>
+
+Она ограничивает mount workers и их aggregate CPU/RAM/Tasks; в проверенном profile CPUQuota 100%,MemoryMax 256MiB,TasksMax 64. SSH user slice и control services имеют свои limits. Docker commands — отдельные cgroups с UID из lease и собственными CPU/RAM/PIDs, плюс per-owner active runs/global run cap. Нельзя приписывать worker slice ресурсы всех Docker-команд. Host inspection подтвердил actual UID/groups/cgroup placement и configured bounds, не OOM/throttling stress test. Exporter 256MiB/4096 — client-side ограничения, не доверенная host disk quota против произвольного WebDAV endpoint.
+
+</details>
+
+## 40. Что доказали 37 SSH checks, 16 Docker и 493 offline, а что остаётся отдельно?
+
+<details>
+<summary>Ответ</summary>
+
+37 проверок установленного replay stack подтвердили restricted SSH 2222/FUSE, UID 20001/20002, собственные папки, запрет чужих ресурсов/forwards, RO/quota и cleanup после SSH loss. 16 real Docker checks проверили UID/DAC/cancel/reaper; 493 offline относятся к historical 8b0a4bb HumanEval source, 435 — к multiuser snapshot; текущие 620 offline/22 Docker относятся к opt-in structured planning и не измеряют live quality. Это не новые live quality scores, CI или личная демонстрация. Reboot и root-broker/guard SIGKILL не проверялись этим host прогоном.
+
+351 quality attempts на 2d13990 по-прежнему дают corrected 106/114/102 и выбор plan-execute. Отдельный HumanEval+ пилот one-shot против реального local Harness с borrowed Ubuntu manager завершён: 40/40 попыток на одинаковых 20 выбранных задачах, one-shot 17/20 (85%), plan-execute 18/20 (90%). Это не полный 164 ranking, а разница в одну задачу при разных workflow/бюджетах не доказывает причинного превосходства. [Отчёт](humaneval-report.md), [аудит](evidence/humaneval-plus/audit-pilot-final.json), [архив](evidence/humaneval-plus/pilot/README.md).
+
+Known usage — 210648 токенов; 390000 удержаны за 3 unknown calls; charge 600648/1000000 — консервативный admission/budget учёт, не фактический provider consumption.
 
 </details>
 

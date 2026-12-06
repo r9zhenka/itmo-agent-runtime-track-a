@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-06T08:12:37.406053+00:00",
+  "scope": "Current final CID/transition pins, recovery ledger/CLI/supervisor and independent reader/sealer regression tests; not a full-suite or new GitHub CI claim",
+  "modules": [
+    "tests.test_recovery_planning_campaign",
+    "tests.test_recovery_planning_experiment",
+    "tests.test_recovery_planning_supervisor",
+    "test_audit_recovery",
+    "test_seal_stop100"
+  ],
+  "tests": 43,
+  "errors": 0,
+  "failures": 0,
+  "passed": true,
+  "duration_s": 2.829,
+  "source_fingerprint": "72fe69444c288019d5c148c7bd03b2e76824064585a70b92fecf31758e5c4885",
+  "source_files": 109,
+  "source_unchanged": true,
+  "provider_calls": 0,
+  "docker_calls": 0,
+  "candidate_execution": false
+}

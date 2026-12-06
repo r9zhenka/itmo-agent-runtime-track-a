@@ -1,0 +1,127 @@
+{
+  "auditor": "independent-stdlib-planning-ab-v1",
+  "auditor_code_sha256": "a7bde4c1d49a94d649bd3db0ea146c37d9a7c457dfd71166a733484da7220100",
+  "captured_at_utc": "2026-12-04T01:34:25.400520+00:00",
+  "valid_journal_prefix": true,
+  "manifest_fingerprint": "b9e9eb0d8d7fff9bb61a0f407d59f4f657f6027d49f74dd2bb596a8842f87175",
+  "manifest_file_sha256": "9e5a8b04ad9b7afc79974ec34aa7ed71bb98e09804e1bd12603d3d3b451360e6",
+  "phase": "planning-ab-v1",
+  "benchmark": "humaneval",
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "snapshot": {
+    "bytes": 306173,
+    "sha256": "d968469113232703826bf3cbe9e3527c1ce4259d1b4d90114d972de23d847e28",
+    "complete_prefix_sha256": "d968469113232703826bf3cbe9e3527c1ce4259d1b4d90114d972de23d847e28",
+    "events": 584,
+    "last_event_fingerprint": "01c331f8350749ec74aadfe7b0bf9a922d2e64a16a011ba430ccdc456d0d8df7",
+    "incomplete_tail_bytes": 0
+  },
+  "planned_solutions": 40,
+  "started": 40,
+  "finished": 40,
+  "graded": 40,
+  "complete": true,
+  "budget": {
+    "token_budget": 2000000,
+    "charged_tokens": 610218,
+    "known_tokens": 610218,
+    "held_tokens": 0,
+    "unknown_calls": 0,
+    "model_calls_started": 232,
+    "within_cap": true
+  },
+  "modes": {
+    "plan-execute": {
+      "planned": 20,
+      "started": 20,
+      "finished": 20,
+      "graded": 20,
+      "checker_passed": 18,
+      "passed": 18,
+      "unresolved": 0,
+      "pass_fraction_planned_lower": 0.9,
+      "pass_fraction_planned_upper": 0.9,
+      "reported_tokens": 195247,
+      "charged_tokens": 195247,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls": 100,
+      "duration_N": 20,
+      "median_duration_ms": 39542.557,
+      "p95_duration_ms": 69779.433,
+      "strict_passed": 18,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    },
+    "plan-execute-v2": {
+      "planned": 20,
+      "started": 20,
+      "finished": 20,
+      "graded": 20,
+      "checker_passed": 18,
+      "passed": 18,
+      "unresolved": 0,
+      "pass_fraction_planned_lower": 0.9,
+      "pass_fraction_planned_upper": 0.9,
+      "reported_tokens": 414971,
+      "charged_tokens": 414971,
+      "held_tokens": 0,
+      "unknown_calls": 0,
+      "model_calls": 132,
+      "duration_N": 20,
+      "median_duration_ms": 44616.117,
+      "p95_duration_ms": 90218.47,
+      "strict_passed": 18,
+      "wilson_95": [
+        0.6989663547715128,
+        0.9721335187862319
+      ]
+    }
+  },
+  "source": {
+    "manifest_files": 102,
+    "checked": true,
+    "inventory_checked": true
+  },
+  "artifacts": {
+    "observations_checked": 40,
+    "files": 49,
+    "decoded_bytes": 40014
+  },
+  "transcripts": {
+    "requests_checked": 232,
+    "responses_checked": 230,
+    "missing_request_tickets": [],
+    "response_absent_tickets": [
+      "247aadaefba943228bce581b427eb01b",
+      "c08160e4883d43b5bd81c29996a7002e"
+    ],
+    "complete_usage_without_response_tickets": [
+      "247aadaefba943228bce581b427eb01b",
+      "c08160e4883d43b5bd81c29996a7002e"
+    ],
+    "responses_ahead_of_snapshot": [],
+    "response_usage_differences": []
+  },
+  "summary": {
+    "present": true,
+    "sha256": "81221f26f6afa7e822529336bdccf47278e67cca53170fa1cfaa1f9b36258bc3",
+    "aligned_with_snapshot": true,
+    "differences": []
+  },
+  "never_started": [],
+  "unfinished_handles": [],
+  "unsettled_tickets": [],
+  "limitations": [
+    "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+    "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+    "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+    "Admission reservations are not authoritative provider billing."
+  ],
+  "candidate_execution": false,
+  "paid_calls_by_auditor": 0,
+  "journal_mutated": false
+}

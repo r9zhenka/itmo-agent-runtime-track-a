@@ -1,0 +1,12 @@
+{
+  "recorded_at_utc": "2026-12-06T08:20:33.655407+00:00",
+  "tests": 18,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "duration_s": 0.33,
+  "scope": "6 exact stop4 seal checks plus12 imported synthetic export checks; not18 additional unique tests beyond exporter suite",
+  "provider_calls": 0,
+  "docker_calls": 0,
+  "candidate_execution": false
+}

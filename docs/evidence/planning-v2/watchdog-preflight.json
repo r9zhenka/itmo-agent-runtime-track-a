@@ -1,0 +1,38 @@
+{
+  "purpose": "Real independent experiment-watchdog SIGKILL preflight; no model calls",
+  "live_model_calls": 0,
+  "image_id": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+  "checks": [
+    {
+      "check": "controller killed with SIGKILL",
+      "passed": true
+    },
+    {
+      "check": "independent watcher removed exact owned container before130s deadline",
+      "passed": true
+    },
+    {
+      "check": "other experiment container stayed running",
+      "passed": true
+    },
+    {
+      "check": "independent watcher log proves controller-loss cleanup",
+      "passed": true
+    }
+  ],
+  "container_id": "a4ac83a5ddce49763b22ab4447004145a258c6c0d8341432a5741b66cc86e972",
+  "watcher_pid": 1131704,
+  "watchdog_log": [
+    {
+      "type": "experiment_reaped",
+      "container": "a4ac83a5ddce49763b22ab4447004145a258c6c0d8341432a5741b66cc86e972",
+      "reason": "controller_closed"
+    }
+  ],
+  "passed": true,
+  "source_sha256": {
+    "external_benchmarks/experiment_guard.py": "6e7044bd9bd04cdb0bee2ee7830a72464372c092c7875371a2b20aa12cf563bc",
+    "external_benchmarks/planning_campaign.py": "d5273c51b2a610083eb515514f86461a6287b884a0c884d5674e8bf672b42b53",
+    "external_benchmarks/campaign.py": "7bf86e7bd78eead8eb5b9f573d6d40d1a7ac256ab005dd6d79ab19ea59fc3bcf"
+  }
+}

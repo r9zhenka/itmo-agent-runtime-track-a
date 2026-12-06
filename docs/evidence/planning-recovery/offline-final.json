@@ -1,0 +1,13 @@
+{
+  "captured_at_utc": "2026-12-05T22:53:51.001811+00:00",
+  "tests_run": 681,
+  "passed": true,
+  "exit_code": 0,
+  "elapsed_seconds": 90.257,
+  "source_files": 109,
+  "source_unchanged": true,
+  "provider_calls": 0,
+  "actual_docker_executed": false,
+  "scope": "Offline synthetic suite; legacy frozen-source tests preserved and new recovery accounting verified",
+  "log_sha256": "446c765530ca4fda3b0d543904504a652580ae6ecd20e254ecb0b1a07ac24459"
+}

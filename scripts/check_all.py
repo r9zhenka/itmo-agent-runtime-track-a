@@ -30,11 +30,32 @@ def free_port():
 
 
 def copy_source(source, target):
-    for name in ("runtime", "client", "baf", "scripts", "tests", "contracts"):
+    for name in ("runtime", "client", "baf", "scripts", "tests", "contracts", "external_benchmarks"):
         shutil.copytree(source / name, target / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name in ("Dockerfile", "sandbox.Dockerfile", "docker-compose.yml", ".env.example"):
+    for name in ("Dockerfile", "sandbox.Dockerfile", "evalplus.Dockerfile", "docker-compose.yml", "compose.llm-proxy.yml", ".env.example"):
         shutil.copy2(source / name, target / name)
 
+
+    example = source / "docs/examples/multiuser-broker.json"
+    if example.is_file():
+        destination = target / "docs/examples"
+        destination.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(example, destination / example.name)
+
+    # The offline provenance test verifies the sealed pilot, including every
+    # indexed transcript/artifact. Keep its exact archive in the disposable
+    # checkout too; copying only source makes that test fail with missing data.
+    pilot = source / "docs/evidence/planning-v2"
+    export = pilot / "export-baf.json"
+    if export.is_file():
+        from external_benchmarks.planning_reuse import safe_relative
+        public_files = [Path("export-baf.json"), Path("audit-baf-final.json")]
+        public_files.extend(Path("baf") / safe_relative(item["path"])
+                            for item in json.loads(export.read_text())["file_index"])
+        for relative in public_files:
+            destination = target / "docs/evidence/planning-v2" / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(pilot / relative, destination)
 
     # Fixed, public benchmark evidence only; never copy arbitrary docs or .env.
     evidence = source / "docs/evidence/cp2-fixes"
@@ -48,9 +69,9 @@ def copy_source(source, target):
 def replay_environment(root, port, project):
     env = dict(os.environ)
     for key in list(env):
-        if key.startswith(("LLM_", "COMPOSE_")) or key == "PYTHONPATH":
+        if key.startswith(("LLM_", "COMPOSE_", "TENANT_")) or key == "PYTHONPATH":
             env.pop(key)
-    env.update(HARNESS_POLICY="baseline", LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
+    env.update(MULTIUSER_MODE="0", HARNESS_POLICY="baseline", LLM_MODE="replay", LLM_API_KEY="", LLM_PROVIDER_URL="", LLM_MODEL="",
                LLM_EXTRA_JSON="{}", LLM_HTTP_PROXY="", LLM_PROXY_SOCKET="",
                ALLOW_LOCAL_RW="1", GATEWAY_PORT=str(port), GATEWAY_BIND="127.0.0.1",
                WORKSPACE_ROOT=str(root / "workspaces"), INSTANCE_ID=project,
@@ -125,6 +146,7 @@ def commands(python, rclone):
         ("offline-unit-cli-http", [python, "-m", "scripts.validate"]),
         ("docker-isolation", [python, "-m", "scripts.docker_check"]),
         ("isolated-code-grader", [python, "-m", "scripts.check_b6"]),
+        ("structured-planning", [python, "-m", "scripts.check_planning"]),
         ("adversarial-hardening", [python, "-m", "scripts.hardening_check"]),
         ("full-synthetic-baf", [python, "-m", "scripts.benchmark", "--repeats", "1", "--parallel", "3", "--pair", "custom+replay"]),
         ("real-webdav", [python, "-m", "scripts.check_webdav", "--rclone", rclone]),

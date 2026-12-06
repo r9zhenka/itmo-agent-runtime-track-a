@@ -1,0 +1,92 @@
+{
+  "purpose": "Real SIGKILL, delayed create, generation isolation and both-policy grading preflight",
+  "model_scope": "Fixed synthetic fixture, not measured LLM quality",
+  "live_model_calls": 0,
+  "image_id": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+  "grader_image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+  "checks": [
+    {
+      "check": "owned container actually running",
+      "passed": true
+    },
+    {
+      "check": "controller killed with SIGKILL",
+      "passed": true
+    },
+    {
+      "check": "independent guard removes exact owned container",
+      "passed": true
+    },
+    {
+      "check": "late Docker create is reaped after initial empty result",
+      "passed": true
+    },
+    {
+      "check": "orphan guard preserves new generation of SAME campaign",
+      "passed": true
+    },
+    {
+      "check": "orphan guard preserves other experiment",
+      "passed": true
+    },
+    {
+      "check": "plan-execute actual Docker generation and independent grader",
+      "passed": true
+    },
+    {
+      "check": "plan-execute-v2 actual Docker generation and independent grader",
+      "passed": true
+    },
+    {
+      "check": "synthetic preflight has zero token usage",
+      "passed": true
+    },
+    {
+      "check": "watchdog log proves exact original and delayed container cleanup",
+      "passed": true
+    }
+  ],
+  "root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.planning-v2/.runtime/guard-preflight-30d9ebcdcfbe467799023a9bdac89f75",
+  "controller_ready": {
+    "container": "7590ef5430c7e04dfa0dff33127be3ad24101da192a794e768286620168e247e",
+    "watcher_pid": 1136557,
+    "generation": "a77e98a7463a4f5aa3600bac36b50720"
+  },
+  "policy_results": {
+    "plan-execute": {
+      "generation_success": true,
+      "cleanup_ok": true,
+      "checker_passed": true,
+      "model_calls": 5
+    },
+    "plan-execute-v2": {
+      "generation_success": true,
+      "cleanup_ok": true,
+      "checker_passed": true,
+      "model_calls": 7
+    }
+  },
+  "watchdog_log": [
+    {
+      "type": "experiment_reaped",
+      "container": "7590ef5430c7e04dfa0dff33127be3ad24101da192a794e768286620168e247e",
+      "reason": "controller_closed"
+    },
+    {
+      "type": "experiment_reaped",
+      "container": "9c0b1399841bbbc4150bdb6d7054481b948203179d6150ba7fcd5699255ea850",
+      "reason": "controller_closed"
+    }
+  ],
+  "orphan_grace_seconds": 145,
+  "source_sha256": {
+    "external_benchmarks/experiment_guard.py": "74082f3426dd160fbe269838d66657cb091092c3a9b9b58d81573c3a4b350d5d",
+    "external_benchmarks/planning_adapter.py": "e03f9fd9a1dc9c76c03a1f8e7c8f292a620f5dbc5638770ebc301e8a7ebbdd85",
+    "external_benchmarks/planning_campaign.py": "caec580693cc3e3682489cad7a8c86c4b2b61d828afbc3148041eba90c568cc0",
+    "external_benchmarks/campaign.py": "7bf86e7bd78eead8eb5b9f573d6d40d1a7ac256ab005dd6d79ab19ea59fc3bcf",
+    "runtime/harness.py": "47a6c8cc772264dcc861d78fdbc43c8c3e3bc86f73127d8cd8572930d4ba0e46",
+    "runtime/harness_policy.py": "4ca92ea9bce8208dc93e1baa47f9b059e67ceb70e428b0b15ba3d6f07d6ad7af"
+  },
+  "passed": true,
+  "containers_remaining": 0
+}

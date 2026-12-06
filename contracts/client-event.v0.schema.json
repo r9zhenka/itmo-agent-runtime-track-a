@@ -34,11 +34,109 @@
         "tool_start",
         "tool_progress",
         "tool_result",
+        "plan",
         "result"
       ]
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "plan"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "object",
+            "properties": {
+              "v": {
+                "const": 0
+              },
+              "session_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "run_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "items": {
+                "type": "array",
+                "minItems": 0,
+                "maxItems": 32,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    },
+                    "content": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    },
+                    "status": {
+                      "enum": [
+                        "pending",
+                        "in_progress",
+                        "completed",
+                        "cancelled"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "content",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "state": {
+                "enum": [
+                  "running",
+                  "success",
+                  "error",
+                  "cancelled",
+                  "interrupted"
+                ]
+              },
+              "updated_at": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "v",
+              "session_id",
+              "run_id",
+              "revision",
+              "items",
+              "state",
+              "updated_at"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

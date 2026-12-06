@@ -1,0 +1,201 @@
+{
+  "scope": "PDF URI annotation portability only; no slide content/layout changes",
+  "recorded_at_utc": "2026-12-03T20:55:27.220608+00:00",
+  "original_pdf_sha256": "2f2b7bfddb979dc87343543491a5e6d8a3ab54e1f9cba06a343fbe324fcb4261",
+  "public_links_pdf_sha256": "afee1c23b9573b1f94a4e11bbd255b87b47245adde38015d9051698020fd02e6",
+  "html_sha256": "f560b36ea9159a3ad9838a90066a27a02c42c771e36da101020b019c6b4f95f3",
+  "html_unchanged": true,
+  "pdf_pages": 9,
+  "page_points": [
+    960,
+    540
+  ],
+  "uri_annotations_changed": 20,
+  "mapped_targets": [
+    {
+      "page": 1,
+      "repo_path": "docs/cp3-report.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/cp3-report.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/cp3-report.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 2,
+      "repo_path": "docs/cp3-architecture.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/cp3-architecture.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/cp3-architecture.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 2,
+      "repo_path": "docs/protocols.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/protocols.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/protocols.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 3,
+      "repo_path": "docs/evidence/cp3/success-trace-draft.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/success-trace-draft.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/success-trace-draft.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 3,
+      "repo_path": "docs/evidence/cp3/final-campaign/original/baseline.events.jsonl",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/final-campaign/original/baseline.events.jsonl",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/final-campaign/original/baseline.events.jsonl",
+      "local_target_exists": true
+    },
+    {
+      "page": 4,
+      "repo_path": "docs/multiuser.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/multiuser.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/multiuser.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 4,
+      "repo_path": "docs/evidence/multiuser/remote.json",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/multiuser/remote.json",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/multiuser/remote.json",
+      "local_target_exists": true
+    },
+    {
+      "page": 4,
+      "repo_path": "docs/evidence/multiuser/tenant-docker.json",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/multiuser/tenant-docker.json",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/multiuser/tenant-docker.json",
+      "local_target_exists": true
+    },
+    {
+      "page": 4,
+      "repo_path": "docs/evidence/humaneval-plus/offline.json",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/humaneval-plus/offline.json",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/humaneval-plus/offline.json",
+      "local_target_exists": true
+    },
+    {
+      "page": 5,
+      "repo_path": "docs/baf.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/baf.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/baf.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 5,
+      "repo_path": "docs/adr/0011-harness-comparison.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/adr/0011-harness-comparison.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/adr/0011-harness-comparison.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 5,
+      "repo_path": "docs/evidence/cp3/final-campaign/corrected/audit.json",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/final-campaign/corrected/audit.json",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/final-campaign/corrected/audit.json",
+      "local_target_exists": true
+    },
+    {
+      "page": 6,
+      "repo_path": "docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 7,
+      "repo_path": "docs/evidence/cp3/final-campaign/final-metrics.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/final-campaign/final-metrics.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/final-campaign/final-metrics.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 8,
+      "repo_path": "docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md",
+      "fragment": "basis-and-composite-tasks",
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md#basis-and-composite-tasks",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/cp3/final-campaign/corrected/corrected-matrix.md#basis-and-composite-tasks",
+      "local_target_exists": true
+    },
+    {
+      "page": 8,
+      "repo_path": "docs/baf-additions.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/baf-additions.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/baf-additions.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 9,
+      "repo_path": "docs/evidence/humaneval-plus/audit-pilot-final.json",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/evidence/humaneval-plus/audit-pilot-final.json",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/evidence/humaneval-plus/audit-pilot-final.json",
+      "local_target_exists": true
+    },
+    {
+      "page": 9,
+      "repo_path": "docs/adr/0012-final-harness-selection.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/adr/0012-final-harness-selection.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/adr/0012-final-harness-selection.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 9,
+      "repo_path": "docs/cp3-defense.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/cp3-defense.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/cp3-defense.md",
+      "local_target_exists": true
+    },
+    {
+      "page": 9,
+      "repo_path": "docs/cp3-self-check.md",
+      "fragment": null,
+      "old_uri": "file:///home/r9zhenka/Desktop/ai%20talent%20hub/agentic_course/.humaneval-plus/docs/cp3-self-check.md",
+      "public_uri": "https://github.com/r9zhenka/itmo-agent-runtime-track-a/blob/main/docs/cp3-self-check.md",
+      "local_target_exists": true
+    }
+  ],
+  "publication_state": "Pending publication of the documentation commit to main; local repo targets exist. Public URLs were not fetched or verified online.",
+  "decoded_page_content_streams_unchanged": true,
+  "pdf_metadata_unchanged": true,
+  "raster_validation": {
+    "dpi": 72,
+    "all9_page_png_hashes_identical_before_after": true,
+    "page_sha256": [
+      "436a2b70f7dafeb81d9212a538152ed158e6e23d09db5ae5b09b7a349691b8ab",
+      "80fa9f01c6ce2c8ca74b0da229817cdc2a3d4c63bda186d7c6c11ef96203f53c",
+      "54979e3cd5d89702f81a5508d35d4951ac69f6352c551599fc8e46bc1bb41328",
+      "90cde6d6de3e05f183459cecebf83475285167344ff64bca6b82c352fd22f02a",
+      "3c46dbb6990dabe8b2901710c069c783d3fdc1826e2b7018c2e8578a9800670e",
+      "c874a3ea651487a3fbf84fad4c60cf96a4511ec928cac05cc382251b9696ee02",
+      "e5f53e51059765e5ff6307ebd42aca749c6d4786590c52463e3770c0083db127",
+      "97342d5b3d6f4dd1b7db3b67e45e25ffb4b4db16b5fa39d3cb454983cf722e36",
+      "5c50ec758a25fc466c28390db443d919e9ee0669304ecd65cf8216c49a156adc"
+    ]
+  },
+  "BAF_matrix_cells": 117,
+  "matrix_preserved_via_unchanged_HTML_and_page_content": true,
+  "prior_layout_receipt": "docs/evidence/cp3/slides-validation-final.json",
+  "frozen_source_files_checked": 51,
+  "frozen_source_unchanged": true,
+  "paid_calls": 0,
+  "commit_created": false
+}

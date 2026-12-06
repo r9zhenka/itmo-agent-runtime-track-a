@@ -1,0 +1,17 @@
+{
+  "captured_at_utc": "2026-12-05T11:10:21.730614+00:00",
+  "operator_status": "stopped_between_batches",
+  "container": {
+    "id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+    "image": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+    "running": true,
+    "exec_ids": null
+  },
+  "public_proxy_metadata_matches_frozen": true,
+  "source_files": 106,
+  "source_matches_frozen": true,
+  "provider_completion_calls": 0,
+  "processes_killed": false,
+  "profiles_changed": false,
+  "root_cause_of_past_failures": "Not established; no current dangling exec IDs observed"
+}

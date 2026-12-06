@@ -1,0 +1,34 @@
+{
+  "old_source_files": 106,
+  "new_source_files": 109,
+  "old_source_fingerprint": "02d00ab7565c7b0ad1ac68f80e913714432baa11190133104b82741d0ff29542",
+  "new_source_fingerprint": "72fe69444c288019d5c148c7bd03b2e76824064585a70b92fecf31758e5c4885",
+  "unchanged_existing_files": 104,
+  "changed_files": [
+    "external_benchmarks/experiment_guard.py",
+    "scripts/planning_experiment.py"
+  ],
+  "added_files": [
+    "external_benchmarks/recovery_planning_campaign.py",
+    "scripts/recovery_planning_experiment.py",
+    "scripts/recovery_planning_supervisor.py"
+  ],
+  "ast_checks": {
+    "external_benchmarks/experiment_guard.py": {
+      "only_allowed_functions_can_differ": [
+        "read_manifest"
+      ],
+      "all_other_top_level_ast_identical": true
+    },
+    "scripts/planning_experiment.py": {
+      "only_allowed_functions_can_differ": [
+        "schedule",
+        "write_summary"
+      ],
+      "all_other_top_level_ast_identical": true
+    }
+  },
+  "runtime_client_baf_adapter_metering_graders_contracts_dockerfiles_byte_identical": true,
+  "provider_calls": 0,
+  "candidate_execution": false
+}

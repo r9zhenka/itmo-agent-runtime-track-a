@@ -1,0 +1,48 @@
+{
+  "backend": "docker",
+  "instance": "planning-check-be7011a650794d5680a5c5170169adc0",
+  "image_requested": "sha256:234fd811e5708f76df3745cdb861690f26c1df7d7ddb250abbc0be65ac6dcc54",
+  "image_id": null,
+  "policy": "plan-execute-v2",
+  "live_model_calls": 0,
+  "completed": false,
+  "passed": false,
+  "checks": [
+    {
+      "check": "acceptance caller is non-root",
+      "passed": true
+    },
+    {
+      "check": "acceptance execution",
+      "passed": false,
+      "error_type": "Fault",
+      "error_kind": "sandbox"
+    },
+    {
+      "check": "only own UUID instance containers removed",
+      "passed": true
+    },
+    {
+      "check": "acceptance source stayed fixed",
+      "passed": true
+    }
+  ],
+  "source_sha256": {
+    "runtime/harness.py": "47a6c8cc772264dcc861d78fdbc43c8c3e3bc86f73127d8cd8572930d4ba0e46",
+    "runtime/harness_policy.py": "4ca92ea9bce8208dc93e1baa47f9b059e67ceb70e428b0b15ba3d6f07d6ad7af",
+    "runtime/planning.py": "86623f93b9f8cd404220ef493f9f81bfa17718813aeae5ae581f574ed7c2ba0f",
+    "runtime/file_tool.py": "752fa31700176aea6f7f33591993022fbb4d8026577415e660176b0df24bb2d0",
+    "runtime/contracts.py": "a290a2cb5148c588948c113b19802bc4ad7318500243872767468eab965ecb1a",
+    "runtime/sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+    "runtime/docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+    "runtime/history.py": "4be432abd576d3055c8cfdda7035eeacf54b959e2de173bce1853807108e0931",
+    "runtime/gateway.py": "27bca5bc4ec819b1f276a3b9dee89eeb8fb4c8ce4db211bf82dcc5f69b19dab2",
+    "runtime/code_worker.py": "53ef8751da17cc35e830962b9e6d8dbf64ac851bfa5b4c4319175e8f05d5ba82",
+    "sandbox.Dockerfile": "6eca2f5a9bfc68cc508f272f0b886794eb0b2a5418b4deb2f2de8769a7261770",
+    "scripts/check_planning.py": "4c89bfbfbe3a221cc8fb25a6629e87af15fe6bc57ad4b2df0c2ca6fb6ef5eb97"
+  },
+  "created_at_utc": "2026-12-03T22:01:21.676993+00:00",
+  "containers_remaining": 0,
+  "containers_created": 0,
+  "source_unchanged": true
+}

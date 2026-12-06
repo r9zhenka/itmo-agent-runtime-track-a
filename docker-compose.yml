@@ -1,7 +1,7 @@
 name: project-a-cp1
 
 x-service: &service
-  image: project-a-service:cp1
+  image: ${SERVICE_IMAGE:-project-a-service:cp1}
   build:
     context: .
     dockerfile: Dockerfile
@@ -21,7 +21,7 @@ x-service: &service
 
 services:
   sandbox-image:
-    image: project-a-sandbox:cp1
+    image: ${SANDBOX_IMAGE:-project-a-sandbox:cp1}
     build:
       context: .
       dockerfile: sandbox.Dockerfile
@@ -38,6 +38,7 @@ services:
     environment:
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run make init}
       INSTANCE_ID: ${INSTANCE_ID:-checkpoint1}
+      MULTIUSER_MODE: ${MULTIUSER_MODE:-0}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${WORKSPACE_ROOT:?Run make init}:/workspaces:ro
@@ -49,9 +50,11 @@ services:
     environment:
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run make init}
       WORKSPACE_ROOT: ${WORKSPACE_ROOT:?Run make init}
+      SANDBOX_IMAGE: ${SANDBOX_IMAGE:-project-a-sandbox:cp1}
       SANDBOX_UID: ${SANDBOX_UID:-1000}
       SANDBOX_GID: ${SANDBOX_GID:-1000}
       INSTANCE_ID: ${INSTANCE_ID:-checkpoint1}
+      MULTIUSER_MODE: ${MULTIUSER_MODE:-0}
       ALLOW_LOCAL_RW: ${ALLOW_LOCAL_RW:-0}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -86,6 +89,10 @@ services:
       HARNESS_POLICY: ${HARNESS_POLICY:-baseline}
       RUN_TIMEOUT: ${RUN_TIMEOUT:-600}
       HISTORY_DB: /data/history.sqlite3
+      MULTIUSER_MODE: ${MULTIUSER_MODE:-0}
+      TENANT_LIMITS_JSON: ${TENANT_LIMITS_JSON:-}
+      TENANT_LIMITS_DB: /data/tenant-limits.sqlite3
+      TENANT_GLOBAL_RUN_LIMIT: ${TENANT_GLOBAL_RUN_LIMIT:-4}
     volumes: [traces:/traces, history:/data]
     depends_on:
       sandbox-manager:
@@ -99,6 +106,8 @@ services:
     environment:
       CLIENT_TOKEN: ${CLIENT_TOKEN:?Run make init}
       CLIENT_IDENTITIES_JSON: ${CLIENT_IDENTITIES_JSON:-}
+      MULTIUSER_MODE: ${MULTIUSER_MODE:-0}
+      TENANT_HTTP_REQUEST_LIMIT: ${TENANT_HTTP_REQUEST_LIMIT:-4}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run make init}
     networks: [internal, frontend]
     ports: ["${GATEWAY_BIND:-127.0.0.1}:${GATEWAY_PORT:-18080}:8000"]

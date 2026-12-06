@@ -1,0 +1,79 @@
+{
+  "scope": "docs-only defense deck validation, no model/candidate execution",
+  "checked_at_utc": "2026-12-03T20:09:05.509831+00:00",
+  "html_sha256": "681dac5a5887f3f8a5d478928f831d0ab1e4a63b31ec2710fbdd34a75d89b7c0",
+  "pdf_sha256": "29c6c0cf23a0e71e0dd32b0b0936c422851b2da47c412082b8ace1a1ba75affc",
+  "slides": 9,
+  "pdf_pages": 9,
+  "pdf_page_points": [
+    960,
+    540
+  ],
+  "task_rows": 39,
+  "matrix_cells": 117,
+  "corrected_matrix_values_match": true,
+  "corrected_totals": [
+    106,
+    114,
+    102
+  ],
+  "relative_source_links": 19,
+  "missing_links": [],
+  "browser_layout": [
+    {
+      "slide": 1,
+      "overflow": [],
+      "content_client": 555,
+      "content_scroll": 555
+    },
+    {
+      "slide": 2,
+      "overflow": [],
+      "content_client": 484,
+      "content_scroll": 484
+    },
+    {
+      "slide": 3,
+      "overflow": [],
+      "content_client": 471,
+      "content_scroll": 471
+    },
+    {
+      "slide": 4,
+      "overflow": [],
+      "content_client": 516,
+      "content_scroll": 516
+    },
+    {
+      "slide": 5,
+      "overflow": [],
+      "content_client": 510,
+      "content_scroll": 510
+    },
+    {
+      "slide": 6,
+      "overflow": []
+    },
+    {
+      "slide": 7,
+      "overflow": [],
+      "content_client": 511,
+      "content_scroll": 511
+    },
+    {
+      "slide": 8,
+      "overflow": [],
+      "content_client": 511,
+      "content_scroll": 511
+    },
+    {
+      "slide": 9,
+      "overflow": []
+    }
+  ],
+  "matrix_cell_font_px": 22,
+  "offline_external_resources": false,
+  "frozen_source_files_checked": 51,
+  "frozen_source_unchanged": true,
+  "paid_calls": 0
+}

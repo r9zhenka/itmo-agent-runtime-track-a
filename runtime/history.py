@@ -10,6 +10,7 @@ from .common import Fault
 
 class HistoryStore:
     def __init__(self, path=":memory:"):
+        self.path = str(path)
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
@@ -65,18 +66,22 @@ class HistoryStore:
         self.db.execute("INSERT INTO messages VALUES(?,?,?,?,?,?,?)",
                         (sid, seq, run_id, role, text, time.time(), status))
 
+    def _begin(self, sid, run_id, text):
+        """SQL-only admission; caller owns this connection's lock/transaction."""
+        self._append(sid, run_id, "user", text, "running")
+        self.db.execute("UPDATE conversations SET status='running',updated_at=? WHERE session_id=?", (time.time(), sid))
+
     def begin(self, sid, run_id, text):
-        def action():
-            self._append(sid, run_id, "user", text, "running")
-            self.db.execute("UPDATE conversations SET status='running',updated_at=? WHERE session_id=?", (time.time(), sid))
-        self._write(action)
+        self._write(lambda: self._begin(sid, run_id, text))
+
+    def _finish(self, sid, run_id, outcome, text=""):
+        """SQL-only completion; caller owns this connection's lock/transaction."""
+        self._append(sid, run_id, "assistant", text, outcome)
+        self.db.execute("UPDATE messages SET status=? WHERE session_id=? AND run_id=? AND role='user'", (outcome, sid, run_id))
+        self.db.execute("UPDATE conversations SET status=?,updated_at=? WHERE session_id=?", (outcome, time.time(), sid))
 
     def finish(self, sid, run_id, outcome, text=""):
-        def action():
-            self._append(sid, run_id, "assistant", text, outcome)
-            self.db.execute("UPDATE messages SET status=? WHERE session_id=? AND run_id=? AND role='user'", (outcome, sid, run_id))
-            self.db.execute("UPDATE conversations SET status=?,updated_at=? WHERE session_id=?", (outcome, time.time(), sid))
-        self._write(action)
+        self._write(lambda: self._finish(sid, run_id, outcome, text))
 
     def release(self, sid):
         self._write(lambda: self.db.execute("UPDATE conversations SET status='closed',updated_at=? WHERE session_id=?", (time.time(), sid)))

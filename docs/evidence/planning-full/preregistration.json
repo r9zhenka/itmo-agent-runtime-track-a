@@ -1,0 +1,42 @@
+{
+  "registered_at_utc": "2026-12-04T11:13:01.152041+00:00",
+  "source_commit": "beab3df93859fe83bd086f219f7113858e1f5404",
+  "source_files": 106,
+  "benchmarks": {
+    "humaneval": {
+      "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+      "manifest_sha256": "8230793f5c7bd2c3b11bcdc8ae838e068b891da42e287268b7de2417e70d7707",
+      "source_fingerprint": "02d00ab7565c7b0ad1ac68f80e913714432baa11190133104b82741d0ff29542",
+      "native_cap": 5389782,
+      "total_cap": 6000000,
+      "reused_charge": 610218,
+      "native_slots": 288,
+      "full_slots": 328,
+      "initial_native_audit_sha256": "9e3ef83db5430948064d395947e7866592e5ece40b2f38bc1b96d21c32952a2f",
+      "initial_union_audit_sha256": "a082d40b2a50fad06fe9b086487e55331d1635b9628d8e4fbfc60f23cca9019e"
+    },
+    "baf": {
+      "manifest_fingerprint": "9e0bb27195ba500ecbdb631a665b55ad34b7fdecbdf95fe2e7b3beb4c0d8448d",
+      "manifest_sha256": "ca7441c065b69e2864793149ac2398f6a01f7adbdbcbe1bf01f4b55a21c1594e",
+      "source_fingerprint": "02d00ab7565c7b0ad1ac68f80e913714432baa11190133104b82741d0ff29542",
+      "native_cap": 6654152,
+      "total_cap": 9000000,
+      "reused_charge": 2345848,
+      "native_slots": 162,
+      "full_slots": 234,
+      "initial_native_audit_sha256": "ee8ebe40f1b948350cbf887de34dd2c8716c7dc66c116b521e8b1d66fb2725f3",
+      "initial_union_audit_sha256": "3c731eacd538afe8603c58a4ab5b02a3c58c1d6a814f1681905762ac24c9bca6"
+    }
+  },
+  "initial_total_allocation": 15000000,
+  "provider_calls_before_registration": 0,
+  "launch_order": [
+    "humaneval",
+    "baf"
+  ],
+  "parallel": 1,
+  "batch_new_solutions": 2,
+  "automatic_retries": false,
+  "automatic_budget_grants": false,
+  "merge_or_push_authorized": false
+}

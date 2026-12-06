@@ -1,0 +1,21 @@
+{
+  "captured_at_utc": "2026-12-04T20:47:25.933209+00:00",
+  "scope": "Read-only partial operational observation; not a confirmed root cause",
+  "native_manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+  "complete_prefix_sha256": "6f611bcdc837721ef07f76d1b17b810e44f7c96c4f5657f3eabcb6410de29a35",
+  "prefix_events": 169,
+  "incomplete_tail_bytes": 0,
+  "observed_wall_time_gaps_over_300s_or_negative": [
+    {
+      "previous_seq": 143,
+      "next_seq": 144,
+      "previous_type": "solution_finished",
+      "next_type": "grade_finished",
+      "wall_seconds_delta": 33761.6013379097,
+      "next_handle": "70f4282fdc9c4a15904ec83856aecf3f"
+    }
+  ],
+  "interpretation": "Adjacent journal wall timestamps have discontinuities. Suspend, clock changes or other causes were not independently established. Saved per-attempt duration and terminal errors remain unchanged; no new inference about policy quality.",
+  "raw_mutated": false,
+  "model_calls_by_observer": 0
+}

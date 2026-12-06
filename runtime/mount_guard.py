@@ -14,6 +14,12 @@ from .remote_mount import MountedFolder, emit
 
 
 def supervise(config, control, publish, stop, mount_factory=MountedFolder):
+    config = dict(config)
+    broker_managed = config.get("broker_managed") is True
+    if broker_managed:
+        # This notification is produced only after MountedFolder verified both
+        # the FUSE mount and the exporter probe. It carries no credentials.
+        config["heartbeat"] = lambda: publish({"state": "heartbeat"})
     mount = mount_factory(**config)
     failed = False
     try:

@@ -108,6 +108,101 @@ def result_message(event):
     return text, "  ·  ".join(metadata), outcome != "success" or bool(error)
 
 
+def format_plan(snapshot):
+    """Render server text literally, without chat Markdown or executable markup."""
+    if snapshot is None:
+        return "No plan saved for this run."
+    heading = f"State: {snapshot['state']} · Revision: {snapshot['revision']}"
+    lines = [heading, ""]
+    lines.extend(f"[{item['status']}] {item['id']}: {item['content']}"
+                 for item in snapshot["items"])
+    if not snapshot["items"]:
+        lines.append("No plan items yet.")
+    return "\n".join(lines)
+
+
+class PlanState:
+    """Track one session/run; ignore replayed starts and older plan revisions."""
+    def __init__(self):
+        self.reset(None)
+
+    def reset(self, session_id):
+        self.session_id, self.run_id = session_id, None
+        self.snapshot, self.revision = None, -1
+        self.last_plan_seq, self.notice = -1, ""
+        self.started = self.awaiting_start = False
+        self.last_started_seq = -1
+        self.retired_runs = set()
+
+    def begin(self, session_id, run_id):
+        if session_id != self.session_id:
+            self.reset(session_id)
+        if self.run_id and self.run_id != run_id:
+            self.retired_runs.add(self.run_id)
+        self.run_id, self.snapshot, self.revision = run_id, None, -1
+        self.last_plan_seq, self.notice = -1, ""
+        self.started, self.awaiting_start = False, True
+
+    def apply(self, event):
+        if event.get("session_id") != self.session_id:
+            return False
+        run_id = event.get("run_id")
+        if event.get("type") == "started":
+            seq = event.get("seq", -1)
+            if (not run_id or run_id in self.retired_runs
+                    or type(seq) is not int or seq <= self.last_started_seq):
+                return False
+            if run_id != self.run_id:
+                # The message RPC may already have selected a newer run before
+                # replay of a previous run reaches the UI queue.
+                if self.awaiting_start:
+                    return False
+                self.begin(self.session_id, run_id)
+            self.last_started_seq = seq
+            self.awaiting_start = False
+            if self.started:
+                return False
+            self.started = True
+            return self.snapshot is None
+        if run_id != self.run_id or self.run_id is None:
+            return False
+        seq = event.get("seq", -1)
+        if type(seq) is not int or seq <= self.last_plan_seq:
+            return False
+        if event.get("type") == "result":
+            if event.get("plan_persisted") is False:
+                self.notice = "Error: final plan state could not be saved. Showing the last received snapshot."
+            elif (self.snapshot and self.snapshot["state"] == "running"
+                  and event.get("outcome") in ("error", "cancelled")):
+                self.notice = "Run ended: " + event["outcome"] + ". No terminal plan snapshot was received."
+            else:
+                return False
+            self.last_plan_seq = seq
+            return True
+        if event.get("type") != "plan":
+            return False
+        snapshot = event.get("plan")
+        if not isinstance(snapshot, dict):
+            return False
+        revision = snapshot.get("revision")
+        if (snapshot.get("session_id") != self.session_id
+                or snapshot.get("run_id") != self.run_id
+                or type(revision) is not int or revision < self.revision):
+            return False
+        self.last_plan_seq = seq
+        if self.snapshot:
+            terminal = {"success", "error", "cancelled", "interrupted"}
+            if self.snapshot["state"] in terminal:
+                return False
+            if revision == self.revision and not (
+                    self.snapshot["state"] == "running" and snapshot.get("state") in terminal
+                    and snapshot.get("items") == self.snapshot["items"]):
+                return False
+        self.snapshot, self.revision = snapshot, revision
+        self.notice = ""
+        return True
+
+
 class ChatView:
     """Own widgets and rendering; the desktop controller supplies all callbacks."""
     def __init__(self, root, values, remote):
@@ -124,6 +219,7 @@ class ChatView:
         self.session = tk.StringVar(value="No active session")
         self.model = tk.StringVar(value="Model shown after first run")
         self.activity = tk.StringVar(value="Connect a workspace to get started")
+        self.plan_state = PlanState()
         rail = ttk.Frame(root, style="Panel.TFrame", width=282)
         rail.grid(row=0, column=0, sticky="nsew")
         rail.grid_propagate(False)
@@ -213,14 +309,19 @@ class ChatView:
                   style="Muted.TLabel").grid(row=1, sticky="w", pady=(6, 20))
         tabs = ttk.Notebook(main)
         tabs.grid(row=2, sticky="nsew")
-        chat_panel, events_panel = ttk.Frame(tabs), ttk.Frame(tabs)
+        chat_panel, events_panel, plan_panel = (ttk.Frame(tabs) for _ in range(3))
         tabs.add(chat_panel, text="Conversation")
+        tabs.add(plan_panel, text="Plan")
         tabs.add(events_panel, text="Events")
+        self.plan = text_area(plan_panel, wrap="word", state="disabled", width=30, height=6)
+        self.plan.pack(fill="both", expand=True)
+        self.render_plan()
         self.output = text_area(chat_panel, wrap="word", state="disabled", width=30, height=6)
         self.output.pack(fill="both", expand=True)
         self.events = text_area(events_panel, wrap="word", state="disabled", width=30,
                                 height=6)
         self.events.configure(font="TkFixedFont")
+        self.events.pack(fill="both", expand=True)
         self.output.tag_configure("user_role", foreground=COLORS["accent"],
                                   font=(font.nametofont("TkDefaultFont").actual("family"), 11, "bold"), spacing1=20, spacing3=8)
         self.output.tag_configure("assistant_role", foreground=COLORS["success"],
@@ -293,7 +394,26 @@ class ChatView:
             self._empty = False
         self._append(self.output, text + "\n\n", "meta")
 
+    def reset_plan(self, session_id):
+        self.plan_state.reset(session_id)
+        self.render_plan()
+
+    def start_run(self, session_id, run_id):
+        self.plan_state.begin(session_id, run_id)
+        self.render_plan()
+
+    def render_plan(self):
+        self.plan.configure(state="normal")
+        self.plan.delete("1.0", "end")
+        text = format_plan(self.plan_state.snapshot)
+        if self.plan_state.notice:
+            text = self.plan_state.notice + "\n\n" + text
+        self.plan.insert("end", text)
+        self.plan.configure(state="disabled")
+
     def event(self, event):
+        if self.plan_state.apply(event):
+            self.render_plan()
         self._append(self.events, json.dumps(event, ensure_ascii=False, indent=2) + "\n\n")
         kind = event.get("type")
         if kind == "started":

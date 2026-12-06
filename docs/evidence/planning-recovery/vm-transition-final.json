@@ -1,0 +1,110 @@
+{
+  "recorded_at_utc": "2026-12-06T07:59:34.372900+00:00",
+  "kind": "vm-restart-after-disabling-problematic-control-stack",
+  "parent_manifest_fingerprint": "9e0bb27195ba500ecbdb631a665b55ad34b7fdecbdf95fe2e7b3beb4c0d8448d",
+  "parent_journal_sha256": "146fa90f75af3be0b49f3fe1bf8f6e7bcd8c18d1675ea4916d5d957b5166f4e4",
+  "parent_closed_attempts": 100,
+  "untouched_attempts": 62,
+  "old_proxy": {
+    "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9",
+    "applied_parameters": {
+      "max_tokens": 4096,
+      "temperature": 0
+    },
+    "base_parameters": {
+      "max_tokens": 2048,
+      "temperature": null
+    },
+    "compose_project": "project-a-cp1",
+    "container_id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+    "ephemeral_model_proxy": true,
+    "health": "ok",
+    "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+    "mode": "live",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+    "service": "llm-proxy"
+  },
+  "new_proxy": {
+    "applied_extra_sha256": "9e60a24032afa2987cce360d00dfcfa6196cf06639ff4a841868ede2d489efb9",
+    "applied_parameters": {
+      "max_tokens": 4096,
+      "temperature": 0
+    },
+    "base_parameters": {
+      "max_tokens": 2048,
+      "temperature": null
+    },
+    "compose_project": "project-a-cp1",
+    "container_id": "9fade1bfa0ab86b4c0a71afd75c82e2df403505a0d25ef1e5e256941ec297f9f",
+    "ephemeral_model_proxy": true,
+    "health": "ok",
+    "image_id": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+    "mode": "live",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "server_extra_sha256": "6715f35b003fb04813c3ef5f7ef1e09ddbd6bb0f85466ea0de59f512e949b03d",
+    "service": "llm-proxy"
+  },
+  "changed_public_proxy_fields": [
+    "container_id"
+  ],
+  "new_container_created_at_utc": "2026-12-06T07:56:29.846256766Z",
+  "image_model_generation_parameters_and_extra_hashes_identical": true,
+  "generation_completion_calls_during_recovery_checks": 0,
+  "provider_transport_head_check": {
+    "status": "pending post-quarantine check",
+    "completion_calls": 0
+  },
+  "vm_resources": {
+    "ram_bytes": 4294967296,
+    "vcpus": 2,
+    "ram_or_cpu_configuration_changed_by_agent": false
+  },
+  "user_report_before_reboot": {
+    "ram_available": "10Mi",
+    "swap_used": "2.2Gi",
+    "swap_free": "0B",
+    "repeated_oom_victim": "runc:[2:INIT]"
+  },
+  "observed_after_reboot": {
+    "ram_available": "3.3Gi",
+    "swap_used": "0B",
+    "ssh_authenticated": true,
+    "active_proxy_exec_ids": null,
+    "old_oom_killed_compose_services": [
+      "project-a-cp1-harness-1",
+      "project-a-cp1-sandbox-manager-1"
+    ],
+    "old_control_memory_limit": 0,
+    "old_control_pids_limit": null,
+    "runc_process_count": 0,
+    "problematic_runtime_unit": "disabled",
+    "problematic_control_containers": "exited"
+  },
+  "oom_root_cause": "Not established; victims and resource exhaustion observed; no assertion of a specific leak",
+  "agent_vm_configuration_mutations": true,
+  "retries_of_existing_generation_slots": false,
+  "original_full_baf_cap": 9000000,
+  "historical_pilot_charge": 2345848,
+  "historical_stop100_charge": 2169502,
+  "historical_held_tokens": 260000,
+  "remaining_recovery_cap": 4484650,
+  "budget_grants": 0,
+  "raw_inputs_or_prior_grades_modified": false,
+  "comparability_limit": "New container and VM operational epoch; report timings separately, do not claim unchanged full infrastructure",
+  "prior_transition_ref": {
+    "path": "docs/evidence/planning-recovery/vm-transition.json",
+    "sha256": "47ad4c94cb37bbad60a909094de2255bfe8714b8e218914486defe24a2222cbe"
+  },
+  "containment_attempt_ref": {
+    "path": "docs/evidence/planning-recovery/oom-containment-pending.json",
+    "sha256": "90cc9eefa18c581416c1c065c3969d2ec63d951e1a35d9e6e5d2aba0faebbfc4"
+  },
+  "containment_actions": {
+    "agent": "Attempted graceful stop of exactly three project-owned control containers; Docker did not confirm exit",
+    "user_confirmed": "Disabled project-a-multiuser-runtime.service and rebooted",
+    "data_or_volumes_deleted": false,
+    "generation_runtime_tools_graders_or_parameters_changed": false,
+    "benchmark_proxy_recreated_observed": true
+  }
+}

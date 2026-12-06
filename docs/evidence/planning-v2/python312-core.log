@@ -1,0 +1,2 @@
+PY312_RECEIPT={"elapsed_seconds": 0.007, "embedded_image_code_matches": {"runtime/code_worker.py": true, "runtime/file_tool.py": true}, "errors": 0, "executor": "explicit trusted offline fixture process engine inside this container; not nested Docker", "failures": 0, "network": "none; test HTTP loopback only", "passed": false, "python": "3.12.10", "real_provider_calls": 0, "setup_error": "PermissionError: [Errno 13] Permission denied: '/root/.ssh'", "skipped": 0, "source_drift_before": [], "source_files_checked": 102, "tests_run": 0}
+

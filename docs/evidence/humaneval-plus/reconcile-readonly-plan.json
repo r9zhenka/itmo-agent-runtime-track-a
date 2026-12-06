@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-03T20:21:39.533845+00:00",
+  "applied": false,
+  "campaign_root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.humaneval-plus/results/humaneval-plus/pilot-seed42",
+  "manifest_fingerprint": "086c3a83b2e690faa3bc82c2e59fd1a64d8112b7a687320005ba9fb4cf0bde10",
+  "source_fingerprint": "f4ec1185a47c8755a80f7a7f60e557e5ed8f45bebf440920cf442b13eeea9b85",
+  "proof_path": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.humaneval-plus/docs/evidence/humaneval-plus/interruption-process-proof.json",
+  "proof_sha256": "44775354915bb664b637c71f7e90799fff4461ea69f1eb96e0d4a8f722bf104a",
+  "operator_confirmation": false,
+  "journal_prefix_sha256": "ead4f0511c2fa0f889e7700f3c2b753e9217cae0a142ad032db658cc23057913",
+  "journal_prefix_bytes": 168572,
+  "journal_prefix_events": 336,
+  "orphan_handle": "92417de9cb344792ac205573dce37b13",
+  "orphan_ticket": "20f8fdce4f5b437cb67b6549d3a7e59b",
+  "mode": "one-shot",
+  "task": "HumanEval/145",
+  "reservation_retained": 130000,
+  "budget_before": {
+    "token_budget": 1000000,
+    "charged_tokens": 459695,
+    "known_tokens": 199695,
+    "held_tokens": 260000,
+    "unknown_calls": 2,
+    "model_calls_started": 114,
+    "within_cap": true
+  },
+  "never_started_before": 3,
+  "intended_result": {
+    "generation_success": false,
+    "cleanup_ok": true,
+    "outcome": "error",
+    "error_kind": "controller_interrupted",
+    "administrative_reconciliation": true,
+    "provider_outcome_unknown": true,
+    "usage_complete": false,
+    "duration_unknown": true,
+    "model_calls": 1,
+    "tool_calls": 0
+  },
+  "intended_grade": {
+    "base_pass": false,
+    "plus_pass": false,
+    "passed": false,
+    "error": "controller_interrupted",
+    "not_evaluated": true
+  },
+  "model_calls_issued_by_reconciliation": 0,
+  "candidate_executed": false,
+  "provider_request_retried": false,
+  "remote_process_absence_is_operator_evidence": true
+}

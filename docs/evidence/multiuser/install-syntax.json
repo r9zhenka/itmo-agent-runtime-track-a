@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "check": "sshd -T policy for pa_u20001",
+      "passed": true
+    },
+    {
+      "check": "sshd -T policy for pa_u20002",
+      "passed": true
+    },
+    {
+      "check": "systemd-analyze verify generated units and per-user slices",
+      "passed": true
+    }
+  ],
+  "scope": "Local parser/syntax only; no services installed, no SSH listener or FUSE proof"
+}

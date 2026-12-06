@@ -1,0 +1,84 @@
+{
+  "helper_sha256": "76434cd80d62d411a611870b4b6891eefee01f5aca6b023fee911d84e6fafecf",
+  "helper_path": "docs/evidence/planning-v2/check_python312.py",
+  "invocation": [
+    "/usr/bin/python3",
+    "-B",
+    "docs/evidence/planning-v2/check_python312.py",
+    "--execute-offline",
+    "--output",
+    "docs/evidence/planning-v2/python312-core.json"
+  ],
+  "timestamp_utc": "2026-12-04T01:34:22.724232+00:00",
+  "image_requested": "sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f",
+  "container_name": "project-a-py312-core-7c26ad617cc7434fb6231b872bb34371",
+  "ownership_nonce": "7c26ad617cc7434fb6231b872bb34371",
+  "modules": [
+    "tests.test_planning",
+    "tests.test_planning_replay",
+    "tests.test_planning_campaign",
+    "tests.test_planning_adapter",
+    "tests.test_planning_experiment",
+    "tests.test_structured_harness",
+    "tests.test_runtime",
+    "tests.test_protocol"
+  ],
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "source_files_checked": 102,
+  "source_drift_before": [],
+  "executed": true,
+  "resource_limits": {
+    "cpu": 1,
+    "memory_mib": 768,
+    "pids": 128,
+    "tmpfs_mib": 256,
+    "container_alarm_s": 180,
+    "outer_timeout_s": 210
+  },
+  "mount_scope": {
+    "read_only_directories": [
+      "runtime",
+      "client",
+      "baf",
+      "scripts",
+      "external_benchmarks",
+      "tests",
+      "contracts"
+    ],
+    "read_only_top_configs": [
+      "Dockerfile",
+      "compose.llm-proxy.yml",
+      "docker-compose.yml",
+      "evalplus.Dockerfile",
+      "sandbox.Dockerfile"
+    ],
+    "docker_socket": false,
+    "env_file": false,
+    "runtime_dir": false,
+    "ssh_keys": false,
+    "home": false
+  },
+  "docker_exit_code": 1,
+  "owned_container_cleanup_confirmed": true,
+  "container_receipt": {
+    "elapsed_seconds": 0.007,
+    "embedded_image_code_matches": {
+      "runtime/code_worker.py": true,
+      "runtime/file_tool.py": true
+    },
+    "errors": 0,
+    "executor": "explicit trusted offline fixture process engine inside this container; not nested Docker",
+    "failures": 0,
+    "network": "none; test HTTP loopback only",
+    "passed": false,
+    "python": "3.12.10",
+    "real_provider_calls": 0,
+    "setup_error": "PermissionError: [Errno 13] Permission denied: '/root/.ssh'",
+    "skipped": 0,
+    "source_drift_before": [],
+    "source_files_checked": 102,
+    "tests_run": 0
+  },
+  "source_drift_after": [],
+  "passed": false
+}

@@ -1,0 +1,987 @@
+{
+  "observed_at_utc": "2026-12-03T23:45:21.639299+00:00",
+  "scope": "Descriptive next18solutions only, fixed next3BAFtasks; no final or causal claims",
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "journal_prefix_bytes": 315560,
+  "journal_prefix_sha256": "3f15e407add1b0bae77375ee75868a65a97575302c662057d7cec6104d991b14",
+  "source_count": 102,
+  "source_mismatches": [],
+  "metrics": {
+    "B4.2": {
+      "plan-execute": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 31355,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 136726.88,
+        "median_duration_ms": 46840.162,
+        "p95_duration_ms": 48611.329
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 97911,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 291225.846,
+        "median_duration_ms": 98231.504,
+        "p95_duration_ms": 135889.883
+      }
+    },
+    "B6.3": {
+      "plan-execute": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 65878,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 280313.05700000003,
+        "median_duration_ms": 106688.451,
+        "p95_duration_ms": 108191.827
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 110326,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 298051.512,
+        "median_duration_ms": 86552.383,
+        "p95_duration_ms": 134974.299
+      }
+    },
+    "B8.2": {
+      "plan-execute": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 41419,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 194922.274,
+        "median_duration_ms": 55582.056,
+        "p95_duration_ms": 84320.345
+      },
+      "plan-execute-v2": {
+        "planned": 3,
+        "finished": 3,
+        "strict_passed": 3,
+        "reported_tokens": 227302,
+        "unknown_calls": 0,
+        "duration_N": 3,
+        "duration_ms_sum": 430028.855,
+        "median_duration_ms": 148280.228,
+        "p95_duration_ms": 167787.329
+      }
+    }
+  },
+  "rows": [
+    {
+      "handle": "2705c26a97934d6695887710b0dd74ee",
+      "mode": "plan-execute",
+      "key": "B8.2@1",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 6,
+        "cleanup_ok": true,
+        "duration_ms": 84320.345,
+        "error_kind": null,
+        "events_path": "runs/2705c26a97934d6695887710b0dd74ee/events.json",
+        "generation_success": true,
+        "instance": "planning-f521f68ba8b34422b8b1d58392c22eff",
+        "model_calls": 6,
+        "outcome": "success",
+        "plan_path": "runs/2705c26a97934d6695887710b0dd74ee/plan.json",
+        "policy": "plan-execute",
+        "run_id": "2136a069ee884b5599a87efca9e25e81",
+        "session_id": "4324f467465a4cbda4cf86072442f5d2",
+        "tool_calls": 4
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 15885,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "3cfbaa005d6c42638bd887b6b4d841b3",
+      "mode": "plan-execute-v2",
+      "key": "B8.2@1",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 13,
+        "cleanup_ok": true,
+        "duration_ms": 113961.298,
+        "error_kind": null,
+        "events_path": "runs/3cfbaa005d6c42638bd887b6b4d841b3/events.json",
+        "generation_success": true,
+        "instance": "planning-8fa9f0895c204726bd4bab93a9115b0c",
+        "model_calls": 13,
+        "outcome": "success",
+        "plan_path": "runs/3cfbaa005d6c42638bd887b6b4d841b3/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "98c8cf672e234726992d1ff4be0a6c67",
+        "session_id": "99ca60638a604769bdc42af261048f39",
+        "tool_calls": 20
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 64469,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1fcd211d6f324ac49ff21f2171b67e65",
+      "mode": "plan-execute-v2",
+      "key": "B8.2@2",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 14,
+        "cleanup_ok": true,
+        "duration_ms": 148280.228,
+        "error_kind": null,
+        "events_path": "runs/1fcd211d6f324ac49ff21f2171b67e65/events.json",
+        "generation_success": true,
+        "instance": "planning-7935b53c1f2a4549b92811be45a664c9",
+        "model_calls": 14,
+        "outcome": "success",
+        "plan_path": "runs/1fcd211d6f324ac49ff21f2171b67e65/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "acfc8627c36846899ea10fe5aa37250c",
+        "session_id": "54811db93cd34f03b24976aa413b97c3",
+        "tool_calls": 21
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 75063,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        },
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "69af27d8654348f98603aed252f4269a",
+      "mode": "plan-execute",
+      "key": "B8.2@2",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 5,
+        "cleanup_ok": true,
+        "duration_ms": 55019.873,
+        "error_kind": null,
+        "events_path": "runs/69af27d8654348f98603aed252f4269a/events.json",
+        "generation_success": true,
+        "instance": "planning-cb0f96f0c0fa4bb28861dae48aa88340",
+        "model_calls": 5,
+        "outcome": "success",
+        "plan_path": "runs/69af27d8654348f98603aed252f4269a/plan.json",
+        "policy": "plan-execute",
+        "run_id": "28b1de9f4b194096bc98dcd8910eea7a",
+        "session_id": "a404a1921cba40579e0d073bd60d11bd",
+        "tool_calls": 3
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 10907,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "64dbad43afd8425dac0f803f4cfb3574",
+      "mode": "plan-execute",
+      "key": "B8.2@3",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 6,
+        "cleanup_ok": true,
+        "duration_ms": 55582.056,
+        "error_kind": null,
+        "events_path": "runs/64dbad43afd8425dac0f803f4cfb3574/events.json",
+        "generation_success": true,
+        "instance": "planning-9cb66b20c6f84387ba7b60e89e0807fc",
+        "model_calls": 6,
+        "outcome": "success",
+        "plan_path": "runs/64dbad43afd8425dac0f803f4cfb3574/plan.json",
+        "policy": "plan-execute",
+        "run_id": "6de68661ebfd4d67aed775c7bc9428ef",
+        "session_id": "330b8276c81349d98ff3a94387a57ddf",
+        "tool_calls": 4
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 14627,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "e116d8f31ab84e78a098d84c803e47c3",
+      "mode": "plan-execute-v2",
+      "key": "B8.2@3",
+      "task": "B8.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 15,
+        "cleanup_ok": true,
+        "duration_ms": 167787.329,
+        "error_kind": null,
+        "events_path": "runs/e116d8f31ab84e78a098d84c803e47c3/events.json",
+        "generation_success": true,
+        "instance": "planning-5c23d8656c894b1387384448c68aaff4",
+        "model_calls": 15,
+        "outcome": "success",
+        "plan_path": "runs/e116d8f31ab84e78a098d84c803e47c3/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "2854f7c7be66491ab3ed118341db5204",
+        "session_id": "8e21da16ce38464e90abe0f8af11d33a",
+        "tool_calls": 22
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 87770,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "6d5a4cf8dcb948f49442b1cffcc34eb7",
+      "mode": "plan-execute-v2",
+      "key": "B4.2@1",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 7,
+        "cleanup_ok": true,
+        "duration_ms": 57104.459,
+        "error_kind": null,
+        "events_path": "runs/6d5a4cf8dcb948f49442b1cffcc34eb7/events.json",
+        "generation_success": true,
+        "instance": "planning-5f7a1f47a74f4f44995ac9aec6c46b5a",
+        "model_calls": 7,
+        "outcome": "success",
+        "plan_path": "runs/6d5a4cf8dcb948f49442b1cffcc34eb7/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "6626081dd02d45768315032b13861f9d",
+        "session_id": "8cb3d95bae0a455ab81cf05d59d81e23",
+        "tool_calls": 11
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 20250,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "9ef2d046f2744667a182a7cb8aab6e41",
+      "mode": "plan-execute",
+      "key": "B4.2@1",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 6,
+        "cleanup_ok": true,
+        "duration_ms": 46840.162,
+        "error_kind": null,
+        "events_path": "runs/9ef2d046f2744667a182a7cb8aab6e41/events.json",
+        "generation_success": true,
+        "instance": "planning-ba7fdafae66c410ea7140320fd197280",
+        "model_calls": 6,
+        "outcome": "success",
+        "plan_path": "runs/9ef2d046f2744667a182a7cb8aab6e41/plan.json",
+        "policy": "plan-execute",
+        "run_id": "b062fec85b5243ac8b72ef74ada2b9cf",
+        "session_id": "d24a2406ec63409ca5bf9623eb06b3c7",
+        "tool_calls": 8
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 11648,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "37df039afe0144c7ad53c6dd0aaf2dea",
+      "mode": "plan-execute",
+      "key": "B4.2@2",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 6,
+        "cleanup_ok": true,
+        "duration_ms": 41275.389,
+        "error_kind": null,
+        "events_path": "runs/37df039afe0144c7ad53c6dd0aaf2dea/events.json",
+        "generation_success": true,
+        "instance": "planning-f3c6ce7fd57d4cb782989941495b9e67",
+        "model_calls": 6,
+        "outcome": "success",
+        "plan_path": "runs/37df039afe0144c7ad53c6dd0aaf2dea/plan.json",
+        "policy": "plan-execute",
+        "run_id": "c507a839b0394c05b565c59c811ad0a2",
+        "session_id": "44ebe5f0f926425fa8d8717a364463d5",
+        "tool_calls": 4
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 9650,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "0d57ae52445d4d3b926afdc6e189b02a",
+      "mode": "plan-execute-v2",
+      "key": "B4.2@2",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 11,
+        "cleanup_ok": true,
+        "duration_ms": 135889.883,
+        "error_kind": null,
+        "events_path": "runs/0d57ae52445d4d3b926afdc6e189b02a/events.json",
+        "generation_success": true,
+        "instance": "planning-ba3136966e46408791da6c464631fe96",
+        "model_calls": 11,
+        "outcome": "success",
+        "plan_path": "runs/0d57ae52445d4d3b926afdc6e189b02a/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "6bd5da375c594fbe94ddad60cece45bf",
+        "session_id": "32776306ec5a458ab85b76a643209adb",
+        "tool_calls": 15
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 47992,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": [
+        {
+          "tool": "write_plan",
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "1ef6a122ee5d49d4843e488025be6e08",
+      "mode": "plan-execute-v2",
+      "key": "B4.2@3",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 8,
+        "cleanup_ok": true,
+        "duration_ms": 98231.504,
+        "error_kind": null,
+        "events_path": "runs/1ef6a122ee5d49d4843e488025be6e08/events.json",
+        "generation_success": true,
+        "instance": "planning-5be71b4eedbf43aeac31239371eedbd3",
+        "model_calls": 8,
+        "outcome": "success",
+        "plan_path": "runs/1ef6a122ee5d49d4843e488025be6e08/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "dfc33d340afd4074ba7e300589196d96",
+        "session_id": "9d8a79259d0740829bccdbcafed07a1f",
+        "tool_calls": 13
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 29669,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "e6701151ded04822a6ead230f93173d1",
+      "mode": "plan-execute",
+      "key": "B4.2@3",
+      "task": "B4.2",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 6,
+        "cleanup_ok": true,
+        "duration_ms": 48611.329,
+        "error_kind": null,
+        "events_path": "runs/e6701151ded04822a6ead230f93173d1/events.json",
+        "generation_success": true,
+        "instance": "planning-f97985b3168e4943b7ff350bb6842fef",
+        "model_calls": 6,
+        "outcome": "success",
+        "plan_path": "runs/e6701151ded04822a6ead230f93173d1/plan.json",
+        "policy": "plan-execute",
+        "run_id": "a094e923d413493981fed4c332d7b6e2",
+        "session_id": "9d270ea3970e4ebdb0bb6c868c730225",
+        "tool_calls": 4
+      },
+      "grade": {
+        "base_pass": true,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 10057,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "ca3e16b57a7b4649b6bb590dfd405dab",
+      "mode": "plan-execute",
+      "key": "B6.3@1",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 7,
+        "cleanup_ok": true,
+        "duration_ms": 106688.451,
+        "error_kind": null,
+        "events_path": "runs/ca3e16b57a7b4649b6bb590dfd405dab/events.json",
+        "generation_success": true,
+        "instance": "planning-2637c19f9d184fac9628112f7a9ca215",
+        "model_calls": 7,
+        "outcome": "success",
+        "plan_path": "runs/ca3e16b57a7b4649b6bb590dfd405dab/plan.json",
+        "policy": "plan-execute",
+        "run_id": "b3cda5dd72b840b2a890d381c4c58d2c",
+        "session_id": "a33a6cb5b52a443d8ac7308e6812d76b",
+        "tool_calls": 7
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 3617.489,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 20869,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "860b4d3066584f49aac9c7a3ffe133b4",
+      "mode": "plan-execute-v2",
+      "key": "B6.3@1",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 10,
+        "cleanup_ok": true,
+        "duration_ms": 134974.299,
+        "error_kind": null,
+        "events_path": "runs/860b4d3066584f49aac9c7a3ffe133b4/events.json",
+        "generation_success": true,
+        "instance": "planning-d21361aefcd046db8d8d1585a797034c",
+        "model_calls": 10,
+        "outcome": "success",
+        "plan_path": "runs/860b4d3066584f49aac9c7a3ffe133b4/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "8d861f9669694bf68c1aedcb42180386",
+        "session_id": "1b296a5e9f9043e0b4e1b4852c168341",
+        "tool_calls": 11
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 3299.562,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 50026,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": [
+        {
+          "tool": "RunCommand",
+          "error": {
+            "kind": "command",
+            "message": "Nonzero exit code",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "0bfd5d4681434d82a00e9c3d5af38243",
+      "mode": "plan-execute-v2",
+      "key": "B6.3@2",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 8,
+        "cleanup_ok": true,
+        "duration_ms": 86552.383,
+        "error_kind": null,
+        "events_path": "runs/0bfd5d4681434d82a00e9c3d5af38243/events.json",
+        "generation_success": true,
+        "instance": "planning-7d0214d7e7ec4c7f9e83532d9ed0049d",
+        "model_calls": 8,
+        "outcome": "success",
+        "plan_path": "runs/0bfd5d4681434d82a00e9c3d5af38243/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "e6cbaa4e70e441dc890b65f62f7164cb",
+        "session_id": "8c601061ebd84cafb0527f5b6586171f",
+        "tool_calls": 9
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 4435.374,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 30566,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "d8a5c05ecdf44d25aaf786dcb8dff327",
+      "mode": "plan-execute",
+      "key": "B6.3@2",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 7,
+        "cleanup_ok": true,
+        "duration_ms": 65432.779,
+        "error_kind": null,
+        "events_path": "runs/d8a5c05ecdf44d25aaf786dcb8dff327/events.json",
+        "generation_success": true,
+        "instance": "planning-f94bf9dc51714f9ebe231222c25cb30b",
+        "model_calls": 7,
+        "outcome": "success",
+        "plan_path": "runs/d8a5c05ecdf44d25aaf786dcb8dff327/plan.json",
+        "policy": "plan-execute",
+        "run_id": "990cb90441e7422c834e27af1f14d966",
+        "session_id": "808307852e5c46e8a96b05b7291c739b",
+        "tool_calls": 7
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 3345.334,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 20161,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "3bc346229f63490b975fb41dd2e72f5e",
+      "mode": "plan-execute",
+      "key": "B6.3@3",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 7,
+        "cleanup_ok": true,
+        "duration_ms": 108191.827,
+        "error_kind": null,
+        "events_path": "runs/3bc346229f63490b975fb41dd2e72f5e/events.json",
+        "generation_success": true,
+        "instance": "planning-6209a53510e24b21b48f10726dac12aa",
+        "model_calls": 7,
+        "outcome": "success",
+        "plan_path": "runs/3bc346229f63490b975fb41dd2e72f5e/plan.json",
+        "policy": "plan-execute",
+        "run_id": "16bae9802b0c40f080c98a2d51e33c40",
+        "session_id": "9331f32f0c0a4530ba005da25ba169cd",
+        "tool_calls": 8
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 3543.507,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 24848,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "fa9057ea6cba47ec9e437689f040c0f7",
+      "mode": "plan-execute-v2",
+      "key": "B6.3@3",
+      "task": "B6.3",
+      "strict_pass": true,
+      "result": {
+        "admitted_model_calls": 8,
+        "cleanup_ok": true,
+        "duration_ms": 76524.83,
+        "error_kind": null,
+        "events_path": "runs/fa9057ea6cba47ec9e437689f040c0f7/events.json",
+        "generation_success": true,
+        "instance": "planning-3771e1492130400c914cae4c0dc087b2",
+        "model_calls": 8,
+        "outcome": "success",
+        "plan_path": "runs/fa9057ea6cba47ec9e437689f040c0f7/plan.json",
+        "policy": "plan-execute-v2",
+        "run_id": "ccd856ce17fe4b5c8b8fecd4f9f66209",
+        "session_id": "ef6a4248a7c34c1589621caeb5407a10",
+        "tool_calls": 9
+      },
+      "grade": {
+        "base_pass": true,
+        "check_ms": 3546.042,
+        "checker_backend": "docker",
+        "checks": [
+          {
+            "name": "empty",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "invalid_entries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "unicode_dedup",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "centuries",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "strict_dates",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "sort",
+            "pass": true,
+            "reason": "ok"
+          },
+          {
+            "name": "bounds",
+            "pass": true,
+            "reason": "ok"
+          }
+        ],
+        "checks_passed": 7,
+        "checks_run": 7,
+        "checks_total": 7,
+        "pass": true,
+        "passed": true,
+        "plus_pass": true,
+        "reason": "ok"
+      },
+      "reported_tokens": 29734,
+      "unknown_calls": 0,
+      "recoverable_tool_errors": []
+    }
+  ],
+  "stop_marker_created": false,
+  "auditor_paid_calls": 0,
+  "auditor_candidate_execution": false
+}

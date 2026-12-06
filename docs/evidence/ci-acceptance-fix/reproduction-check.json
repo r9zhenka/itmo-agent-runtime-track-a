@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-12-06T21:59:04.778428+00:00",
+  "checks": {
+    "benchmarks": true,
+    "global_budget": true,
+    "input_hashes": true,
+    "timing_definition": true
+  },
+  "reproduced_json_sha256": "3ce2b1b5614f17433b4478e6935354e6cedc26c9c391f8a3808523d515b7f68b",
+  "original_comparison_sha256": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
+  "frozen_source_commits": {
+    "original106": "beab3df93859fe83bd086f219f7113858e1f5404",
+    "recovery109": "def62d09ecc81fb712ef5d56a071b5c732192973"
+  },
+  "model_calls": 0,
+  "docker_calls": 0,
+  "candidate_execution": false,
+  "historical_inputs_modified": false
+}

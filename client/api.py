@@ -68,6 +68,10 @@ class Client:
     def history_get(self, session_id, after=0, limit=100):
         return self.rpc("history_get", session_id=session_id, after=after, limit=limit)
 
+    def plan_get(self, session_id, run_id):
+        self.check_server()
+        return self.rpc("plan_get", session_id=session_id, run_id=run_id)
+
     def event_batch(self, session_id, after=0):
         query = urllib.parse.urlencode({"session_id": session_id, "after": after})
         req = urllib.request.Request(self.server + "/v0/events?" + query,

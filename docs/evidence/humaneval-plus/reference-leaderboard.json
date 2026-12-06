@@ -1,0 +1,51 @@
+{
+  "snapshot_kind": "Selected published rows, not a full leaderboard archive or a local benchmark result",
+  "retrieved_at_utc": "2026-12-03T19:15:13Z",
+  "sources": {
+    "leaderboard": "https://evalplus.github.io/leaderboard.html",
+    "results": "https://evalplus.github.io/results.json"
+  },
+  "published_setup": {
+    "dataset": "HumanEval+",
+    "dataset_version": "0.1.10",
+    "task_count": 164,
+    "metric": "pass@1 (%)",
+    "decoding": "greedy",
+    "evalplus_package_version": null,
+    "package_version_note": "The retrieved leaderboard/results do not pin an EvalPlus package version for these individual rows"
+  },
+  "rows": [
+    {
+      "model_label": "GPT 4o (Aug 2024)",
+      "humaneval_pass_at_1_percent": 92.7,
+      "humaneval_plus_pass_at_1_percent": 87.2,
+      "prompted": true
+    },
+    {
+      "model_label": "Qwen2.5-Coder-32B-Instruct",
+      "humaneval_pass_at_1_percent": 92.1,
+      "humaneval_plus_pass_at_1_percent": 87.2,
+      "prompted": true
+    },
+    {
+      "model_label": "DeepSeek-V3 (Nov 2024)",
+      "humaneval_pass_at_1_percent": 91.5,
+      "humaneval_plus_pass_at_1_percent": 86.6,
+      "prompted": true
+    }
+  ],
+  "selection_note": "Representative GPT/Qwen/DeepSeek references; no claim of current SOTA or exhaustive coverage",
+  "local_comparison": {
+    "evalplus_version": "0.3.1",
+    "dataset_version": "v0.1.10",
+    "pilot_tasks": 20,
+    "seed": 42,
+    "modes": [
+      "one-shot",
+      "plan-execute"
+    ],
+    "actual_results_in_this_snapshot": null,
+    "ranking_comparable": false,
+    "reason": "Published full164 model-level results versus planned20-task one-shot/tool-agent pilot with different resource budgets and environment"
+  }
+}

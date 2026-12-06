@@ -68,7 +68,7 @@ retry для живого процесса. Серверный final/closed не
   [scope](current-validation/source-scope.json). Исходный frozen checker не заменён.
 - [MAIN client fix](current-validation/client-fix-validation.json): 330 tests,
   [scope](current-validation/client-fix-source-scope.json), включая 4 remote-events regressions.
-- Последняя [MAIN offline suite](current-validation/authorized200-offline.json):
+- Историческая [MAIN offline suite на этапе завершения кампании](current-validation/authorized200-offline.json):
   **336/336 PASS, 73.695 s**, failures/errors/skips 0, `2026-12-02T06:05:32Z`.
   Добавлены 6 authorization-adapter tests; source hashes сохранены в отчёте.
   Docker integration/live generation эта suite не запускала.

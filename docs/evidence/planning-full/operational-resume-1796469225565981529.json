@@ -1,0 +1,27 @@
+{
+  "captured_at_utc": "2026-12-05T11:13:45.565958+00:00",
+  "reason": "Resume unchanged authorized experiment after zero-call quiescent health check",
+  "previous_operator_stop": {
+    "reason": "Operator read-only SSH/proxy health review after intermittent incomplete RPCs; no result retry or source/profile change",
+    "requested_at_utc": "2026-12-04T21:58:00.213189+00:00",
+    "operator_owned": true
+  },
+  "journal_prefix_sha256": "9dfa341ed811861a217dc80fa3a05f49a4de86dbc99189f456454c0e28716115",
+  "native_started": 38,
+  "native_never_started": 250,
+  "next_slots": [
+    {
+      "mode": "plan-execute-v2",
+      "task": "HumanEval/54@1"
+    },
+    {
+      "mode": "plan-execute",
+      "task": "HumanEval/54@1"
+    }
+  ],
+  "source_commit": "beab3df93859fe83bd086f219f7113858e1f5404",
+  "settings_changed": false,
+  "budget_grants": 0,
+  "retried_started_slots": false,
+  "proxy_completion_probe_calls": 0
+}

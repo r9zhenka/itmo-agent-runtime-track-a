@@ -7,6 +7,24 @@ The application and offline tests use only Python's standard library.
 
 This is the standalone repository for Project A. Assignment: [Project A](https://github.com/deeppavlov/agentic-course-itmo/blob/main/projects/A-agent-runtime.md).
 
+## Structured-planning follow-up
+
+The separate, unmerged planning comparison has completed **HumanEval+: 328/328 attempts**
+(all 164 tasks, both policies). Strict success is **154/164 for plan-execute** and
+**146/164 for plan-execute-v2**; saved-code Plus PASS is 155 and 151 respectively.
+See the [HumanEval results and independent audits](docs/evidence/planning-full/monitor-he-complete.md).
+The [comparison report](docs/evidence/planning-recovery/comparison-report.md) includes
+the full task matrices, error classes, phase-separated timing and token tables;
+[reproduce the tables](docs/evidence/planning-recovery/comparison-reproduce.md) without a VM or API.
+
+The full BAF follow-up is **partial: 176/234 attempts**, with **58 never started**.
+After the VM restart, four new attempts and a separate metadata-only check received
+provider HTTP 503; the user also reported unavailable provider SSO. New generation
+is stopped. All prior outcomes and unknown-usage reserves are retained.
+See the [recovery status, budget, validation and evidence](docs/evidence/planning-recovery/README.md)
+and an [annotated real planning trace](docs/evidence/planning-recovery/trace-walkthrough.md).
+This follow-up is separate from the completed checkpoint-3 comparison below.
+
 ## Conversation history and checkpoint 3
 
 The desktop **History** button lists and opens saved conversations belonging to
@@ -16,9 +34,12 @@ service restarts; it does not resume commands or restore active sessions. See
 [history, identities and backup](docs/history.md). `make down` / Compose `down -v`
 deletes the history volume as well as traces.
 
-Preparation materials: [current architecture with SQLite](docs/cp3-architecture.md),
+Presentation: [9-slide PDF](docs/cp3-slides.pdf) / [offline HTML with notes](docs/cp3-slides.html).
+Use ←/→ to navigate and N for speaker notes.
+
+Preparation materials: [current architecture and profiles](docs/cp3-architecture.md),
 [10–15 minute defense guide](docs/cp3-defense.md),
-[35-question self-check](docs/cp3-self-check.md), and
+[40-question self-check](docs/cp3-self-check.md), and
 [local infrastructure evidence](docs/evidence/cp3-preparation/README.md).
 
 The [checkpoint-3 comparison](docs/cp3-report.md) is **complete: 351/351 live attempts**,
@@ -56,7 +77,12 @@ scopes: [Ubuntu evidence](docs/evidence/cp3/ubuntu/summary.json).
 Synthetic39/39 and recorded9/9 validate infrastructure, not live-model quality.
 The measured frozen `2d13990` CLI retains the old watch behavior; the later MAIN
 client guard and UI were tested separately and are not measured by this matrix.
-No new GitHub CI run or actual user GUI demonstration is claimed.
+Published MAIN `a31a1d0` passed [GitHub CI](https://github.com/r9zhenka/itmo-agent-runtime-track-a/actions/runs/46977010493): offline and isolated Docker acceptance.
+Historical HumanEval source `8b0a4bb` passed [493 local offline tests](docs/evidence/humaneval-plus/offline.json).
+Current structured-planning source passed [620 local offline tests in 88.787 s](docs/evidence/planning-v2/offline.json),
+with 102 source hashes recorded. The earlier core stage passed 573 tests; Docker
+and quality experiments have separate scopes below. Local checks do not establish
+a new GitHub CI result. Actual user GUI rehearsal remains separate.
 
 ## Historical checkpoint 1 and 2 evidence
 
@@ -134,6 +160,12 @@ not persist between operations. The remote exporter limits regular-file content
 to 256 MiB and entries to 4096. Deadlines survive an individual manager or harness
 loss, but timely removal depends on Docker and at least one control-plane service.
 See [hardening and failure boundaries](docs/hardening.md) and [ADRs](docs/adr/README.md).
+
+The opt-in [strict multiuser profile](docs/multiuser.md) adds dedicated Unix users,
+restricted SSH, a root mount broker and persistent tenant admission limits on the
+same Linux host. It requires a separate administrator installation; the legacy
+startup below does not enable it. The installed Ubuntu profile passed 37 SSH/FUSE acceptance checks; actual
+UIDs and systemd/container resource limits were also inspected. See [ADR0013](docs/adr/0013-multiuser-isolation.md).
 
 ## Start the server
 
@@ -231,6 +263,79 @@ Use `--request-id` on `connect` or `send` when retrying after a transport failur
 Reuse the same ID and payload; a conflicting payload is rejected. Automatic event
 reconnection never resubmits the user message.
 
+## External HumanEval+ experiment
+
+The completed [HumanEval+ pilot](docs/humaneval-report.md) evaluates 20 frozen
+tasks in two workflows with the same DeepSeek model: **one-shot 17/20 (85%)**,
+**plan-execute Harness 18/20 (90%)**. Official EvalPlus 0.3.1 tests run in isolated
+Docker. Known usage was 210,648 tokens; 390,000 remain reserved for unknown usage
+(admission charge 600,648 of 1,000,000). Failures stay in the denominator.
+
+Open the [raw archive and traces](docs/evidence/humaneval-plus/pilot/README.md),
+[independent audit](docs/evidence/humaneval-plus/audit-pilot-final.json), or
+[method and reproduction commands](docs/humaneval-plus.md). Archive audit needs
+no model access; saved candidates can be regraded with Docker without model calls.
+This optional pilot leaves the completed 351-run BAF campaign unchanged.
+The sample, call/tool budgets and infrastructure errors prevent a claim of agent
+superiority or a rank against published full-164 model scores.
+
+## Structured planning (opt-in)
+
+`HARNESS_POLICY=plan-execute-v2` adds a structured per-run plan: inspect the
+workspace, replace the plan with revision checks, execute, then close its steps
+before finalizing. Plan and conversation admission/completion are atomic in
+SQLite; restart archives interrupted work without executing it again. The
+existing policies remain available. See [behavior and limits](docs/structured-planning.md)
+and [ADR 0014](docs/adr/0014-structured-planning.md).
+
+The current [offline snapshot](docs/evidence/planning-v2/offline.json) passed
+**620 tests** in 88.787 s; the earlier core-stage run passed 573 tests. Separate
+[real Docker acceptance](docs/evidence/planning-v2/docker.json) passed **22/22**
+with fixed synthetic responses and zero live model calls. The
+[10-check guard/grader preflight](docs/evidence/planning-v2/guard-and-grader-final-preflight.json)
+additionally checks SIGKILL cleanup, delayed container creation and both policies
+with actual Docker grading. These checks establish implementation behavior;
+they do not measure model quality or replace the historical BAF/HumanEval results.
+
+[Live A/B report](docs/planning-v2-report.md): the targeted BAF comparison has
+completed **72/72 attempts** on 12 tasks × 3 repeats × 2 policies. Both policies
+have **36/36 checker PASS**; strict PASS is **35/36 versus 36/36**, solely because
+v1 timed out after saving correct code. This does not establish a code-quality
+improvement. V2 used more model calls and took longer. The separate **40/40 HumanEval+** comparison also completed: both policies
+have **19/20 base** and **18/20 plus/strict PASS**. Both share the same failures
+(132 reference semantics and 145 output limit); no code-quality gain was observed. Original caps remain **3M + 2M tokens**; total admission charge is
+**2,956,066 / 5,000,000**, including a 130,000-token BAF reservation;
+unknown usage retains reservations. See [archives and audits](docs/evidence/planning-v2/README.md)
+and [commands for inspection and a new experiment](docs/planning-v2-reproduce.md).
+
+To enable v2, set `HARNESS_POLICY=plan-execute-v2` in the server `.env`, then rebuild
+the full stack from this source so the manager and sandbox also have the new
+inspection tools:
+
+```bash
+docker compose up --build -d --wait
+```
+
+Use a live model for interactive v2 tasks (`LLM_MODE=live` with the existing
+server-side provider configuration). The bundled legacy replay recordings do
+not supply a v2 planning workflow. To verify v2 without paid model calls, use
+`make test-planning-docker` with the built sandbox image; it uses fixed synthetic
+responses. These instructions do not mean the new policy is already deployed.
+After measurement, [104 server-core tests also passed on Docker Python 3.12.10](docs/evidence/planning-v2/python312-core-retry.json),
+a subset of the 620-test suite, with zero errors or skips.
+
+The [full-coverage extension](docs/planning-full-experiment.md) **started on 4 December 2026**,
+with HumanEval+ followed by BAF. It preserves all pilot outcomes and adds 450 new
+attempts for full 164-task HumanEval+ and 39-task BAF coverage. Its 15M total
+allocation includes the 2,956,066 pilot charge, which retains the 130,000 unknown
+reservation; the initial native allowance is 12,043,934. Source is frozen at
+`beab3df93859fe83bd086f219f7113858e1f5404`, with 106 hashes in the
+[preregistration](docs/evidence/planning-full/preregistration.json).
+[Initial native/union audits and 20 guard checks](docs/evidence/planning-full/README.md)
+passed before paid admissions, with zero provider calls. This remains a separate
+multi-phase extension; no complete quality result is claimed, and native completion
+alone does not establish full-union completion.
+
 ## Tests and benchmarks
 
 ```bash
@@ -239,6 +344,7 @@ make test-ui      # CLI scenarios against the local HTTP test stack
 make test-infra   # Contracts, lifecycle, cancellation, timeout, configuration
 make test-docker  # REAL Docker checks; first build the images with Compose
 make test-b6-docker # REAL Docker grading: correct/incorrect code, timeout, isolation
+make test-planning-docker # REAL structured-plan lifecycle checks; synthetic model
 make baf-smoke   # Running Compose stack: nine simple tasks, B1.1–B9.1
 make baf         # Running Compose stack: all 39 tasks, one repeat
 make test-hardening # Real limits, export quotas and cleanup primitives
@@ -349,7 +455,8 @@ python3 -m scripts.benchmark --ssh-host YOUR_SSH_ALIAS \
 
 Choose a model permitted by the course and record its exact version, Intelligence
 Index and verification date before collecting quality results. The first pair's
-campaign is complete; comparative pair selection remains pending. Summarize raw
+campaign is complete; the three-policy comparison and plan-execute selection
+are documented in [the final CP3 report](docs/cp3-report.md). Summarize raw
 results with `python3 -m scripts.summarize_benchmark`; see
 [repeats, completeness and statistics](docs/performance.md#summarize-a-model-campaign).
 

@@ -1,0 +1,158 @@
+{
+  "backend": "restricted SSH + root broker + per-UID systemd workers + FUSE + Docker",
+  "live_model_calls": 0,
+  "complete": true,
+  "passed": true,
+  "checks": [
+    {
+      "check": "separate model service verified replay before requests",
+      "passed": true
+    },
+    {
+      "check": "ForceCommand rejects shell, secret read and arbitrary command",
+      "passed": true
+    },
+    {
+      "check": "ForceCommand rejects shell, secret read and arbitrary command",
+      "passed": true
+    },
+    {
+      "check": "unassigned reverse port rejected",
+      "passed": true
+    },
+    {
+      "check": "local forwarding to admin SSH denied",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "alice reads and writes own Fedora folder",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "alice sandbox assigned UID/GID and isolation",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "bob reads and writes own Fedora folder",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "bob sandbox assigned UID/GID and isolation",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice message",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice cancel",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice collect",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice release",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice history_get",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice event stream",
+      "passed": true
+    },
+    {
+      "check": "Bob denied Alice workspace",
+      "passed": true
+    },
+    {
+      "check": "public owner injection denied",
+      "passed": true
+    },
+    {
+      "check": "server path denied in strict mode",
+      "passed": true
+    },
+    {
+      "check": "history belongs to authenticated principal",
+      "passed": true
+    },
+    {
+      "check": "history belongs to authenticated principal",
+      "passed": true
+    },
+    {
+      "check": "Alice session quota enforced",
+      "passed": true
+    },
+    {
+      "check": "Bob remains usable under Alice quota",
+      "passed": true
+    },
+    {
+      "check": "second Alice mount cleanup",
+      "passed": true
+    },
+    {
+      "check": "release removes lease, FUSE and worker containers",
+      "passed": true
+    },
+    {
+      "check": "read-only lease cannot be escalated",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "read-only rejects real sandbox write",
+      "passed": true
+    },
+    {
+      "check": "read-only cleanup",
+      "passed": true
+    },
+    {
+      "check": "SSH process loss revokes and cleans mount",
+      "passed": true
+    },
+    {
+      "check": "replay provider only",
+      "passed": true
+    },
+    {
+      "check": "Bob survives Alice disconnect",
+      "passed": true
+    },
+    {
+      "check": "Bob cleanup",
+      "passed": true
+    },
+    {
+      "check": "all checks completed",
+      "passed": true
+    }
+  ],
+  "recorded_at": "2026-12-03T06:44:19.660742+00:00",
+  "implementation_commit": "febeeef"
+}

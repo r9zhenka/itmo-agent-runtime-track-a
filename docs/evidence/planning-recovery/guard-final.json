@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-06T08:04:03.557693+00:00",
+  "benchmark": "baf",
+  "manifest_fingerprint": "50025a821ef808b5fe1b9b1d02d67812c896fcc7d96fc1ad09b28e85e9444138",
+  "phase": "planning-recovery-ab-v1",
+  "purpose": "Actual recovery-phase manifest/guard/container lifecycle; no LLM quality claim",
+  "provider_calls": 0,
+  "candidate_execution": false,
+  "checks": [
+    {
+      "check": "fresh full ledger has zero native model admissions",
+      "passed": true
+    },
+    {
+      "check": "independent guard is alive for the full phase",
+      "passed": true
+    },
+    {
+      "check": "health-gated fixture dispatch works",
+      "passed": true
+    },
+    {
+      "check": "trusted sandbox command completed with exit zero",
+      "passed": true
+    },
+    {
+      "check": "trusted sandbox output is exact",
+      "passed": true
+    },
+    {
+      "check": "all owned preflight containers removed",
+      "passed": true
+    },
+    {
+      "check": "guard process exited after clean shutdown",
+      "passed": true
+    },
+    {
+      "check": "closed guard blocks callback before dispatch",
+      "passed": true
+    },
+    {
+      "check": "native ledger remains free of model calls and attempts",
+      "passed": true
+    },
+    {
+      "check": "measured source remains unchanged",
+      "passed": true
+    }
+  ],
+  "preflight_root": "/home/r9zhenka/Desktop/ai talent hub/agentic_course/.planning-recovery/.runtime/full-guard-preflight-41e790764c8b4aafb191e6d0086864a3",
+  "passed": true
+}

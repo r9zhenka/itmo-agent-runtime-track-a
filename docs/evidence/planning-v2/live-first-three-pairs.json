@@ -1,0 +1,137 @@
+{
+  "observed_at_utc": "2026-12-03T23:02:20.290487+00:00",
+  "scope": "Read-only early descriptive observation, not final comparison or causal evidence",
+  "journal_prefix_bytes": 56122,
+  "journal_prefix_sha256": "f2526bcf4539657bc9067dfb29886638d3c746952c8f17cc2ef75a1329951c1b",
+  "manifest_fingerprint": "3d03b1270990dd23582f9df5c898fbeb29983b96fc00d4d00088dd981c641c75",
+  "frozen_source_count": 102,
+  "source_mismatches": [],
+  "finished_records": 6,
+  "matched_keys": [
+    "B7.3@1",
+    "B7.3@2",
+    "B7.3@3"
+  ],
+  "matched_totals": {
+    "plan-execute": {
+      "matched_attempts": 3,
+      "reported_tokens": 35915,
+      "duration_ms_sum": 152809.929
+    },
+    "plan-execute-v2": {
+      "matched_attempts": 3,
+      "reported_tokens": 104675,
+      "duration_ms_sum": 254686.072
+    }
+  },
+  "rows": [
+    {
+      "handle": "fb8cb24dda154d2ca14a15e4e267b7ab",
+      "mode": "plan-execute",
+      "key": "B7.3@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 62109.432,
+      "model_calls": 6,
+      "tool_calls": 5,
+      "reported_tokens": 15303,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "6f443c18c51d46769c7a012f5f9ab2ed",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@1",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 126167.23,
+      "model_calls": 12,
+      "tool_calls": 12,
+      "reported_tokens": 56491,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": [
+        {
+          "name": null,
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        },
+        {
+          "name": null,
+          "error": {
+            "kind": "validation",
+            "message": "The first plan must contain only pending/in_progress steps",
+            "retryable": false
+          }
+        }
+      ]
+    },
+    {
+      "handle": "b8cfff33736549119547095906e58a7b",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 71039.981,
+      "model_calls": 7,
+      "tool_calls": 7,
+      "reported_tokens": 24320,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "453d6587243649d28a89813be79c5973",
+      "mode": "plan-execute",
+      "key": "B7.3@2",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 42968.563,
+      "model_calls": 4,
+      "tool_calls": 4,
+      "reported_tokens": 8407,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "72fb2c767baa4df699f6262637cf4488",
+      "mode": "plan-execute",
+      "key": "B7.3@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 47731.934,
+      "model_calls": 5,
+      "tool_calls": 5,
+      "reported_tokens": 12205,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": []
+    },
+    {
+      "handle": "cf30581d80124206ab0a6fa17a3f7603",
+      "mode": "plan-execute-v2",
+      "key": "B7.3@3",
+      "generation_success": true,
+      "cleanup_ok": true,
+      "error_kind": null,
+      "duration_ms": 57478.861,
+      "model_calls": 7,
+      "tool_calls": 8,
+      "reported_tokens": 23864,
+      "checker_passed": true,
+      "candidate_sha256": "c09737d6d4bcc1226f0d566dd669d43b9cf88e56be96470e90f8d8dcb9da684c",
+      "recoverable_tool_errors": []
+    }
+  ],
+  "operations_performed": "Data reads and this evidence JSON only; no provider calls, no replay, no process or source mutations"
+}

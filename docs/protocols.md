@@ -40,13 +40,21 @@ See `contracts/harness-sandbox.v0.schema.json`.
 
 | Operation | Fields | Behavior |
 |---|---|---|
-| `provision` | `session_id`, `workspace`, `mode` | Validate and reserve the mount; no idle container |
+| `provision` | `session_id`, `workspace`, `mode`, optional internal `owner` | Validate and reserve the mount; no idle container |
 | `start` | Same fields as `exec` | Accept asynchronously; return `operation_id`, `accepted: true`, initial `after` cursor |
 | `events` | `session_id`, `after` | Long-poll an ordered batch of operation events |
 | `exec` | `session_id`, `operation_id`, `tool`, `arguments`, `timeout_s` | Run a disposable container; return one final result |
 | `collect` | `session_id` | Operation result metadata, omitting output bodies |
 | `cancel` | `session_id` | Mark terminal and force-remove the active container |
 | `release` | `session_id` | Cancel, wait for cleanup, release the workspace reservation |
+
+In strict `MULTIUSER_MODE=1`, `provision.owner` is required by the manager and
+comes from the authenticated gateway through the harness. Public requests cannot
+supply it. `workspace` must be an opaque broker-issued `remote-<32hex>` identifier;
+a trusted root-owned lease binds owner, mode and execution UID/GID. The public
+field name is unchanged; arbitrary server paths are forbidden. Foreign/mismatched
+or unavailable leases fail with the same safe `transport`/503 response; public
+foreign session/history/event access is 403. See [multiuser](multiuser.md).
 
 `exec` responses follow `contracts/sandbox-result.v0.schema.json`. They include
 stdout, stderr, exit code, an optional error, truncation flag and duration. Output

@@ -1,0 +1,34 @@
+{
+  "pass": true,
+  "validation_scope": "Independent data-only inspection of the completed real-Docker report; not a second execution",
+  "report_sha256": "893a275ab7b9fa1c355aa69c09bc32a798c8e6f008547734ad02e88a3ce76149",
+  "checks_validated": 16,
+  "observed_identities": {
+    "alice": {
+      "uid": 20001,
+      "gid": 20001,
+      "marker": "alice-private",
+      "written": "written-by-20001"
+    },
+    "bob": {
+      "uid": 20002,
+      "gid": 20002,
+      "marker": "bob-private",
+      "written": "written-by-20002"
+    }
+  },
+  "source_sha256": {
+    "scripts/check_tenant_docker.py": "811a5b2a259e3eecd959447bb3857e631eee436a16a5abe047fa1574d21c1e39",
+    "runtime/__init__.py": "5dd3d76b9854103c8f582a6cb6e13430950b14db1fd74940e66a5da8af1b54d6",
+    "runtime/common.py": "f7dd3a0614f7c225c1ace11f9014feb8497ffe77c862aad0113f2982974f0696",
+    "runtime/contracts.py": "761bad03a1b737d35dec62d5f9bd699b34aa0f2cba887a9d4a7213af54c303bb",
+    "runtime/docker_engine.py": "fc4890cd09e2c54070b9666c13b208293c800d7a50fe94ece105786d79f9e25a",
+    "runtime/mount_lease.py": "7b63a63cf54aaf7402d8fd35b24bf50bed719fb98b9f25e06faff194b021dc76",
+    "runtime/sandbox_manager.py": "871eb3d73f6ed1eb9a7073279eabdb57ff30bf1ceded4f5c3427e8e4fc13a566",
+    "runtime/sandbox_watchdog.py": "0409f87ac078e8a6fc22f83eb7696d1b8f232c7a1e1e610482950fd0c1f7a0b7"
+  },
+  "docker_version": "29.9.3",
+  "image_id": "sha256:e56f775ec30576784b8ceb54bfb91844edb1b5205196c7e4ad43ce3249405dc2",
+  "live_model_calls": 0,
+  "fuse_proven": false
+}

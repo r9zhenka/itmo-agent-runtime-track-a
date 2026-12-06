@@ -1,0 +1,286 @@
+{
+  "captured_at_utc": "2026-12-04T09:08:05.840238+00:00",
+  "baf_inputs_checked": 39,
+  "humaneval_inputs_checked": 164,
+  "both_policies_validated": true,
+  "source_unchanged": true,
+  "source_files": 106,
+  "fixtures_only": true,
+  "candidate_code_executed": false,
+  "provider_calls": 0,
+  "baf_details": [
+    {
+      "task": "B1.1",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 183,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B1.2",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 20712,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B1.3",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 20712,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B2.1",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 225,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B2.2",
+      "fixture_files": 200,
+      "snapshot_files": 200,
+      "snapshot_bytes": 18795,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B2.3",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 366,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B3.1",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 216,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B3.2",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 150,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B3.3",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 136,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B4.1",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 174,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B4.2",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 507,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B4.3",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 87,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B5.1",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 211,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B5.2",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 1377,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B5.3",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 125,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B6.1",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 1313,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B6.2",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 1733,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B6.3",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 1793,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B7.1",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 1106,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B7.2",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 2817,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B7.3",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 3368,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B8.1",
+      "fixture_files": 7,
+      "snapshot_files": 7,
+      "snapshot_bytes": 1714,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B8.2",
+      "fixture_files": 11,
+      "snapshot_files": 11,
+      "snapshot_bytes": 4004,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B8.3",
+      "fixture_files": 5,
+      "snapshot_files": 5,
+      "snapshot_bytes": 2982,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B1.4",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 297,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B2.4",
+      "fixture_files": 4,
+      "snapshot_files": 4,
+      "snapshot_bytes": 516,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B3.4",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 229,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B4.4",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 200,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B5.4",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 313,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B6.4",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 1093,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B7.4",
+      "fixture_files": 1,
+      "snapshot_files": 1,
+      "snapshot_bytes": 409,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B8.4",
+      "fixture_files": 3,
+      "snapshot_files": 3,
+      "snapshot_bytes": 327,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B9.1",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 449,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B9.2",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 782,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "B9.3",
+      "fixture_files": 2,
+      "snapshot_files": 2,
+      "snapshot_bytes": 536,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "C1",
+      "fixture_files": 5,
+      "snapshot_files": 5,
+      "snapshot_bytes": 1191,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "C2",
+      "fixture_files": 6,
+      "snapshot_files": 6,
+      "snapshot_bytes": 735,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "C3",
+      "fixture_files": 5,
+      "snapshot_files": 5,
+      "snapshot_bytes": 1602,
+      "fixture_python_executed": false
+    },
+    {
+      "task": "C4",
+      "fixture_files": 5,
+      "snapshot_files": 5,
+      "snapshot_bytes": 1518,
+      "fixture_python_executed": false
+    }
+  ]
+}

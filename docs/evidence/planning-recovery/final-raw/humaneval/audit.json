@@ -1,0 +1,142 @@
+{
+  "artifacts": {
+    "decoded_bytes": 290610,
+    "files": 372,
+    "observations_checked": 288
+  },
+  "auditor": "independent-stdlib-planning-full-ab-v1",
+  "auditor_code_sha256": "21b494253ecf35c67da3182a4690cf08e9d40ac29e782dd52c7cd67c737ca1a6",
+  "benchmark": "humaneval",
+  "budget": {
+    "budget_grants": 0,
+    "charged_tokens": 4825701,
+    "granted_tokens": 0,
+    "held_tokens": 520000,
+    "initial_token_budget": 5389782,
+    "known_tokens": 4305701,
+    "model_calls_started": 1693,
+    "token_budget": 5389782,
+    "unknown_calls": 4,
+    "within_cap": true
+  },
+  "budget_grants": [],
+  "candidate_execution": false,
+  "captured_at_utc": "2026-12-06T08:14:09.231651+00:00",
+  "cohort": {
+    "full_task_keys": 164,
+    "native_task_keys": 144,
+    "reuse_content_verified": false,
+    "reused_task_keys": 20,
+    "scope": "Native journal only; referenced older phases require an independent union audit"
+  },
+  "complete": true,
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "finished": 288,
+  "graded": 288,
+  "journal_mutated": false,
+  "limitations": [
+    "Process restarts are not journal events; process-level no-resume attestation is unavailable.",
+    "Missing responses do not erase known usage or held reservations. A complete-zero settlement without response may reflect a proven-unsent bridge failure; this data alone cannot prove why.",
+    "Artifact hashing validates saved data, not correctness or a fresh independent grader execution.",
+    "Admission reservations are not authoritative provider billing.",
+    "Budget approval references are operator assertions with immutable hashes, not cryptographic proof of user authorization.",
+    "Reuse declarations preserve old charges; this native audit does not attest referenced old phase contents or source comparability."
+  ],
+  "manifest_file_sha256": "8230793f5c7bd2c3b11bcdc8ae838e068b891da42e287268b7de2417e70d7707",
+  "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "modes": {
+    "plan-execute": {
+      "charged_tokens": 1593182,
+      "checker_passed": 137,
+      "duration_N": 144,
+      "finished": 144,
+      "graded": 144,
+      "held_tokens": 130000,
+      "median_duration_ms": 43598.055,
+      "model_calls": 760,
+      "p95_duration_ms": 100582.95,
+      "pass_fraction_planned_lower": 0.9444444444444444,
+      "pass_fraction_planned_upper": 0.9444444444444444,
+      "passed": 136,
+      "planned": 144,
+      "reported_tokens": 1463182,
+      "started": 144,
+      "strict_passed": 136,
+      "unknown_calls": 1,
+      "unresolved": 0,
+      "wilson_95": [
+        0.8942089304282713,
+        0.9715833921112514
+      ]
+    },
+    "plan-execute-v2": {
+      "charged_tokens": 3232519,
+      "checker_passed": 133,
+      "duration_N": 144,
+      "finished": 144,
+      "graded": 144,
+      "held_tokens": 390000,
+      "median_duration_ms": 50420.935,
+      "model_calls": 933,
+      "p95_duration_ms": 109844.164,
+      "pass_fraction_planned_lower": 0.8888888888888888,
+      "pass_fraction_planned_upper": 0.8888888888888888,
+      "passed": 128,
+      "planned": 144,
+      "reported_tokens": 2842519,
+      "started": 144,
+      "strict_passed": 128,
+      "unknown_calls": 3,
+      "unresolved": 0,
+      "wilson_95": [
+        0.8271276693230506,
+        0.9304406128990318
+      ]
+    }
+  },
+  "never_started": [],
+  "paid_calls_by_auditor": 0,
+  "phase": "planning-full-ab-v1",
+  "planned_solutions": 288,
+  "snapshot": {
+    "bytes": 2229968,
+    "complete_prefix_sha256": "b9d47fd0b0f3132b777a18ce74e9ed6cc5b80fb4337b1ea211ef5e1d6d2e9b49",
+    "events": 4250,
+    "incomplete_tail_bytes": 0,
+    "last_event_fingerprint": "00f9c3d18b11cb3355d20580a09f4109f91b7fdf5934ff88e8506ad9b0abb40b",
+    "sha256": "b9d47fd0b0f3132b777a18ce74e9ed6cc5b80fb4337b1ea211ef5e1d6d2e9b49"
+  },
+  "source": {
+    "checked": true,
+    "inventory_checked": true,
+    "manifest_files": 106
+  },
+  "started": 288,
+  "summary": {
+    "aligned_with_snapshot": true,
+    "differences": [],
+    "present": true,
+    "sha256": "125e58d228d846b871448640b8d2e09de46b95d20c29fce8ce3a710857dea7e4"
+  },
+  "transcripts": {
+    "complete_usage_without_response_tickets": [
+      "9e5a85f25b8b4b0a84a4011d4edcec71"
+    ],
+    "missing_request_tickets": [],
+    "requests_checked": 1693,
+    "response_absent_tickets": [
+      "a16c74bfea9646eaaca850fa64770a0c",
+      "541c3b5b48dd4c4c868b2261392da0bf",
+      "6c15ed090a0b4e57b5e5e8d35b2f5d24",
+      "c2b4c0df255d40b58e9631aab7b71344",
+      "9e5a85f25b8b4b0a84a4011d4edcec71"
+    ],
+    "response_usage_differences": [],
+    "responses_ahead_of_snapshot": [],
+    "responses_checked": 1688
+  },
+  "unfinished_handles": [],
+  "unsettled_tickets": [],
+  "valid_journal_prefix": true
+}

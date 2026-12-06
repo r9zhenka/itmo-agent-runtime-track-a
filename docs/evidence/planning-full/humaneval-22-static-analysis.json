@@ -1,0 +1,160 @@
+{
+  "analysis": "humaneval-22-static-v1",
+  "captured_at_utc": "2026-12-05T12:47:36.500064+00:00",
+  "scope": "Two completed native slots only; static data inspection, no checker rerun or feedback",
+  "task_id": "HumanEval/22",
+  "key": "HumanEval/22@1",
+  "phase": "planning-full-ab-v1",
+  "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+  "manifest_file_sha256": "8230793f5c7bd2c3b11bcdc8ae838e068b891da42e287268b7de2417e70d7707",
+  "source_fingerprint": "02d00ab7565c7b0ad1ac68f80e913714432baa11190133104b82741d0ff29542",
+  "summary_snapshot_sha256": "dadf81c0b237aabb59894e3ec52a4a7dd5b7dbd50a6d821be35b501a8c55cc8e",
+  "journal_complete_prefix_sha256": "5200a47cc2e1790ce8f5009036671f49a4c24cafed48182e06dfa262fd241f8b",
+  "journal_captured_events": 2013,
+  "dataset_path": "results/planning-full/data/HumanEvalPlus-v0.1.10.jsonl",
+  "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+  "task_line_sha256": "51f61cbd1c0762ac4dcb87fb8333ed6fe0abdecc3008161c5ffafbd33d832d53",
+  "prompt_sha256": "b7bde40423debe285816bdcee858624a7ded823a414e8cf0e71d1185fc6cdb32",
+  "canonical_solution_sha256": "faa55722f8aab20d7677ebdfc5995f82a61c4397347f5b1dc0bee1d8913b6bb8",
+  "base_input_count": 3,
+  "plus_input_count": 953,
+  "candidate_sources_identical": true,
+  "observations": [
+    {
+      "mode": "plan-execute",
+      "handle": "d503566763344b96b8cde29ae90d132b",
+      "session_id": "4c1f1d61554d47d58f0e5c9900bf5c5e",
+      "run_id": "0e317262a6ee4934a3648b6b72839120",
+      "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+      "source_sha256": "7e8683c749a91d9cb6cab7ad005a604a5a1491ef612715ff2fa464ad58cbc603",
+      "bundle": {
+        "bytes": 500,
+        "path": "960656ceb36bea976724c601dd2cd1bafd18f49ef10e9a1da5a37ce60d9ee7a1.json",
+        "sha256": "960656ceb36bea976724c601dd2cd1bafd18f49ef10e9a1da5a37ce60d9ee7a1"
+      },
+      "generation_success": true,
+      "cleanup_ok": true,
+      "outcome": "success",
+      "model_calls": 5,
+      "tool_calls": 5,
+      "duration_ms": 41651.223,
+      "known_tokens_from_terminal": 8337,
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "checker": "evalplus",
+        "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "duration_ms": 4035.564,
+        "error": null,
+        "image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+        "pass": false,
+        "passed": false,
+        "plus_checked": 953,
+        "plus_expected": 953,
+        "plus_pass": false,
+        "plus_status": "fail",
+        "source_sha256": "7e8683c749a91d9cb6cab7ad005a604a5a1491ef612715ff2fa464ad58cbc603",
+        "task_id": "HumanEval/22"
+      },
+      "events_sha256": "d5b673f2e4d6ab1f9d47603b4dc677f9bcce04d7b8672ceba799664d074fed88",
+      "terminal_seq": 17,
+      "solution_finished_seq": 1954,
+      "solution_finished_event_fingerprint": "ef04181a144c9c9481904d31194df1895f09093d222aab88e786ee178379b563",
+      "grade_finished_seq": 1955,
+      "grade_finished_event_fingerprint": "1265a5d32c3e3e2b74e0d0c68226dab5e5d09cb2eab7438b51a21633bd185e54"
+    },
+    {
+      "mode": "plan-execute-v2",
+      "handle": "7837ba500e8d4ab3ba7502e2d3289ce5",
+      "session_id": "f82e400e3a66455da3a216f4d9a1fee5",
+      "run_id": "07bb243d95e742469090a550c1a79a12",
+      "manifest_fingerprint": "85bb86e379b1bfea21afc0147f763575563a3aa64b0503cc043da6a04e887963",
+      "source_sha256": "7e8683c749a91d9cb6cab7ad005a604a5a1491ef612715ff2fa464ad58cbc603",
+      "bundle": {
+        "bytes": 500,
+        "path": "960656ceb36bea976724c601dd2cd1bafd18f49ef10e9a1da5a37ce60d9ee7a1.json",
+        "sha256": "960656ceb36bea976724c601dd2cd1bafd18f49ef10e9a1da5a37ce60d9ee7a1"
+      },
+      "generation_success": true,
+      "cleanup_ok": true,
+      "outcome": "success",
+      "model_calls": 6,
+      "tool_calls": 6,
+      "duration_ms": 41137.131,
+      "known_tokens_from_terminal": 14616,
+      "grade": {
+        "base_checked": 3,
+        "base_expected": 3,
+        "base_pass": true,
+        "base_status": "pass",
+        "checker": "evalplus",
+        "dataset_sha256": "42526ec0e7d5f3ee0b06d6ced98f8c8bae3d76519151bfb3d36f79010645bd7f",
+        "duration_ms": 4339.088,
+        "error": null,
+        "image_id": "sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4",
+        "pass": false,
+        "passed": false,
+        "plus_checked": 953,
+        "plus_expected": 953,
+        "plus_pass": false,
+        "plus_status": "fail",
+        "source_sha256": "7e8683c749a91d9cb6cab7ad005a604a5a1491ef612715ff2fa464ad58cbc603",
+        "task_id": "HumanEval/22"
+      },
+      "events_sha256": "bf4b791ab16b664652f85917f375403826399c5756a09a680dd23617e54e4019",
+      "terminal_seq": 24,
+      "solution_finished_seq": 1969,
+      "solution_finished_event_fingerprint": "3d0870d8b859a01409edd783f2f3d52ab231290af7defd10541a44f219af404c",
+      "grade_finished_seq": 1970,
+      "grade_finished_event_fingerprint": "a66e31cb1195140a21c368c590b275b11ca3c72b4d4d6c01170dc1e070d917a9"
+    }
+  ],
+  "inferred_counterexample": {
+    "plus_input_index_zero_based": 2,
+    "plus_input_index_one_based": 3,
+    "arguments": [
+      [
+        true,
+        false,
+        null,
+        0,
+        -10,
+        "test",
+        [],
+        {},
+        3.14
+      ]
+    ],
+    "candidate_outputs_inferred": {
+      "plan-execute": [
+        true,
+        false,
+        0,
+        -10
+      ],
+      "plan-execute-v2": [
+        true,
+        false,
+        0,
+        -10
+      ]
+    },
+    "canonical_output_inferred": [
+      0,
+      -10
+    ],
+    "inference_basis": "Both use isinstance(value,int), accepting bool subclasses; canonical uses exact type(x)==int",
+    "individually_executed": false,
+    "official_per_input_flags_archived": false,
+    "base_inputs_contain_boolean_values": false
+  },
+  "candidate_execution": false,
+  "reference_execution": false,
+  "checker_calls": 0,
+  "model_calls_by_analyst": 0,
+  "generator_feedback_sent": false,
+  "raw_mutations": false,
+  "source_mutations": false
+}

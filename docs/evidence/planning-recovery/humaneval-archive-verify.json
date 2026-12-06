@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "kind": "humaneval",
+  "complete": true,
+  "export_receipt_sha256": "f0f188d3163e133dd338a23369f2c0047dac63426813b73794442b1427b93413",
+  "files": 4962,
+  "bytes": 26742918,
+  "candidate_execution": false,
+  "paid_calls": 0,
+  "docker_calls": 0,
+  "scope": "Portable internal byte/receipt consistency; authenticity comes from externally committed receipt hashes, not this verifier"
+}
