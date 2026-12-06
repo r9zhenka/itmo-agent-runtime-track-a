@@ -1,0 +1,81 @@
+{
+  "copied_at_utc": "2026-12-06T08:08:31.724492+00:00",
+  "origin": "Immutable original .planning-full results/evidence epoch; no old result modifications",
+  "purpose": "Preserve completed HE328 evidence and historical BAF stop100 observations in the recovery report branch",
+  "files": {
+    "monitor-he-complete.md": {
+      "sha256": "3824457d87fc6b42b5dbc33dc1b39c65a578d427bd6f131257cf66a551b4c726",
+      "bytes": 6435
+    },
+    "monitor-he-complete-audit.json": {
+      "sha256": "c93ce44c18ce842427ec69f41445bfb994e274035e3d22b5674a7e0ca61f3266",
+      "bytes": 4854
+    },
+    "monitor-he-complete-union.json": {
+      "sha256": "c9636bb55e5b4bd75173084de1e6aaad6b58dcf8b8f5563ce54256f22b227ce2",
+      "bytes": 18665
+    },
+    "monitor-he-complete-observation.json": {
+      "sha256": "a9d7710c98ae0c631b3d009442ef85c75368ea58391c949ae604f8c193c0d978",
+      "bytes": 11114
+    },
+    "monitor-baf-stop-100-audit.json": {
+      "sha256": "9f300ffc8b9b3c53c7995c6a433cacc09c772928df37ed3e071b9feb3a6cb264",
+      "bytes": 8661
+    },
+    "monitor-stop-38.md": {
+      "sha256": "cc7c5fbe621643506527c96d4d26eee738414191cb88310422d8594f7eb5c7ac",
+      "bytes": 1610
+    },
+    "monitor-stop-38-audit.json": {
+      "sha256": "1e6747283919965e30e924b500c6d299546c72cf5fe58acdfd00821dbc41b4d1",
+      "bytes": 23576
+    },
+    "stop-38-full-union.json": {
+      "sha256": "81219dcb0356cd928bd666e3162b00c87963035d142e6784879c161faaced968",
+      "bytes": 39345
+    },
+    "operational-gap-prefix.json": {
+      "sha256": "ee7ed5209c2cea8da3820b317ca0308bc04affaf40345a01a9497fc4912907d9",
+      "bytes": 1011
+    },
+    "operational-proxy-inspection.json": {
+      "sha256": "e2fecb6565d7485af67fc98a064a3e8402bbc9993c258cfac6094b9129b81b78",
+      "bytes": 1474
+    },
+    "operational-quiescent-check.json": {
+      "sha256": "3f88f9a1e1c56949aba5267682868166d8ff60ae63367822e28ab24d651e6aaa",
+      "bytes": 625
+    },
+    "operational-resume-1796469225565981529.json": {
+      "sha256": "b4aa3c8938663dfd21857e28d801e66ac41cf6f3828035c7edb084cffcbba2d0",
+      "bytes": 920
+    },
+    "operational-baf-stop-100-diagnosis.json": {
+      "sha256": "b746f893b076f2814d25c684bef93bf5b9b2f44ce2c1ad740f2a428b3645b1a0",
+      "bytes": 1055
+    },
+    "humaneval-22-static-analysis.md": {
+      "sha256": "e6787c067fe431cd336841e29eb51a7c45bdb7c9cadb870d7ab082928f0425ba",
+      "bytes": 3500
+    },
+    "humaneval-22-static-analysis.json": {
+      "sha256": "cbbef5c48e3306b7d380da0ef4302604e3ed714bfaf6a9306ef362b006c54854",
+      "bytes": 6257
+    },
+    "humaneval-91-static-analysis.md": {
+      "sha256": "cc55982db214688081642232f644eb7d3bb38c351bde6dab0fbdd005d4135bc6",
+      "bytes": 4218
+    },
+    "humaneval-91-static-analysis.json": {
+      "sha256": "e143b56bb175aac1d13465159b581e5d321827bf1f4ff57fe1f5d9d4a254853d",
+      "bytes": 5166
+    },
+    "timing-definition.md": {
+      "sha256": "54f9cfa902ce32ba1c92769f290474642f5aadb9b487fa7ed3d451052a02accd",
+      "bytes": 2632
+    }
+  },
+  "provider_calls": 0,
+  "candidate_execution": false
+}

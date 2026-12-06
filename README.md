@@ -7,6 +7,24 @@ The application and offline tests use only Python's standard library.
 
 This is the standalone repository for Project A. Assignment: [Project A](https://github.com/deeppavlov/agentic-course-itmo/blob/main/projects/A-agent-runtime.md).
 
+## Structured-planning follow-up
+
+The separate, unmerged planning comparison has completed **HumanEval+: 328/328 attempts**
+(all 164 tasks, both policies). Strict success is **154/164 for plan-execute** and
+**146/164 for plan-execute-v2**; saved-code Plus PASS is 155 and 151 respectively.
+See the [HumanEval results and independent audits](docs/evidence/planning-full/monitor-he-complete.md).
+The [comparison report](docs/evidence/planning-recovery/comparison-report.md) includes
+the full task matrices, error classes, phase-separated timing and token tables;
+[reproduce the tables](docs/evidence/planning-recovery/comparison-reproduce.md) without a VM or API.
+
+The full BAF follow-up is **partial: 176/234 attempts**, with **58 never started**.
+After the VM restart, four new attempts and a separate metadata-only check received
+provider HTTP 503; the user also reported unavailable provider SSO. New generation
+is stopped. All prior outcomes and unknown-usage reserves are retained.
+See the [recovery status, budget, validation and evidence](docs/evidence/planning-recovery/README.md)
+and an [annotated real planning trace](docs/evidence/planning-recovery/trace-walkthrough.md).
+This follow-up is separate from the completed checkpoint-3 comparison below.
+
 ## Conversation history and checkpoint 3
 
 The desktop **History** button lists and opens saved conversations belonging to

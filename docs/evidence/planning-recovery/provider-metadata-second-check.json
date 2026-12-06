@@ -1,0 +1,12 @@
+{
+  "operation": "authenticated-model-metadata-GET",
+  "completion_calls": 0,
+  "endpoint_or_credentials_returned": false,
+  "http_status": 503,
+  "body_format": "json",
+  "expected_model_present": false,
+  "fixed_error_hints": [
+    "service_unavailable"
+  ],
+  "checked_at_utc": "2026-12-06T08:11:18.277909+00:00"
+}

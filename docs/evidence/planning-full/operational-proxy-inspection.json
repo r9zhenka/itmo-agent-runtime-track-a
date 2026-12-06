@@ -1,0 +1,47 @@
+{
+  "captured_at_utc": "2026-12-04T22:02:33.807896+00:00",
+  "purpose": "Read-only operational inspection after incomplete RPC cluster",
+  "observation": {
+    "container": {
+      "id": "17c0283ddc7b3e84b9c797f4c936932b861757d05ac86737917180e2a73b6698",
+      "image": "sha256:c4f56026ed7fe2226c18a7bf54b2fb72e7691f30bb1f259226140b2cbeb159d7",
+      "running": true,
+      "status": "running",
+      "started_at": "2026-12-02T08:34:16.280187233Z",
+      "restart_count": 0,
+      "project": "project-a-cp1",
+      "service": "llm-proxy"
+    },
+    "exec_ids_observed": 1,
+    "exec_scan_truncated": false,
+    "completed_execs": 0,
+    "active_execs": [
+      {
+        "exec_id": "8f32baff291242d5b4d051a82fcd9d9d67c9d7a4b88486116bf54ad0dfa2fcec",
+        "pid": 3592042,
+        "running": true,
+        "entrypoint": "python3",
+        "matches_benchmark_bridge_program": true,
+        "program_sha256": "f7d57d562bee5fc11ea57328b08c27ac196b738246ec80f9ffc04cbe8e94256c"
+      }
+    ],
+    "targeted_process_metadata": [
+      {
+        "pid": 3592042,
+        "ppid": 1296595,
+        "elapsed_seconds": 1,
+        "comm": "python3"
+      }
+    ],
+    "nonsecret_timeout_whitelist": {
+      "LLM_TIMEOUT_seconds": 90
+    },
+    "container_changes": false,
+    "provider_completion_calls": 0
+  },
+  "proxy_metadata_matches_frozen": true,
+  "provider_completion_calls": 0,
+  "secrets_returned": false,
+  "processes_killed": false,
+  "limits_or_profiles_changed": false
+}

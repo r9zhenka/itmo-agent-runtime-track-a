@@ -1,0 +1,29 @@
+{
+  "preregistered_at_utc": "2026-12-06T08:04:54.527000+00:00",
+  "source_commit": "def62d09ecc81fb712ef5d56a071b5c732192973",
+  "source_fingerprint": "72fe69444c288019d5c148c7bd03b2e76824064585a70b92fecf31758e5c4885",
+  "manifest_fingerprint": "50025a821ef808b5fe1b9b1d02d67812c896fcc7d96fc1ad09b28e85e9444138",
+  "manifest_sha256": "920963cc64ff6fbf18e9c8cdeec908971f7621dfdb0d78f2a2e8a088d190cc19",
+  "evidence_sha256": {
+    "docs/evidence/planning-recovery/source-comparison-final.json": "e8ceebcfebd8bdfe4456f3be3598c7eb691b1a42dc6e748dce2d415de4144a21",
+    "docs/evidence/planning-recovery/vm-transition-final.json": "7cea114e419bb5d1e21d0729dda7694316db3f45a5c9a036c7f0c517d8d0ec1f",
+    "docs/evidence/planning-recovery/guard-final.json": "ba0b9e4474b7062eb6fcb0200dee27e9abfbbe82e61f7d2c451d19077f34db11",
+    "docs/evidence/planning-recovery/initial-native-final.json": "66429131b1c8bcca52e9342d50fa0f3236665cddf01afb892a9fb30ab0d8a015",
+    "docs/evidence/planning-recovery/initial-union-final.json": "7505fb66e8fc3c958afd285532e8a8082b31256426b8f9ee3d953d6155d9fbfd"
+  },
+  "native_slots": 62,
+  "historical_slots": 172,
+  "historical_charge": 4515350,
+  "native_cap": 4484650,
+  "baf_total_cap": 9000000,
+  "global_cap": 15000000,
+  "already_charged_all_experiments": 9951269,
+  "grants": 0,
+  "reruns": 0,
+  "batch_size": 2,
+  "parallelism": 1,
+  "generation_calls_at_registration": 0,
+  "provider_route": "Prior epoch had unauthenticated HEAD HTTP405; current route not tested with a completion before admission. First completion will be normally metered.",
+  "timing_limitation": "Pilot, original stopped phase, and recovery epoch must be reported separately; no infrastructure-invariance claim",
+  "generation_runtime_and_checkers": "unchanged; 104 pre-existing execution files byte-identical; only phase guard dispatch, schedule and summary denominators extended"
+}

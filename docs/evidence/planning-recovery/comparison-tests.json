@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-12-06T08:20:29.357090+00:00",
+  "tests": 9,
+  "passed": true,
+  "failures": 0,
+  "scope": "Data-only descriptive comparison regressions; no runtime, Docker, model, candidate or grader execution; not a full product suite.",
+  "helper_sha256": "ebd6ab2a376d98a0d806879c954d69304f3d2c97e9284e3a73639894432ccbdf",
+  "test_sha256": "21bf69929d1df6bec47229b58a79295bae6bc63b1996a74ac7c99e9a156d664a",
+  "paid_calls": 0,
+  "docker_calls": 0,
+  "candidate_execution": false,
+  "output": "test_correct_artifact_does_not_erase_runtime_failure (__main__.CompareTests.test_correct_artifact_does_not_erase_runtime_failure) ... ok\ntest_duplicate_phase_keys_rejected (__main__.CompareTests.test_duplicate_phase_keys_rejected) ... ok\ntest_duplicate_settlement_rejected (__main__.CompareTests.test_duplicate_settlement_rejected) ... ok\ntest_handle_reuse_rejected (__main__.CompareTests.test_handle_reuse_rejected) ... ok\ntest_missing_time_not_zero_nearest_rank (__main__.CompareTests.test_missing_time_not_zero_nearest_rank) ... ok\ntest_partial_keeps_fixed_denominator (__main__.CompareTests.test_partial_keeps_fixed_denominator) ... ok\ntest_partial_usage_not_double_charged_and_unsettled_distinct (__main__.CompareTests.test_partial_usage_not_double_charged_and_unsettled_distinct) ... ok\ntest_ticket_reuse_rejected (__main__.CompareTests.test_ticket_reuse_rejected) ... ok\ntest_unresolved_is_not_failed_pair (__main__.CompareTests.test_unresolved_is_not_failed_pair) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK\n"
+}

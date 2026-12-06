@@ -1,8 +1,15 @@
 # Полное сравнение plan-execute и plan-execute-v2
 
-Статус: платный запуск начат 4 декабря 2026 года; supervisor последовательно
-выполняет HumanEval+, затем БАФ. Итоги ещё не получены. Это расширение
-[пилота](planning-v2-report.md), без слияния веток или deployment.
+Статус на 6 декабря 2026: **HumanEval+ завершён — 328/328**;
+БАФ — **176/234**, ещё 58 слотов не начинались. Исходная native-фаза БАФ
+остановилась после 100 попыток при потере SSH. После восстановления ВМ отдельная
+recovery-фаза сохранила четыре новых HTTP 503 и приостановлена: недоступны API
+провайдера и, по сообщению пользователя, его SSO.
+[Текущий статус и бюджет](evidence/planning-recovery/README.md),
+[завершённый HumanEval+](evidence/planning-full/monitor-he-complete.md).
+Ниже сохранён протокол исходной full-фазы; recovery имеет отдельный frozen source,
+manifest и запрет grants/повторов. Это расширение [пилота](planning-v2-report.md),
+без слияния веток или deployment.
 
 Исходники зафиксированы на `beab3df93859fe83bd086f219f7113858e1f5404`:
 106 файлов в [preregistration](evidence/planning-full/preregistration.json).
@@ -67,7 +74,10 @@ operation timeout ≤ 30 s, `parallel = 1`. Output-limit failures при эти�
 остаются FAIL; лимиты не меняются после просмотра результатов.
 
 Обе policy исполняют tools в локальном Fedora Docker. На существующем Ubuntu
-идёт только model RPC через SSH bridge; VM services и ключи не изменяются.
+идёт только model RPC через SSH bridge. В исходной full-фазе VM services и ключи
+не менялись. Последующие reboot, остановка проблемного multiuser control plane
+и новый proxy CID явно отражены в [recovery transition](evidence/planning-recovery/vm-transition-final.json);
+тайминги разных операционных эпох не объединяются.
 Sandbox image `sha256:d7af2264d1cc9164ac85410de249b93347b1d76aee412d28080ce9f8c7469f2f`.
 EvalPlus image `sha256:a44cd1cb9670553ae79d70ffcb4e8f98043646a5cd4a99165c48bc74cd0944b4`.
 HumanEval+ v0.1.10, EvalPlus 0.3.1; dataset SHA

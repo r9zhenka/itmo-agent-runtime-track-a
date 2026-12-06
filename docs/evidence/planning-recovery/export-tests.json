@@ -1,0 +1,10 @@
+{
+  "recorded_at_utc": "2026-12-06T08:13:55.673108+00:00",
+  "tests": 12,
+  "passed": true,
+  "failures": 0,
+  "errors": 0,
+  "duration_s": 0.216,
+  "exporter_sha256": "2e1f18a799ed2c591c24c05f225643daa191bc78893df40763685e44571d76c5",
+  "scope": "Synthetic byte-export and portable-verification regressions; no model, Docker, candidate, grader, SSH or live-campaign reads"
+}

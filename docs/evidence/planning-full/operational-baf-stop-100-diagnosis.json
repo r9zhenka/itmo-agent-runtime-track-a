@@ -1,0 +1,27 @@
+{
+  "captured_at_utc": "2026-12-05T17:44:08.673418+00:00",
+  "status": "controller_failed_before_new_admission",
+  "humanEval_full_complete": true,
+  "baf_native_started_finished_graded": 100,
+  "baf_never_started": 62,
+  "completed_full_solutions": 500,
+  "planned_full_solutions": 562,
+  "charged_total_with_reuse": 9951269,
+  "known_total_with_reuse": 9171269,
+  "held_total_with_reuse": 780000,
+  "initial_total_cap": 15000000,
+  "new_budget_grants": 0,
+  "ssh_checks": {
+    "first_ssh_true": "timeout during banner exchange",
+    "one_tcp_banner": "OpenSSH Ubuntu banner received",
+    "public_model_proxy_probe": "transport failure; zero completion calls",
+    "later_ssh_true": "TCP connection established, banner exchange timed out",
+    "route": "192.168.122.225 via virbr0 direct",
+    "neighbor": "REACHABLE"
+  },
+  "configuration_changes": false,
+  "processes_killed": false,
+  "failed_or_unknown_attempts_retried": false,
+  "user_requested_vm_console_state": true,
+  "root_cause": "Not established; SSH handshake intermittent/unavailable"
+}

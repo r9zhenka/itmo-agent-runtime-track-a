@@ -1,0 +1,14 @@
+{
+  "guard_context_completed": true,
+  "workspaces": [
+    {
+      "path": "/tmp/planning-ab-47tfa0gu",
+      "removed": true
+    },
+    {
+      "path": "/tmp/planning-ab-ym2ie6xe",
+      "removed": true
+    }
+  ],
+  "policy": "never remove scratch before a successfully closed independent guard"
+}
