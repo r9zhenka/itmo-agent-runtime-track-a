@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T10:04:22.474040+00:00",
+  "recorded_at_utc": "2026-12-07T10:48:54.892027+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -100,8 +100,8 @@
     }
   ],
   "broken_links": [],
-  "html_sha256": "9733fa3c5a467da891b6462a850c682de54c54c968e56f5ead73bffc3b3ce616",
-  "pdf_sha256": "acc69ba3cb2c34411d28e1c67619cd16e256822d2993343e3e6fc14005869e48",
+  "html_sha256": "b48c85dd80f1540086fcb8d4853751b84b182e29bb915e65820c546e6e142b53",
+  "pdf_sha256": "cd260370d75e351400b8b35c0d3a5f3c167cf68a379bf81c72e2b3409d5d6534",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
@@ -119,5 +119,7 @@
     "ReadFile",
     "RunCommand"
   ],
-  "slide3_solution_scoped_to_attempt": true
+  "slide3_solution_scoped_to_attempt": true,
+  "slide4_shared_folder_and_per_call_containers": true,
+  "slide4_multiuser_details_in_notes_and_links": true
 }
