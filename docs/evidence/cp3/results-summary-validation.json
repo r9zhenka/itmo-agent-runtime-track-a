@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T11:41:11.076360+00:00",
+  "recorded_at_utc": "2026-12-07T12:01:58.688184+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -24,6 +24,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -32,6 +33,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -40,6 +42,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -48,6 +51,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -56,6 +60,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -64,6 +69,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -72,6 +78,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -80,6 +87,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -88,6 +96,7 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     },
     {
@@ -96,12 +105,13 @@
       "scrollHeight": 720,
       "width": 1280,
       "scrollWidth": 1280,
+      "footerOverlap": false,
       "overflow": false
     }
   ],
   "broken_links": [],
-  "html_sha256": "e1329b38503741b4344888aa4c1c324f31b3ebc89278eada0f29286ce96958ef",
-  "pdf_sha256": "447b1a6b2df74eadc975d6e964331c99a8b210b68bbd155851c1407ace8845c6",
+  "html_sha256": "1bc06a0b136df70e75699b82c617d1c40c2c3233615b9a8659c8a39dc82b7498",
+  "pdf_sha256": "84a3cb3807f6fd71c236f6443bda2ee23a01d9fdcd75235eb2fa213438281c18",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
@@ -142,5 +152,9 @@
       "mean_unrounded": 27066.752136752137,
       "displayed_mean": 27067
     }
-  }
+  },
+  "slide7_comparison_limitations_compact": true,
+  "slide7_budget_explained_in_plain_language": true,
+  "slide7_conservative_charge_kept_in_notes": true,
+  "slides_do_not_overlap_footers": true
 }
