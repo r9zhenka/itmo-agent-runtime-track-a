@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T07:31:40.455863+00:00",
+  "recorded_at_utc": "2026-12-07T07:44:36.442468+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -100,13 +100,16 @@
     }
   ],
   "broken_links": [],
-  "html_sha256": "7da518fea5dc3c03f0cc241356ddd7d437bdc0afe89a4fd82af0fb914f98cc62",
-  "pdf_sha256": "c98d597a524aa96a2986ed904967546d2be79c555e84a427de6bead2a0c8ac00",
+  "html_sha256": "5b0d7d50a0ef38f6a9cfd65d2d629f703fabbfc50d1b663fde79f60ae6569bd6",
+  "pdf_sha256": "80c11b7e27b0f4bcaa2e2921cbb0d33ada514d17be374281a468afeaf5e9c3d9",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
   "candidate_execution": false,
   "implemented_policies": 4,
   "main_baf_policies": 3,
-  "experiment_scope_explicit_on_cover_and_slide5": true
+  "experiment_scope_explicit_on_cover_and_slide5": true,
+  "slide3_plain_language": true,
+  "slide3_visible_session_or_run_identifiers": false,
+  "slide3_visible_token_counts_or_event_ordinals": false
 }
