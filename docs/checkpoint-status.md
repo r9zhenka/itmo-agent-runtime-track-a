@@ -1,5 +1,15 @@
 # Checkpoint status
 
+## Latest published-result summary
+
+Full HumanEval+: **328/328**, v1/v2 strict154/164 vs146/164, Plus155/164 vs151/164.
+Extended BAF v1/v2: **176/234**,58 never started; it remains partial after providerHTTP503.
+The original three-policy BAF experiment remains complete351/351, scores106/114/102.
+See [all experiments together](cp3-report.md#актуальная-сводка-всех-экспериментов)
+and [detailed current matrices](evidence/planning-recovery/comparison-report.md).
+Validation of the later acceptance-copy fix: [682 offline tests in its disposable checkout](evidence/ci-acceptance-fix/offline-copy-short.json).
+Historical source-specific validation counts below retain their original scopes.
+
 ## Current checkpoint 3 implementation and evaluation
 
 The installed multiuser snapshot `ffd80e3` includes the **strict multiuser profile**
