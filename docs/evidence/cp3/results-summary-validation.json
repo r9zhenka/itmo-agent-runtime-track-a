@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T07:44:36.442468+00:00",
+  "recorded_at_utc": "2026-12-07T09:39:25.787008+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -100,16 +100,19 @@
     }
   ],
   "broken_links": [],
-  "html_sha256": "5b0d7d50a0ef38f6a9cfd65d2d629f703fabbfc50d1b663fde79f60ae6569bd6",
-  "pdf_sha256": "80c11b7e27b0f4bcaa2e2921cbb0d33ada514d17be374281a468afeaf5e9c3d9",
+  "html_sha256": "f423dbda453e2e54bb107b45c8a937d4b037470f19f9871a1c18dcfeb93880e6",
+  "pdf_sha256": "a07470f86ff251272e09959c1e5091f95b23c1161ec3ddc67b50a0aad25110ac",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
   "candidate_execution": false,
   "implemented_policies": 4,
   "main_baf_policies": 3,
-  "experiment_scope_explicit_on_cover_and_slide5": true,
   "slide3_plain_language": true,
   "slide3_visible_session_or_run_identifiers": false,
-  "slide3_visible_token_counts_or_event_ordinals": false
+  "slide3_visible_token_counts_or_event_ordinals": false,
+  "cover_focus": "Project name and concrete user workflow",
+  "cover_experiment_statistics": false,
+  "cover_model_or_comparison_disclaimers": false,
+  "experiment_scope_explicit_on_slide5": true
 }
