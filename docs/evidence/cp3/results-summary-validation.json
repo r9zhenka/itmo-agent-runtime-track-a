@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T09:39:25.787008+00:00",
+  "recorded_at_utc": "2026-12-07T10:04:22.474040+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -100,8 +100,8 @@
     }
   ],
   "broken_links": [],
-  "html_sha256": "f423dbda453e2e54bb107b45c8a937d4b037470f19f9871a1c18dcfeb93880e6",
-  "pdf_sha256": "a07470f86ff251272e09959c1e5091f95b23c1161ec3ddc67b50a0aad25110ac",
+  "html_sha256": "9733fa3c5a467da891b6462a850c682de54c54c968e56f5ead73bffc3b3ce616",
+  "pdf_sha256": "acc69ba3cb2c34411d28e1c67619cd16e256822d2993343e3e6fc14005869e48",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
@@ -114,5 +114,10 @@
   "cover_focus": "Project name and concrete user workflow",
   "cover_experiment_statistics": false,
   "cover_model_or_comparison_disclaimers": false,
-  "experiment_scope_explicit_on_slide5": true
+  "experiment_scope_explicit_on_slide5": true,
+  "slide3_read_tools_named": [
+    "ReadFile",
+    "RunCommand"
+  ],
+  "slide3_solution_scoped_to_attempt": true
 }
