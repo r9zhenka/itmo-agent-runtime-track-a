@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-06T23:05:05.136381+00:00",
+  "recorded_at_utc": "2026-12-07T07:31:40.455863+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -20,90 +20,93 @@
   "browser_layout": [
     {
       "id": "slide-1",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-2",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-3",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-4",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-5",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-6",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-7",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-8",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-9",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     },
     {
       "id": "slide-10",
-      "width": 1280,
       "height": 720,
-      "scrollWidth": 1280,
       "scrollHeight": 720,
+      "width": 1280,
+      "scrollWidth": 1280,
       "overflow": false
     }
   ],
   "broken_links": [],
-  "html_sha256": "2b165ad4719d2ffa0668638819f06f79d59c60e93b28770872d940b907f81a54",
-  "pdf_sha256": "44a1b030871e9662dc1a63bfb398adbe3100b068694940551de8a9d367fe623a",
+  "html_sha256": "7da518fea5dc3c03f0cc241356ddd7d437bdc0afe89a4fd82af0fb914f98cc62",
+  "pdf_sha256": "c98d597a524aa96a2986ed904967546d2be79c555e84a427de6bead2a0c8ac00",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
-  "candidate_execution": false
+  "candidate_execution": false,
+  "implemented_policies": 4,
+  "main_baf_policies": 3,
+  "experiment_scope_explicit_on_cover_and_slide5": true
 }
