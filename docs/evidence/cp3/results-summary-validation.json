@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-07T10:48:54.892027+00:00",
+  "recorded_at_utc": "2026-12-07T11:41:11.076360+00:00",
   "scope": "Documentation and presentation integration only; existing measured outcomes unchanged",
   "sources": {
     "docs/evidence/planning-recovery/comparison-metrics.json": "0fc5f7972f9e0a657f0ec4c4e61893b837be72be616c959a2e694e194151675e",
@@ -100,8 +100,8 @@
     }
   ],
   "broken_links": [],
-  "html_sha256": "b48c85dd80f1540086fcb8d4853751b84b182e29bb915e65820c546e6e142b53",
-  "pdf_sha256": "cd260370d75e351400b8b35c0d3a5f3c167cf68a379bf81c72e2b3409d5d6534",
+  "html_sha256": "e1329b38503741b4344888aa4c1c324f31b3ebc89278eada0f29286ce96958ef",
+  "pdf_sha256": "447b1a6b2df74eadc975d6e964331c99a8b210b68bbd155851c1407ace8845c6",
   "historical_measurements_modified": false,
   "runtime_modified": false,
   "model_calls": 0,
@@ -121,5 +121,26 @@
   ],
   "slide3_solution_scoped_to_attempt": true,
   "slide4_shared_folder_and_per_call_containers": true,
-  "slide4_multiuser_details_in_notes_and_links": true
+  "slide4_multiuser_details_in_notes_and_links": true,
+  "slide7_token_metric": "Reported tokens per task, mean; sum of reported tokens /117 attempts, rounded",
+  "slide7_tokens_per_attempt": {
+    "baseline": {
+      "reported_tokens_total": 1363705,
+      "attempts": 117,
+      "mean_unrounded": 11655.598290598291,
+      "displayed_mean": 11656
+    },
+    "plan-execute": {
+      "reported_tokens_total": 1759716,
+      "attempts": 117,
+      "mean_unrounded": 15040.307692307691,
+      "displayed_mean": 15040
+    },
+    "verify-final": {
+      "reported_tokens_total": 3166810,
+      "attempts": 117,
+      "mean_unrounded": 27066.752136752137,
+      "displayed_mean": 27067
+    }
+  }
 }
